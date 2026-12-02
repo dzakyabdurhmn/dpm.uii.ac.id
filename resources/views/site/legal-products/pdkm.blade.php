@@ -41,7 +41,7 @@
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
   .pg-head h1.big { font-size: clamp(64px, 11vw, 132px); letter-spacing: -5px; line-height: .95; margin-bottom: 12px; }
-  .pg-sub { margin-bottom: 14px; font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--white); }
+  .pg-sub { margin-bottom: 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--white); }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .btn.lg { padding: 13px 24px; font-size: 14px; }
@@ -52,41 +52,37 @@
   .sheet small { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); }
   .sheet > small:first-of-type { max-width: calc(100% - 64px); line-height: 1.6; }
   .sheet .sh-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; }
-  .sheet .sh-mid b { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 58px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .sheet .sh-mid b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 58px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
   .sheet .sh-mid span { display: block; margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--t-sub); }
-  .sheet .sh-line { height: 1px; margin: 0 auto 14px; width: 60%; background: var(--b-btn); }
   .sheet .sh-bot { display: flex; justify-content: space-between; align-items: flex-end; }
-  .sheet .sh-bot strong { font-family: 'Wix Madefor Display', sans-serif; font-size: 20px; }
+  .sheet .sh-bot strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; }
   .sheet .seal { position: absolute; right: 26px; top: 26px; width: 44px; height: 44px; border: 1px solid var(--b-btn); border-radius: 50%; display: grid; place-items: center; }
   .sheet .seal svg { width: 20px; height: 20px; stroke: rgba(255,255,255,.7); fill: none; stroke-width: 1.6; }
 
   .facts-wrap { padding-top: 14px; }
-  .facts-row { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); margin-top: -1px; }
+  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); margin-top: -1px; }
   .facts-row div { padding: 22px 24px; }
   .facts-row div + div { border-left: 1px solid var(--b-default); }
   .facts-row small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--t-cap); }
-  .facts-row b { font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; }
+  .facts-row b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; }
 
   .edbar-wrap { padding: 36px 0 0; }
   .edhead { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
   .edhead span { font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); white-space: nowrap; }
-  .edhead i { flex: 1; height: 1px; background: var(--b-default); }
   .edcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .edc { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 18px; text-align: left; font: inherit; color: var(--t-cap); background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; cursor: pointer; overflow: hidden; transition: border-color .2s, background .2s, color .2s, transform .2s; }
-  .edc::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--white); transform: scaleX(0); opacity: 0; transform-origin: left; transition: transform .3s, opacity .3s; }
+  .edc { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 15px; text-align: left; font: inherit; color: var(--t-cap); background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; cursor: pointer; overflow: hidden; transition: border-color .2s, background .2s, color .2s, transform .2s; }
   .edc:hover { border-color: var(--b-btn); background: var(--navy-hover); color: var(--white); }
   .edc[aria-selected="true"] { color: var(--white); border-color: var(--b-btn-hover); background: var(--navy-hover); box-shadow: var(--sh-md); }
-  .edc[aria-selected="true"]::before { transform: scaleX(1); opacity: 1; }
   .edc .e-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .edc .e-lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
-  .edc .e-badge { padding: 3px 10px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--white); }
+  .edc .e-badge { padding: 2px 8px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 9.5px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--white); }
   .edc .e-badge.off { border-style: dashed; color: var(--t-cap); }
-  .edc .e-no { font-family: 'Wix Madefor Display', sans-serif; font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: inherit; }
+  .edc .e-no { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -1.2px; color: inherit; }
   .edc .e-no small { font-size: 18px; font-weight: 600; letter-spacing: 0; margin-right: 4px; opacity: .6; }
   .edc .e-meta { font-size: 12.5px; color: var(--t-cap); }
   .edc[aria-selected="true"] .e-meta { color: var(--t-sub); }
   @media (max-width: 1080px) { .edcards { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .edc { padding: 16px; } .edc .e-no { font-size: 32px; } }
+  @media (max-width: 480px) { .edc { padding: 14px; } .edc .e-no { font-size: 28px; } }
   .ednote { margin-top: 14px; padding: 14px 18px; border-left: 2px solid var(--b-btn-hover); background: rgba(255,255,255,.03); font-size: 13.5px; color: var(--t-sub); line-height: 1.7; }
   .ednote[hidden] { display: none; }
   .is-off { opacity: .45; pointer-events: none; }
@@ -122,8 +118,7 @@
     .sheet { display: none; } 
     .links { grid-template-columns: 1fr 1fr; } 
     .facts-row { grid-template-columns: 1fr 1fr; } 
-    .facts-row div:nth-child(3) { border-left: 0; } 
-    .facts-row div:nth-child(n+3) { border-top: 1px solid var(--b-default); } 
+    .facts-row div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--b-default); }
   }
   @media (max-width: 720px) { 
     .links { grid-template-columns: 1fr; } 
@@ -184,15 +179,14 @@
         <b>PDKM</b>
         <span>Peraturan Dasar<br>Keluarga Mahasiswa<br>Universitas Islam Indonesia</span>
       </div>
-      <div class="sh-line"></div>
-      <div class="sh-bot"><small>Edisi</small><strong id="shEd">{{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }}</strong></div>
+      <div class="sh-bot"><small>Perubahan</small><strong id="shEd">{{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }}</strong></div>
     </div>
   </div>
 </section>
 
 <div class="edbar-wrap">
   <div class="container">
-    <div class="edhead"><span id="edLbl">Edisi PDKM</span><i></i></div>
+    <div class="edhead"><span id="edLbl">Perubahan PDKM</span></div>
     <div class="edcards" role="tablist" aria-labelledby="edLbl" id="edsw"></div>
     <p class="ednote" id="ednote" hidden></p>
   </div>
@@ -201,10 +195,9 @@
 <div class="facts-wrap">
   <div class="container">
     <div class="facts-row">
-      <div><small>Edisi</small><b id="fEd">{{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }}</b></div>
-      <div><small>Tahun</small><b id="fYr">{{ $activeProduct->year ?? '2024' }}</b></div>
+      <div><small>Perubahan</small><b id="fEd">{{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }}</b></div>
       <div><small>Status</small><b id="fSt">{{ $activeProduct->status === 'aktif' ? 'Berlaku' : 'Tidak Berlaku' }}</b></div>
-      <div><small>Perubahan</small><b>Melalui Pasal 56</b></div>
+      <div><small>Mekanisme Perubahan</small><b>Melalui Pasal 56</b></div>
     </div>
   </div>
 </div>
@@ -218,7 +211,7 @@
     </div>
     <div class="reader" id="reader">
       <div class="reader-bar">
-        <strong id="rTitle">Peraturan Dasar KM UII {{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }} &middot; {{ $activeProduct->year ?? '2024' }}</strong>
+        <strong id="rTitle">Peraturan Dasar KM UII {{ $activeProduct->edition ?: ($activeProduct->regulation_number ?: 'Ke-38 (1)') }}</strong>
         <div>
           <a class="btn sm dl" href="{{ $activeProduct->download_url }}" rel="noopener" target="_blank">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh
@@ -247,7 +240,7 @@
     </div>
     <div class="links">
       <a href="{{ route('legal-products.type', 'pdpm') }}">
-        <strong>Peraturan DPM (PDPM)</strong>
+        <strong>Peraturan DPM UII (PDPM UII)</strong>
         <span>Peraturan DPM UII yang menjabarkan ketentuan PDKM.</span>
         <em>Buka arsip &rarr;</em>
       </a>
@@ -321,10 +314,9 @@
         b.tabIndex = n === i ? 0 : -1; 
       });
       $('fEd').textContent = e.label; 
-      $('fYr').textContent = e.year || '&ndash;'; 
       $('fSt').textContent = e.status;
       $('shEd').textContent = e.short;
-      $('rTitle').textContent = 'Peraturan Dasar KM UII ' + e.label + (e.year ? ' &middot; ' + e.year : '');
+      $('rTitle').textContent = 'Peraturan Dasar KM UII ' + e.label;
       
       document.querySelectorAll('.dl').forEach(a => { 
         if (ok) { 
@@ -361,9 +353,9 @@
       b.className = 'edc'; 
       b.setAttribute('role', 'tab');
       const isAktif = e.status === 'Berlaku';
-      b.innerHTML = '<span class="e-top"><span class="e-lbl">Edisi</span><span class="e-badge' + (isAktif ? '' : ' off') + '">' + esc(e.status) + '</span></span>'
+      b.innerHTML = '<span class="e-top"><span class="e-lbl">Perubahan</span><span class="e-badge' + (isAktif ? '' : ' off') + '">' + esc(e.status) + '</span></span>'
         + '<span class="e-no">' + esc(e.label) + '</span>'
-        + '<span class="e-meta">' + (e.year ? 'Tahun ' + esc(e.year) : (e.url ? 'Tersedia' : 'Belum diunggah')) + '</span>';
+        + '<span class="e-meta">' + (e.url ? 'Tersedia' : 'Belum diunggah') + '</span>';
       b.addEventListener('click', () => show(i));
       b.addEventListener('keydown', ev => {
         if (!['ArrowLeft', 'ArrowRight'].includes(ev.key)) return; 

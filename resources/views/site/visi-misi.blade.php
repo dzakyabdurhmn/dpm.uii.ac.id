@@ -15,18 +15,16 @@
   .pg-head { position: relative; overflow: hidden; border-bottom: 1px solid var(--b-default); padding: 56px 0 64px;
     background: linear-gradient(135deg, #002A5A 0%, #001E43 55%, #001633 100%); }
   .pg-head::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 28px); }
-  .hero-grid { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 0; align-items: center; }
   .crumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; font-size: 12.5px; color: var(--t-cap); }
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(34px, 5.6vw, 62px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 18px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 18px; }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .meta span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--white); background: rgba(0,22,51,.5); }
   .meta span small { font-size: 11px; font-weight: 500; letter-spacing: .8px; text-transform: uppercase; color: var(--t-cap); }
-  .hero-art { display: flex; justify-content: flex-end; }
-  .hero-art svg { width: min(100%, 460px); height: auto; }
 
   /* subnav */
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -42,21 +40,20 @@
 
   /* visi band */
   .visi-band { position: relative; padding: 96px 0; border-bottom: 1px solid var(--b-default); text-align: center; overflow: hidden; background: var(--navy-card); }
-  .visi-band::before { content: '“'; position: absolute; left: 50%; top: -50px; transform: translateX(-50%); font-family: 'Wix Madefor Display', serif; font-size: 340px; line-height: 1; color: rgba(255,255,255,.045); pointer-events: none; }
+  .visi-band::before { content: '“'; position: absolute; left: 50%; top: -50px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', serif; font-size: 340px; line-height: 1; color: rgba(255,255,255,.045); pointer-events: none; }
   .visi-band .tag { position: relative; display: inline-block; margin-bottom: 26px; padding: 6px 18px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
-  .visi-band blockquote { position: relative; max-width: 980px; margin: 0 auto; font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(24px, 3.7vw, 44px); font-weight: 700; line-height: 1.32; letter-spacing: -1px; }
+  .visi-band blockquote { position: relative; max-width: 980px; margin: 0 auto; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 3.7vw, 44px); font-weight: 700; line-height: 1.32; letter-spacing: -1px; }
   .visi-band blockquote em { font-style: normal; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: rgba(255,255,255,.4); }
-  .visi-band .rule { width: 64px; height: 1px; margin: 36px auto 0; background: var(--b-btn-hover); }
 
   /* misi band */
   .misi-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
   .misi-head h2 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -1.2px; }
   .misi-head h2 + p { margin-top: 10px; font-size: 15px; color: var(--t-cap); }
-  .misi-count { font-family: 'Wix Madefor Display', sans-serif; font-size: 88px; font-weight: 800; line-height: .9; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
+  .misi-count { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 88px; font-weight: 800; line-height: .9; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
   .misi { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .misi li { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 26px 28px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; transition: border-color .2s, background .2s; }
   .misi li:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .misi li b { font-family: 'Wix Madefor Display', sans-serif; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
+  .misi li b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
   .misi li p { font-size: 15px; line-height: 1.75; color: var(--t-body); }
   .misi li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .vm-band { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
@@ -72,8 +69,6 @@
   .link-plain:hover::after { transform: translateX(4px); opacity: 1; }
 
   @media (max-width: 1080px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-art { display: none; }
     .misi { grid-template-columns: minmax(0, 1fr); }
     .misi-count { font-size: 64px; }
   }
@@ -101,24 +96,11 @@
       </nav>
       <span class="eyebrow">Tentang DPM UII</span>
       <h1>Visi dan Misi</h1>
-      <p class="pg-desc">Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia, lembaga legislatif tertinggi dalam sistem student government KM UII.</p>
+      <p class="pg-desc">Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia</p>
       <div class="meta">
         <span><small>Visi</small> 1</span>
         <span><small>Misi</small> 13</span>
       </div>
-    </div>
-    <div class="hero-art">
-      <svg viewBox="0 0 640 520" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-        <defs><g id="col"><rect x="0" y="0" width="28" height="170"/><path d="M9 6V164M19 6V164" stroke="rgba(255,255,255,0.18)"/><rect x="-6" y="-8" width="40" height="8" fill="rgba(255,255,255,0.09)"/><rect x="-6" y="170" width="40" height="8" fill="rgba(255,255,255,0.09)"/></g></defs>
-        <path d="M50 205 L320 62 L590 205 Z" fill="rgba(255,255,255,0.07)"/>
-        <path d="M92 195 L320 76 L548 195"/>
-        <circle cx="320" cy="150" r="30" fill="rgba(255,255,255,0.09)"/><circle cx="320" cy="150" r="20"/>
-        <path d="M320 134 L324 146 L336 146 L326 154 L330 166 L320 159 L310 166 L314 154 L304 146 L316 146 Z" fill="rgba(255,255,255,0.3)" stroke="none"/>
-        <rect x="50" y="205" width="540" height="22" fill="rgba(255,255,255,0.09)"/>
-        <use href="#col" x="96" y="235"/><use href="#col" x="176" y="235"/><use href="#col" x="256" y="235"/>
-        <use href="#col" x="336" y="235"/><use href="#col" x="416" y="235"/><use href="#col" x="496" y="235"/>
-        <path d="M70 413 H570M50 433 H590M30 453 H610M10 473 H630"/>
-      </svg>
     </div>
   </div>
 </section>
@@ -139,7 +121,6 @@
   <div class="container">
     <span class="tag" id="h-visi">Visi</span>
     <blockquote>Terbinanya Mahasiswa Universitas Islam Indonesia Menjadi Insan Ulil Albab yang Turut Bertanggung Jawab atas Terwujudnya Tatanan Masyarakat yang Diridhai oleh Allah SWT.</blockquote>
-    <div class="rule"></div>
   </div>
 </section>
 

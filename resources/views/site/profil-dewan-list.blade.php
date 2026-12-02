@@ -9,7 +9,7 @@
   .pf-hero { position: relative; overflow: hidden; padding: 56px 0 48px; border-bottom: 1px solid var(--b-default); background: linear-gradient(135deg, #002A5A 0%, #001E43 55%, #001633 100%); }
   .pf-hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 28px); }
   .pf-hero .container { position: relative; }
-  .pf-hero h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -2px; line-height: 1.03; margin-bottom: 14px; }
+  .pf-hero h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 14px; }
   .pf-hero .crumb { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; font-size: 12.5px; color: var(--t-cap); }
   .pf-hero .crumb a { transition: color .2s; } .pf-hero .crumb a:hover { color: var(--white); }
   .pf-hero .crumb span[aria-hidden] { opacity: .5; }
@@ -25,13 +25,11 @@
   .subnav ol { list-style: none; display: flex; gap: 4px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; }
   .subnav ol::-webkit-scrollbar { display: none; }
   .subnav li a { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; border: 1px solid transparent; white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--t-cap); transition: color .2s, background .2s, border-color .2s; }
-  .subnav li a em { font-style: normal; font-size: 11px; opacity: .6; }
   .subnav li a:hover { color: var(--white); }
 
   .pf-sec { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
   .pf-sec.alt { background: var(--navy-footer); }
   .pf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
-  .pf-head .no { display: block; margin-bottom: 4px; font-family: 'Wix Madefor Display', sans-serif; font-size: 72px; font-weight: 800; line-height: .9; letter-spacing: -3px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.3); }
   .pf-head h2 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -.9px; }
   .pf-head p { margin-top: 6px; font-size: 14.5px; color: var(--t-cap); }
   .hint { font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-cap); }
@@ -39,7 +37,7 @@
   .av { position: relative; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg, #002A5A, #001633); }
   .av::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 18px); }
   .av .sil { position: absolute; left: 12%; right: 12%; bottom: 0; width: 76%; height: auto; fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: 1.2; }
-  .av b { position: relative; font-family: 'Wix Madefor Display', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
+  .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
   .pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
@@ -61,7 +59,7 @@
   .empty { padding: 28px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; color: var(--t-cap); font-size: 14px; }
 
   @media (max-width: 1080px) { .pc-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .rail .pc { flex-basis: calc((100% - 20px) / 2); } }
-  @media (max-width: 720px) { .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pc-grid { grid-template-columns: minmax(0,1fr); } .rail .pc { flex-basis: 78%; } .pc-i h3 { font-size: 21px; } .pf-head .no { font-size: 52px; } }
+  @media (max-width: 720px) { .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pc-grid { grid-template-columns: minmax(0,1fr); } .rail .pc { flex-basis: 78%; } .pc-i h3 { font-size: 21px; } }
 </style>
 @endpush
 
@@ -97,9 +95,9 @@
   <div class="subnav" id="subnav">
     <div class="container subnav-inner">
       <ol id="toc" aria-label="Navigasi Profil Dewan">
-        <li><a href="#pimpinan"><em>01</em>Pimpinan</a></li>
+        <li><a href="#pimpinan">Pimpinan</a></li>
         @foreach ($komisi as $seksi)
-          <li><a href="#komisi-{{ $seksi['nomor'] }}"><em>{{ $seksi['romawi'] }}</em>{{ $seksi['nama'] }}</a></li>
+          <li><a href="#komisi-{{ $seksi['nomor'] }}">{{ $seksi['nama'] }}</a></li>
         @endforeach
       </ol>
     </div>
@@ -110,7 +108,6 @@
     <div class="container">
       <div class="pf-head">
         <div>
-          <span class="no" aria-hidden="true">01</span>
           <h2 id="h-pim">Pimpinan Dewan</h2>
           <p>Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
         </div>
@@ -133,7 +130,6 @@
       <div class="container">
         <div class="pf-head">
           <div>
-            <span class="no" aria-hidden="true">{{ $seksi['romawi'] }}</span>
             <h2 id="h-k{{ $seksi['nomor'] }}">{{ $seksi['nama'] }}</h2>
           </div>
           <span class="hint">{{ $seksi['anggota']->count() }} anggota</span>

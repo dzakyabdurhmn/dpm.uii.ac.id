@@ -15,15 +15,15 @@
         .news-detail-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: rgba(255,255,255,.6); font-size: 12px; }
         .news-detail-breadcrumb a { color: rgba(255,255,255,.8); }
         .news-detail-breadcrumb a:hover { color: #fff; }
-        .news-detail-hero h1 { margin: 18px 0 0; color: #fff; font-size: clamp(28px, 4.8vw, 44px); font-weight: 800; line-height: 1.16; letter-spacing: -.03em; }
+        .news-detail-hero h1 { margin: 18px 0 0; color: #fff; font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.12; letter-spacing: -1.4px; }
         .news-detail-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 16px; color: rgba(255,255,255,.66); font-size: 12px; }
         .news-detail-meta span + span::before { content: '·'; margin-right: 16px; color: rgba(255,255,255,.38); }
         .news-detail-body-section { padding: 0 0 64px; background: #001E43; }
-        .news-detail-media { width: min(1180px, calc(100% - 40px)); margin: -28px auto 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
-        .news-detail-media img { display: block; width: 100%; height: auto; }
+        .news-detail-media { width: min(860px, calc(100% - 40px)); margin: -28px auto 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+        .news-detail-media img { display: block; width: 100%; height: auto; object-fit: cover; object-position: center; }
         .news-detail-content { margin-top: 38px; }
-        .news-detail-excerpt { margin: 0 0 24px; color: rgba(255,255,255,.9); font-size: 17px; line-height: 1.9; }
-        .news-detail-prose { color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.95; }
+        .news-detail-excerpt { margin: 0 0 24px; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.9; text-align: justify; }
+        .news-detail-prose { color: rgba(255,255,255,.82); font-size: 16px; line-height: 1.95; text-align: justify; }
         .news-detail-prose p { margin: 18px 0; }
         .news-detail-prose h2, .news-detail-prose h3, .news-detail-prose h4 { margin: 34px 0 14px; color: #fff; font-weight: 800; }
         .news-detail-prose a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
@@ -53,7 +53,7 @@
                 </nav>
                 <h1>{{ $post->title }}</h1>
                 <div class="news-detail-meta">
-                    @if ($post->published_at)<span>{{ $post->published_at->translatedFormat('d F Y') }}</span>@endif
+                    @if ($post->published_at)<span>{{ $post->published_at->locale('id')->translatedFormat('l, d F Y') }}</span>@endif
                 </div>
             </div>
         </section>
@@ -84,7 +84,7 @@
                     <div class="news-detail-related-grid">
                         @foreach ($related as $item)
                             <a class="news-detail-related-card" href="{{ $item->url }}">
-                                <div class="news-detail-related-meta">{{ $item->published_at?->translatedFormat('d M Y') }}</div>
+                                <div class="news-detail-related-meta">{{ $item->published_at?->locale('id')->translatedFormat('l, d M Y') }}</div>
                                 <h3>{{ $item->title }}</h3>
                             </a>
                         @endforeach

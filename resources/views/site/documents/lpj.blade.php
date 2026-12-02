@@ -108,9 +108,9 @@
     font-weight: 600;
   }
   .pg-head h1 {
-    font-size: clamp(34px, 5.6vw, 62px);
-    letter-spacing: -1.6px;
-    line-height: 1.06;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -1.4px;
+    line-height: 1.08;
     margin-bottom: 18px;
   }
   .pg-desc {

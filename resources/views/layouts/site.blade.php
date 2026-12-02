@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Wix+Madefor+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,6 +45,7 @@
     --sh-md: 0 8px 24px rgba(0,0,0,0.40);
     --sh-lg: 0 16px 48px rgba(0,0,0,0.55);
     --container: 1200px;
+    --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
   }
 
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
@@ -71,7 +72,7 @@
   img { max-width: 100%; display: block; }
   svg { display: block; }
 
-  h1, h2, h3, h4 { font-family: 'Wix Madefor Display', 'Inter', sans-serif; color: var(--white); }
+  h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--white); }
   h1 { font-weight: 800; }
   h2 { font-weight: 700; }
   h3 { font-weight: 600; }
@@ -117,7 +118,7 @@
 
   .logo { display: flex; align-items: center; flex-shrink: 0; }
   .logo img { max-height: 42px; width: auto; object-fit: contain; }
-  .logo-fallback { display: none; align-items: center; gap: 8px; font-family: 'Wix Madefor Display', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 1px; color: var(--white); }
+  .logo-fallback { display: none; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 1px; color: var(--white); }
   .logo-fallback span { border: 2px solid var(--white); border-radius: 4px; padding: 3px 10px; }
 
   .nav { display: flex; height: 100%; }
@@ -188,7 +189,7 @@
   .mega-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
   .mega-feature:hover img { transform: scale(1.04); }
   .mf-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 14px 68px 14px 20px; background: rgba(0,22,51,.93); border-top: 1px solid var(--b-btn); }
-  .mf-cap strong { display: block; margin-bottom: 2px; font-family: 'Wix Madefor Display', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); }
+  .mf-cap strong { display: block; margin-bottom: 2px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); }
   .mf-cap span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--t-sub); }
   .mf-arrow { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 6px; color: var(--white); font-size: 15px; transition: border-color .2s, background .2s; }
   .mega-feature:hover .mf-arrow { border-color: var(--b-btn-hover); background: var(--bg-hover); }
@@ -453,7 +454,7 @@
               <div class="mega-info">
                 <span class="eyebrow">Profil Lembaga</span>
                 <h2>Tentang DPM UII</h2>
-                <p>Lembaga Legislatif Keluarga Mahasiswa UII yang Menjalankan Fungsi Legislasi, Anggaran, dan Pengawasan.</p>
+                <p>Lembaga legislatif Keluarga Mahasiswa UII yang menjalankan fungsi legislasi, pengawasan, dan penyaluran aspirasi mahasiswa.</p>
               </div>
               <div class="mega-links">
                 <a href="{{ url('/tentang/sambutan') }}"><span>Sambutan Ketua</span></a>
@@ -465,19 +466,19 @@
               <a class="mega-feature" href="{{ url('/tentang/struktur') }}">
                 <div class="mf-art" aria-hidden="true"><img src="{{ asset('images/unit-embung.webp') }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"></div>
                 <img src="{{ asset('images/dana-perpus.jpg') }}" alt="" loading="lazy" onerror="this.remove()">
-                <div class="mf-cap"><strong>Struktur Organisasi</strong><span>Lihat susunan dan hubungan kerja seluruh alat kelengkapan.</span></div>
+                <div class="mf-cap"><strong>Struktur Organisasi</strong><span>Lihat susunan dan hubungan kerja seluruh ALAT KELENGKAPAN.</span></div>
                 <span class="mf-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
         </li>
         <li class="nav-item">
-          <a href="{{ url('/#unit') }}">Alat Kelengkapan <svg class="chev" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></a>
+          <a href="{{ url('/#unit') }}">ALAT KELENGKAPAN <svg class="chev" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></a>
           <div class="mega">
             <div class="mega-inner">
               <div class="mega-info">
-                <span class="eyebrow">Badan dan Unit Kerja</span>
-                <h2>Alat Kelengkapan</h2>
+                <span class="eyebrow">Badan dan/atau Tim Kerja</span>
+                <h2>ALAT KELENGKAPAN</h2>
                 <p>Alat Kelengkapan merupakan organ pekerja yang dibentuk oleh DPM UII untuk mengoptimalkan kinerja internal dewan selama periode kepengurusan. Alat kelengkapan ini dapat diusulkan oleh setiap perangkat DPM UII dan terdiri dari dua komponen utama, yaitu Badan yang bertugas mengoptimalkan tugas-tugas melekat DPM UII, serta Tim yang dibentuk khusus untuk menangani tugas-tugas tertentu yang bersifat insidental.</p>
               </div>
               <div class="mega-links">
@@ -491,7 +492,7 @@
               <a class="mega-feature" href="{{ url('/tentang/struktur') }}">
                 <div class="mf-art" aria-hidden="true"><img src="{{ asset('uploads/assets/embung_compressed.webp') }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"></div>
                 <img src="{{ asset('uploads/assets/faculty_law.jpg') }}" alt="" loading="lazy" onerror="this.remove()">
-                <div class="mf-cap"><strong>Struktur Organisasi</strong><span>Lihat susunan dan hubungan kerja seluruh alat kelengkapan.</span></div>
+                <div class="mf-cap"><strong>Struktur Organisasi</strong><span>Lihat susunan dan hubungan kerja seluruh ALAT KELENGKAPAN.</span></div>
                 <span class="mf-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -504,7 +505,7 @@
               <div class="mega-info">
                 <span class="eyebrow">Arsip Resmi</span>
                 <h2>Produk Hukum</h2>
-                <p>Peraturan resmi Keluarga Mahasiswa UII yang dapat diakses oleh seluruh civitas kemahasiswaan.</p>
+                <p>Peraturan resmi Keluarga Mahasiswa UII yang dapat diakses oleh seluruh anggota keluarga mahasiswa.</p>
                 <div class="mega-docs">
                   <a href="{{ route('legal-products.type', 'pkm') }}">PKM UII No. 3 Tahun 2024: Tentang Distribusi dan Alokasi Dana KM UII<small>Peraturan Keluarga Mahasiswa · 2024</small></a>
                   <a href="{{ route('legal-products.type', 'pkm') }}">PKM UII No. 2 Tahun 2024: Tentang Pedoman Kegiatan Kepanitiaan KM UII<small>Peraturan Keluarga Mahasiswa · 2024</small></a>

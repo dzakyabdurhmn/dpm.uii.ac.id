@@ -17,7 +17,7 @@ class LegalProduct extends Model
      * Each product type behaves differently on purpose:
      * PDKM is a single constitutional document (no number, no year),
      * GBHKM is enacted once per leadership period,
-     * PKM/PDPM are numbered regulations renewed every year.
+     * PKM/PDPM UII are numbered regulations renewed every year.
      *
      * @var array<string, array{label: string, name: string, numbered: bool, description: string}>
      */
@@ -44,7 +44,7 @@ class LegalProduct extends Model
             'label' => 'PDPM UII',
             'name' => 'Peraturan Dewan Permusyawaratan Mahasiswa',
             'numbered' => true,
-            'description' => 'Peraturan DPM: tata tertib, mekanisme kerja, persidangan, dan hal teknis operasional.',
+            'description' => 'Peraturan DPM UII: tata tertib, mekanisme kerja, persidangan, dan hal teknis operasional.',
         ],
     ];
 

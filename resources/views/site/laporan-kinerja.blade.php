@@ -17,7 +17,7 @@
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(34px, 5.6vw, 60px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 16px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 16px; }
   .pg-desc { max-width: 600px; margin-bottom: 26px; font-size: 16px; color: var(--t-sub); line-height: 1.7; }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .meta span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--b-btn); border-radius: 100px;

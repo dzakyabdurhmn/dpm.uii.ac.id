@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Sosialisasi Peraturan — '.($siteSettings['site_name'] ?? 'DPM UII'))
-@section('meta_description', 'Panduan mudah memahami peraturan KM UII: PDKM, GBHKM, PKM, dan PDPM untuk mahasiswa UII.')
+@section('meta_description', 'Panduan mudah memahami peraturan KM UII: PDKM, GBHKM, PKM, PDPM UII, GBPK, dan PDPM F untuk mahasiswa UII.')
 
 @push('styles')
 <style>
@@ -19,7 +19,7 @@
   .sos-page .crumb a:hover { color: var(--white); }
   .sos-page .crumb span[aria-hidden] { opacity: .5; }
   .sos-page .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .sos-page .pg-head h1 { font-size: clamp(34px, 5.6vw, 62px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 18px; }
+  .sos-page .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 18px; }
   .sos-page .pg-desc { max-width: 620px; margin-bottom: 0; font-size: 16px; color: var(--t-sub); }
   .sos-page .hero-art { display: flex; justify-content: flex-end; }
   .sos-page .hero-art svg { width: min(100%, 420px); height: auto; }
@@ -46,7 +46,7 @@
   .sos-page .rc { display: flex; flex-direction: column; border: 1px solid var(--b-btn); border-radius: 12px; background: var(--navy-card); overflow: hidden; transition: border-color .2s, box-shadow .2s; }
   .sos-page .rc:hover, .sos-page .rc:target { border-color: var(--b-btn-hover); box-shadow: var(--sh-md); }
   .sos-page .rc-h { position: relative; display: flex; gap: 18px; align-items: center; padding: 26px 28px; border-bottom: 1px solid var(--b-default); background: linear-gradient(135deg, #002A5A 0%, #001A3A 75%); }
-  .sos-page .rc-no { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Wix Madefor Display', sans-serif; font-size: 20px; font-weight: 800; }
+  .sos-page .rc-no { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; }
   .sos-page .rc-t { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-cap); }
   .sos-page .rc-h h3 { font-size: 28px; letter-spacing: -.8px; line-height: 1.1; }
   .sos-page .rc-h p { margin-top: 4px; font-size: 13.5px; color: var(--t-sub); }
@@ -70,14 +70,14 @@
   .sos-page .hs h3 small { margin-left: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--t-cap); }
   .sos-page .hs p { margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--t-sub); }
   .sos-page .golden { max-width: 900px; margin: 28px auto 0; padding: 22px 26px; text-align: center; border: 1px solid var(--b-btn); border-radius: 12px; }
-  .sos-page .golden b { font-family: 'Wix Madefor Display', sans-serif; font-size: 17px; }
+  .sos-page .golden b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; }
   .sos-page .golden p { margin-top: 6px; font-size: 14.5px; color: var(--t-sub); }
   .sos-page .golden code { display: block; margin-top: 12px; font-size: 13px; letter-spacing: 1px; color: var(--t-cap); }
 
   /* faq */
   .sos-page .faq { max-width: 900px; display: grid; gap: 10px; }
   .sos-page .faq details { border: 1px solid var(--b-btn); border-radius: 8px; background: var(--navy-card); }
-  .sos-page .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font-family: 'Wix Madefor Display', sans-serif; font-size: 16px; font-weight: 700; }
+  .sos-page .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; }
   .sos-page .faq summary::-webkit-details-marker { display: none; }
   .sos-page .faq summary:hover { background: var(--bg-hover); }
   .sos-page .faq summary i { flex: none; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
@@ -113,10 +113,10 @@
         </nav>
         <span class="eyebrow">Humas DPM UII</span>
         <h1>Sosialisasi Peraturan</h1>
-        <p class="pg-desc">Memahami peraturan KM UII tidak harus rumit. Di sini kami jelaskan PDKM, GBHKM, PKM, dan PDPM dengan bahasa yang ringan dan mudah dicerna untuk semua mahasiswa UII.</p>
+        <p class="pg-desc">Memahami peraturan KM UII tidak harus rumit. Di sini kami jelaskan PDKM, GBHKM, PKM, PDPM UII, GBPK, dan PDPM F dengan bahasa yang ringan dan mudah dicerna untuk semua mahasiswa UII.</p>
       </div>
       <div class="hero-art">
-        <svg viewBox="0 0 460 340" role="img" aria-label="Empat tingkat peraturan KM UII">
+        <svg viewBox="0 0 460 340" role="img" aria-label="Enam materi peraturan KM UII">
           <g fill="none" stroke="#fff" stroke-linejoin="round">
             <g stroke-opacity=".9"><path d="M230 28 L330 62 L230 96 L130 62 Z" fill="#002451" stroke-width="1.6"/></g>
             <path d="M130 62 V84 L230 118 L330 84 V62" fill="#001A3A" stroke-opacity=".7" stroke-width="1.4"/>
@@ -128,10 +128,10 @@
             <path d="M410 40 V300" stroke-opacity=".25" stroke-dasharray="3 6"/>
             <path d="M404 290 L410 300 L416 290" stroke-opacity=".4"/>
           </g>
-          <g fill="#fff" font-family="Wix Madefor Display, Inter, sans-serif" font-weight="800" text-anchor="middle" font-size="13" letter-spacing="1.5">
+          <g fill="#fff" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" text-anchor="middle" font-size="13" letter-spacing="1.5">
             <text x="230" y="66" fill-opacity=".95">PDKM</text>
             <text x="230" y="157" fill-opacity=".8">GBHKM</text>
-            <text x="230" y="254" fill-opacity=".62" font-size="13">PKM · PDPM</text>
+            <text x="230" y="254" fill-opacity=".62" font-size="13">PKM · PDPM UII</text>
           </g>
         </svg>
       </div>
@@ -144,21 +144,21 @@
       <div>
         <h2>Kenapa perlu tahu peraturan?</h2>
         <div class="chips">
-          <a href="#pdkm">PDKM</a><a href="#gbhkm">GBHKM</a><a href="#pkm">PKM</a><a href="#pdpm">PDPM</a><a href="#hierarki">Hierarki</a><a href="#faq">Tanya jawab</a>
+          <a href="#pdkm">PDKM</a><a href="#gbhkm">GBHKM</a><a href="#pkm">PKM</a><a href="#pdpm">PDPM UII</a><a href="#gbpk">GBPK</a><a href="#pdpm-f">PDPM F</a><a href="#hierarki">Hierarki</a><a href="#faq">Tanya jawab</a>
         </div>
       </div>
       <div>
         <p>Peraturan bukan sekadar “buku aturan kaku”, tetapi <strong>pedoman hidup bersama</strong> di KM UII. Tahu peraturan berarti kamu tahu <strong>hak</strong>, <strong>kewajiban</strong>, dan <strong>cara berorganisasi</strong> yang benar.</p>
-        <p>Di halaman ini kami pecah empat peraturan utama KM UII dengan bahasa sehari-hari, lengkap dengan analogi dan poin penting yang perlu diketahui mahasiswa UII.</p>
+        <p>Di halaman ini kami pecah enam materi peraturan KM UII dengan bahasa sehari-hari, lengkap dengan analogi dan poin penting yang perlu diketahui mahasiswa UII.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= EMPAT PERATURAN ================= -->
+  <!-- ================= TUJUH MATERI PERATURAN ================= -->
   <section class="sec" id="peraturan">
     <div class="container">
       <div class="sec-h">
-        <h2>Empat peraturan utama</h2>
+        <h2>Enam materi peraturan</h2>
         <p>Urut dari tingkat tertinggi. Tiap kartu menuju arsip lengkapnya.</p>
       </div>
       <div class="rgrid">
@@ -181,7 +181,7 @@
                   <li>{{ $point }}</li>
                 @endforeach
               </ul>
-              <a class="btn rc-l" href="{{ route('legal-products.type', $reg['slug']) }}">
+              <a class="btn rc-l" href="{{ $reg['url'] }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
                 <span>Lihat arsip lengkap</span>
               </a>
@@ -214,13 +214,16 @@
         </li>
         <li class="hs" style="--i:3">
           <span class="hs-lv">Tingkat 4</span>
-          <div><h3>PDPM <small>Aturan internal DPM</small></h3><p>Tata tertib sidang dan pelaksanaan fungsi legislasi, anggaran, dan pengawasan DPM UII.</p></div>
+          <div><h3>PDPM UII <small>Aturan internal DPM UII</small></h3><p>Tata tertib sidang dan pelaksanaan fungsi legislasi, anggaran, dan pengawasan DPM UII.</p></div>
         </li>
       </ol>
       <div class="golden">
         <b>Aturan emas</b>
         <p>Peraturan di tingkat bawah tidak boleh bertentangan dengan tingkat di atasnya.</p>
-        <code>PDKM &gt; GBHKM &gt; PKM &gt; PDPM</code>
+        <code>PDKM &gt; GBHKM &gt; PKM &gt; PDPM UII</code>
+        <p style="margin-top:18px;color:var(--t-sub);font-size:14px;line-height:1.8;">
+          <strong>PDPM UII</strong> adalah peraturan internal DPM tingkat universitas, sedangkan <strong>PDPM F</strong> adalah peraturan internal DPM tingkat fakultas. <strong>GBPK</strong> (Garis Besar Program Kerja) mengatur arah dan prioritas program kerja, berbeda dari <strong>GBHKM</strong> yang menjadi arah kebijakan KM UII.
+        </p>
       </div>
     </div>
   </section>
@@ -237,8 +240,8 @@
           <div><strong>PDKM.</strong> Ia konstitusi KM UII, dan semua peraturan lain harus turun dari PDKM.</div>
         </details>
         <details>
-          <summary>PKM dan PDPM bedanya apa?<i aria-hidden="true"></i></summary>
-          <div><strong>PKM</strong> mengikat seluruh KM UII dan dibentuk DPM UII bersama Ketua LEM UII. <strong>PDPM</strong> dibuat dan disahkan DPM UII sendiri, untuk mengatur urusan internal DPM.</div>
+          <summary>PKM dan PDPM UII bedanya apa?<i aria-hidden="true"></i></summary>
+          <div><strong>PKM</strong> mengikat seluruh KM UII dan dibentuk DPM UII bersama Ketua LEM UII. <strong>PDPM UII</strong> dibuat dan disahkan DPM UII sendiri, untuk mengatur urusan internal DPM UII.</div>
         </details>
         <details>
           <summary>Apakah GBHKM berubah tiap periode?<i aria-hidden="true"></i></summary>
@@ -251,6 +254,10 @@
         <details>
           <summary>Bagaimana jika sebuah PKM diduga bertentangan dengan PDKM?<i aria-hidden="true"></i></summary>
           <div>Dapat diajukan uji materi (<em>legislative review</em>) ke DPM UII, diusulkan sekurang-kurangnya 50%+1 DPM Fakultas.</div>
+        </details>
+        <details>
+          <summary>PDPM UII dan PDPM F bedanya apa?<i aria-hidden="true"></i></summary>
+          <div><strong>PDPM UII</strong> mengatur urusan internal DPM tingkat universitas, sedangkan <strong>PDPM F</strong> mengatur urusan internal DPM tingkat fakultas. <strong>GBPK</strong> juga berbeda dari <strong>GBHKM</strong>: GBPK mengatur arah dan prioritas program kerja, sedangkan GBHKM menjadi arah kebijakan KM UII.</div>
         </details>
       </div>
     </div>

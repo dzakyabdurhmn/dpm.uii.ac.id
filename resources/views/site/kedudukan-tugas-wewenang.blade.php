@@ -20,7 +20,7 @@
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(34px, 5.6vw, 62px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 18px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 18px; }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .meta span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--white); background: rgba(0,22,51,.5); }
@@ -30,9 +30,9 @@
 
   /* pernyataan */
   .statement { position: relative; padding: 64px 0; text-align: center; border-bottom: 1px solid var(--b-default); background: var(--navy-card); overflow: hidden; }
-  .statement::before { content: '“'; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-family: 'Wix Madefor Display', serif; font-size: 260px; line-height: 1; color: rgba(255,255,255,.05); pointer-events: none; }
+  .statement::before { content: '“'; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-family: 'Plus Jakarta Sans', serif; font-size: 260px; line-height: 1; color: rgba(255,255,255,.05); pointer-events: none; }
   .statement .eyebrow { position: relative; display: block; margin-bottom: 18px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); }
-  .statement blockquote { position: relative; max-width: 860px; margin: 0 auto 22px; font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(24px, 3.6vw, 40px); font-weight: 700; line-height: 1.3; letter-spacing: -.8px; color: var(--white); }
+  .statement blockquote { position: relative; max-width: 860px; margin: 0 auto 22px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 3.6vw, 40px); font-weight: 700; line-height: 1.3; letter-spacing: -.8px; color: var(--white); }
 
   /* subnav */
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -51,7 +51,7 @@
   .band.alt { background: var(--navy-footer); }
   .band-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; align-items: start; }
   .band-head { position: sticky; top: 150px; }
-  .big-no { display: block; margin-bottom: 8px; font-family: 'Wix Madefor Display', sans-serif; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
+  .big-no { display: block; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
   .band-head h2 { margin-bottom: 14px; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -.9px; line-height: 1.15; }
   .band-head p { font-size: 14.5px; color: var(--t-cap); line-height: 1.75; }
 
@@ -73,12 +73,12 @@
   .nlist.two { grid-template-columns: 1fr 1fr; }
   .nlist li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: 20px 22px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; font-size: 14.5px; line-height: 1.7; color: var(--t-body); transition: border-color .2s, background .2s; }
   .nlist li:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .nlist li b { font-family: 'Wix Madefor Display', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.4); }
+  .nlist li b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.4); }
   .nlist.two li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   /* dasar hukum */
   .law-main { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 26px; margin-bottom: 14px; border: 1px solid var(--b-btn); border-radius: 8px; background: var(--navy-card); box-shadow: var(--sh-md); }
-  .law-main .abbr { width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Wix Madefor Display', sans-serif; font-size: 17px; font-weight: 800; color: var(--white); }
+  .law-main .abbr { width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 800; color: var(--white); }
   .law-main h3 { margin-bottom: 3px; font-size: 20px; letter-spacing: -.3px; }
   .law-main p { font-size: 14px; color: var(--t-cap); line-height: 1.6; max-width: 520px; }
   .law-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -297,7 +297,7 @@
       <div class="law-grid">
         <div class="law reveal d2">
           <div class="law-t">
-            <small>Peraturan DPM</small>
+            <small>Peraturan DPM UII</small>
             <strong>Peraturan DPM UII (PDPM UII)</strong>
           </div>
           <div class="law-actions">

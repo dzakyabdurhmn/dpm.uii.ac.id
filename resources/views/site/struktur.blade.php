@@ -20,7 +20,7 @@
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(34px, 5.6vw, 62px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 18px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 18px; }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .meta span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--white); background: rgba(0,22,51,.5); }
@@ -36,7 +36,7 @@
   .org .ob rect { fill: #001A3A; stroke: rgba(255,255,255,.75); stroke-width: 2; transition: fill .2s, stroke .2s; }
   .org .ob.main rect { fill: #002451; stroke: #fff; stroke-width: 2.4; }
   .org .ob:hover rect { fill: #002A5A; stroke: #fff; }
-  .org .ob text { fill: #fff; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: .3px; }
+  .org .ob text { fill: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13.5px; letter-spacing: .3px; }
   .ln-s { stroke: #fff; stroke-width: 3; }
   .ln-d { stroke: rgba(255,255,255,.85); stroke-width: 3; stroke-dasharray: 3 7; }
   .ln-f { stroke: #DC2626; stroke-width: 4; }
@@ -60,7 +60,7 @@
   .band.alt { background: var(--navy-footer); }
   .band-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; align-items: start; }
   .band-head { position: sticky; top: 150px; }
-  .big-no { display: block; margin-bottom: 8px; font-family: 'Wix Madefor Display', sans-serif; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
+  .big-no { display: block; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
   .band-head h2 { margin-bottom: 14px; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -.9px; line-height: 1.15; }
   .band-head p { font-size: 14.5px; color: var(--t-cap); line-height: 1.75; }
   .ic { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; color: var(--white); }

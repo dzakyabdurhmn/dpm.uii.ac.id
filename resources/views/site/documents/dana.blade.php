@@ -82,9 +82,9 @@
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
   .pg-head h1 {
-    font-size: clamp(34px, 5.6vw, 62px);
-    letter-spacing: -1.6px;
-    line-height: 1.06;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -1.4px;
+    line-height: 1.08;
     margin-bottom: 18px;
   }
   .pg-desc {
@@ -143,7 +143,7 @@
   .dana-card:hover .chev { transform: translateX(4px); opacity: 1; }
   .dana-card .tx strong {
     display: block;
-    font-family: 'Wix Madefor Display', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 18px;
     font-weight: 700;
     color: var(--white);

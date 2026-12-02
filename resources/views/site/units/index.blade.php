@@ -1,6 +1,6 @@
 @extends('layouts.site')
 
-@section('title', 'Alat Kelengkapan — '.($siteSettings['site_name'] ?? 'DPM UII'))
+@section('title', 'ALAT KELENGKAPAN — '.($siteSettings['site_name'] ?? 'DPM UII'))
 
 @section('content')
     <style>
@@ -9,7 +9,7 @@
         .units-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
         .units-hero-inner { padding: 68px 0 70px; }
         .units-eyebrow { margin: 0 0 10px; color: rgba(255,255,255,.72); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-        .units-hero h1 { margin: 0; color: #fff; font-size: clamp(30px, 4.6vw, 46px); font-weight: 800; letter-spacing: -.03em; }
+        .units-hero h1 { margin: 0; color: #fff; font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -1.4px; line-height: 1.08; }
         .units-hero-copy { max-width: 720px; margin: 14px 0 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.85; }
         .units-section { padding: 48px 0 64px; background: #001E43; }
         .units-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
@@ -34,9 +34,9 @@
         <section class="units-hero">
             <div class="units-wrap units-hero-inner">
                 <p class="units-eyebrow">Kelembagaan</p>
-                <h1>Alat Kelengkapan DPM UII</h1>
+                <h1>ALAT KELENGKAPAN DPM UII</h1>
                 <p class="units-hero-copy">
-                    Badan dan lembaga yang menjalankan fungsi legislasi, pengawasan, advokasi, dan pengelolaan aset DPM UII.
+                    Badan dan/atau tim kerja yang menjalankan fungsi legislasi, pengawasan, advokasi, dan pengelolaan aset DPM UII.
                 </p>
             </div>
         </section>

@@ -37,7 +37,7 @@
     background-attachment: fixed;
   }
   a { color: inherit; text-decoration: none; }
-  h1, h2, strong { font-family: 'Wix Madefor Display', 'Inter', sans-serif; color: var(--white); }
+  h1, h2, strong { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--white); }
   :focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -58,7 +58,6 @@
   .identity { text-align: center; padding: 44px 0 30px; }
   .logo { display: block; width: min(300px, 78vw); height: auto; margin: 0 auto 26px; }
   .tag { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-sub); }
-  .tag::before, .tag::after { content: ''; width: 28px; height: 1px; background: var(--b-btn); }
   .handle { margin-top: 10px; font-size: 14px; color: var(--t-cap); }
 
   .social { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
@@ -84,7 +83,6 @@
   /* daftar tautan */
   .group { margin-bottom: 30px; }
   .group h2 { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); }
-  .group h2::after { content: ''; flex: 1; height: 1px; background: var(--b-default); }
   .group ul { list-style: none; display: grid; gap: 10px; }
   .lnk { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: transparent; border: 1px solid var(--b-btn); border-radius: 6px;
     transition: border-color .2s, background .2s, transform .2s; }

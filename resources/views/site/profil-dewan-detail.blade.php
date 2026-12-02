@@ -19,7 +19,7 @@
   .av::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 18px); }
   .av .sil { position: absolute; left: 12%; width: 76%; bottom: 0; height: auto; fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: 1.2; }
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .av b { position: relative; font-family: 'Wix Madefor Display', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
+  .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
 
   .role { display: inline-block; margin-bottom: 12px; padding: 4px 14px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--white); }
 
@@ -36,7 +36,7 @@
   .ph-row .av { flex: none; width: 150px; height: 188px; border: 1px solid var(--b-btn); border-radius: 8px; }
   .ph-row .av b { font-size: 40px; }
   .ph-t .role { margin-bottom: 14px; }
-  .ph-t h1 { font-size: clamp(30px, 4.6vw, 48px); letter-spacing: -1.2px; line-height: 1.1; margin-bottom: 10px; }
+  .ph-t h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 10px; }
   .ph-t p { font-size: 15px; color: var(--t-sub); line-height: 1.7; }
   .ph-t .soc { margin-top: 18px; }
 
@@ -46,7 +46,7 @@
   .main > section:last-of-type { border-bottom: 0; margin-bottom: 0; }
 
   .sh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
-  .sh span { font-family: 'Wix Madefor Display', sans-serif; font-size: 13px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.5); }
+  .sh span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.5); }
   .sh h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.6px; }
 
   .bio { max-width: 720px; font-size: 16px; line-height: 1.9; color: var(--t-body); }
@@ -60,7 +60,7 @@
   .tg { list-style: none; display: grid; gap: 10px; }
   .tg li { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 18px 22px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); font-size: 15px; line-height: 1.75; color: var(--t-body); transition: border-color .2s, background .2s; }
   .tg li:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .tg li b { font-family: 'Wix Madefor Display', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
+  .tg li b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
 
   .ct { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .ct a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); transition: border-color .2s, background .2s; }

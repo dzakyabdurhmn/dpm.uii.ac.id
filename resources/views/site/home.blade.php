@@ -37,7 +37,6 @@
   .slide-content { position: relative; z-index: 2; height: 100%; display: flex; align-items: flex-end; }
   .slide-text { max-width: 780px; padding: 0 0 118px; }
   .hero-label { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-size: 12.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-sub); }
-  .hero-label::before { content: ''; width: 40px; height: 2px; background: var(--white); flex-shrink: 0; }
   .slide h1 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -1px; line-height: 1.15; margin-bottom: 14px; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
   .slide p.lead { font-size: clamp(15px, 1.5vw, 17px); color: var(--t-body); max-width: 620px; margin-bottom: 26px; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -55,7 +54,7 @@
   /* control bar */
   .slider-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: rgba(0,22,51,.78); border-top: 1px solid var(--b-default); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .slider-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 14px; padding-bottom: 14px; }
-  .counter { font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: var(--white); min-width: 64px; }
+  .counter { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 1px; color: var(--white); min-width: 64px; }
   .counter span { color: var(--t-cap); font-weight: 500; }
   .dots { display: flex; gap: 10px; flex: 1; max-width: 360px; }
   .dot { position: relative; flex: 1; height: 3px; padding: 0; border: 0; background: rgba(255,255,255,.25); overflow: hidden; cursor: pointer; }
@@ -76,7 +75,7 @@
   .qa-item:hover { background: var(--navy-hover); }
   .qa-item .ic { width: 42px; height: 42px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; color: var(--white); }
   .qa-item .ic svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .qa-item strong { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--white); line-height: 1.3; }
+  .qa-item strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--white); line-height: 1.3; }
   .qa-item small { display: block; font-size: 12px; color: var(--t-cap); font-weight: 500; line-height: 1.4; }
 
   @media (max-width: 900px) {
@@ -124,11 +123,8 @@
   .card h3 { font-size: 19px; margin-bottom: 10px; letter-spacing: -.2px; }
   .card p { font-size: 14px; color: var(--t-sub); }
 
-  /* Fungsi cards: number */
-  .num { position: absolute; top: 22px; right: 26px; font-family: 'Wix Madefor Display', sans-serif; font-size: 44px; font-weight: 800; color: rgba(255,255,255,0.06); line-height: 1; }
-
   /* Produk hukum */
-  .law .abbr { font-family: 'Wix Madefor Display', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--white); line-height: 1; margin-bottom: 14px; }
+  .law .abbr { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--white); line-height: 1; margin-bottom: 14px; }
   .law .tag { display: block; margin-bottom: 18px; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-cap); }
   .law .go { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--white); }
   .law .go svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
@@ -136,33 +132,34 @@
 
   /* Alat kelengkapan */
   .unit { display: flex; gap: 18px; align-items: flex-start; padding: 24px; }
-  .unit .code { flex: 0 0 auto; min-width: 64px; height: 64px; padding: 0 10px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Wix Madefor Display', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .5px; color: var(--white); }
+  .unit .code { flex: 0 0 auto; min-width: 64px; height: 64px; padding: 0 10px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .5px; color: var(--white); }
   .unit h3 { font-size: 16px; margin-bottom: 4px; }
   .unit p { font-size: 13px; color: var(--t-cap); font-weight: 500; }
 
   /* Berita & pengumuman */
   .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
   .news-list, .notice-list { display: flex; flex-direction: column; gap: 14px; }
-  .news-item { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 18px; align-items: center; }
-  .news-thumb { aspect-ratio: 4/3; border-radius: 6px; border: 1px solid var(--b-default); background:
+  .news-item { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 18px; align-items: center; }
+  .news-thumb { width: 96px; aspect-ratio: 4/3; border-radius: 6px; border: 1px solid var(--b-default); overflow: hidden; background:
       linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); display: grid; place-items: center; color: var(--t-cap); }
+  .news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .news-thumb svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .meta { font-size: 12px; font-weight: 500; color: var(--t-cap); letter-spacing: .3px; margin-bottom: 6px; }
-  .news-item h3 { font-size: 16.5px; line-height: 1.4; margin-bottom: 6px; }
-  .news-item p { font-size: 13.5px; color: var(--t-sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { font-size: 12.5px; font-weight: 500; color: var(--t-cap); letter-spacing: .3px; margin-bottom: 6px; }
+  .news-item h3 { font-size: 16px; line-height: 1.4; margin-bottom: 6px; }
+  .news-item p { font-size: 14px; line-height: 1.8; color: var(--t-sub); text-align: justify; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   .panel-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
   .panel-title h3 { font-size: 18px; }
 
   .notice { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px; align-items: center; }
   .date-box { text-align: center; padding: 8px 0; border: 1px solid var(--b-btn); border-radius: 6px; }
-  .date-box strong { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 20px; font-weight: 800; color: var(--white); line-height: 1.1; }
+  .date-box strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; color: var(--white); line-height: 1.1; }
   .date-box span { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--t-cap); }
   .notice h3 { font-size: 14.5px; line-height: 1.45; }
 
   /* Dana & Laporan */
   .quick { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 24px; }
-  .quick span.t { font-family: 'Wix Madefor Display', sans-serif; font-size: 16px; font-weight: 600; color: var(--white); }
+  .quick span.t { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 600; color: var(--white); }
   .quick small { display: block; margin-top: 2px; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; color: var(--t-cap); }
   .quick svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--white); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .7; transition: transform .2s, opacity .2s; }
   .quick:hover svg { transform: translateX(4px); opacity: 1; }
@@ -199,7 +196,8 @@
   @media (max-width: 720px) {
     section.block { padding: 68px 0; }
     .g3, .g4 { grid-template-columns: 1fr; }
-    .news-item { grid-template-columns: 92px 1fr; gap: 14px; padding: 14px; }
+    .news-item { grid-template-columns: 76px 1fr; gap: 12px; padding: 14px; }
+    .news-thumb { width: 76px; }
     .form-card { padding: 24px; }
   }
 </style>
@@ -240,8 +238,8 @@
       <div class="container slide-content">
         <div class="slide-text">
           <div class="hero-label">Produk Hukum</div>
-          <h1>Landasan Hukum Keluarga Mahasiswa UII</h1>
-          <p class="lead">Arsip resmi PDKM, GBHKM, PKM, dan PDPM UII yang dapat diakses oleh seluruh civitas kemahasiswaan Universitas Islam Indonesia.</p>
+          <h1>Landasan Hukum<br>Keluarga Mahasiswa UII</h1>
+          <p class="lead">Arsip resmi PDKM, GBHKM, PKM, dan PDPM UII yang dapat diakses oleh seluruh anggota keluarga mahasiswa Universitas Islam Indonesia.</p>
           <div class="hero-actions">
             <a href="/produk-hukum" class="btn">Akses Produk Hukum <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a href="{{ route('documents.index', ['jenis' => 'keputusan']) }}" class="btn">Surat Keputusan</a>
@@ -260,7 +258,7 @@
         <div class="slide-text">
           <div class="hero-label">Aspirasi Mahasiswa</div>
           <h1>Rumah Aspirasi Mahasiswa UII</h1>
-          <p class="lead">Setiap kritik, saran, dan gagasan mahasiswa dicatat dan diteruskan kepada pihak yang berwenang untuk ditindaklanjuti.</p>
+          <p class="lead">Setiap kritik, saran, dan gagasan mahasiswa dicatat dan diteruskan kepada pihak yang terkait untuk ditindaklanjuti.</p>
           <div class="hero-actions">
             <a href="#aspirasi" class="btn">Sampaikan Aspirasi <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
@@ -328,19 +326,16 @@
 
     <div class="grid g3">
       <div class="card hov reveal">
-        <span class="num">01</span>
         <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
         <h3>Legislasi</h3>
-        <p>Dalam menjalankan fungsi legislasi, DPM UII bertugas merancang, membahas, dan menetapkan seluruh produk hukum yang berlaku di lingkungan mahasiswa. Tugas ini mencakup penetapan aturan tertinggi seperti Peraturan Dasar Keluarga Mahasiswa (PDKM UII) dan Garis-garis Besar Haluan KM UII (GBHKM UII), hingga pembentukan Peraturan KM, Peraturan DPM, serta Keputusan DPM UII yang menjadi acuan legalitas seluruh aktivitas organisasi kampus.</p>
+        <p>Dalam menjalankan fungsi legislasi, DPM UII bertugas merancang, membahas, dan menetapkan seluruh produk hukum yang berlaku di lingkungan mahasiswa. Tugas ini mencakup penetapan aturan tertinggi seperti Peraturan Dasar Keluarga Mahasiswa (PDKM UII) dan Garis-garis Besar Haluan KM UII (GBHKM UII), hingga pembentukan Peraturan KM, Peraturan DPM UII, serta Keputusan DPM UII yang menjadi acuan legalitas seluruh aktivitas organisasi kampus.</p>
       </div>
       <div class="card hov reveal d1">
-        <span class="num">02</span>
-        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></div>
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></div>
         <h3>Anggaran</h3>
         <p>Dalam fungsi anggaran, DPM UII memiliki wewenang penuh untuk membahas dan menetapkan arah kebijakan keuangan Keluarga Mahasiswa. Hal ini meliputi penetapan besaran sumber dana KM UII, pengalokasian anggaran kerja operasional bagi lembaga legislatif, eksekutif (LEM UII), maupun lembaga-lembaga khusus, serta penyusunan aturan distribusi dan pertanggungjawaban dana kemahasiswaan.</p>
       </div>
       <div class="card hov reveal d2">
-        <span class="num">03</span>
         <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <h3>Pengawasan</h3>
         <p>Dalam fungsi pengawasan, DPM UII berperan mengawal jalannya roda kepengurusan agar tetap sesuai dengan aturan hukum dan garis kebijakan yang berlaku. DPM UII memverifikasi rencana strategis dan program kerja LEM UII di awal periode, memberikan instruksi secara periodik atas pelaksanaan program kerja dan laporan keuangan LEM UII per triwulan, serta melakukan koordinasi secara periodik terhadap laporan keuangan dan kegiatan Lembaga Khusus melalui Rapat Dengar Pendapat (RDP) per triwulan. Pengawasan ini diakhiri dengan kewenangan menilai (baik menerima atau menolak) Laporan Pertanggungjawaban (LPJ) Keuangan lembaga tingkat universitas dan fakultas, serta Laporan Akhir Jabatan LEM UII.</p>
@@ -355,7 +350,7 @@
     <div class="sec-head reveal">
       <div>
         <span class="eyebrow">Produk Hukum</span>
-        <h2>Landasan Hukum Keluarga Mahasiswa UII</h2>
+        <h2>Landasan Hukum<br>Keluarga Mahasiswa UII</h2>
         <p>Akses arsip peraturan resmi berdasarkan jenisnya.</p>
       </div>
       <a href="/produk-hukum" class="link-more">Lihat semua arsip
@@ -397,8 +392,8 @@
   <div class="container">
     <div class="sec-head reveal">
       <div>
-        <span class="eyebrow">Alat Kelengkapan</span>
-        <h2>Badan dan Unit Kerja DPM UII</h2>
+        <span class="eyebrow">ALAT KELENGKAPAN</span>
+        <h2>Badan dan/atau Tim Kerja DPM UII</h2>
         <p>{{ $units->count() }} alat kelengkapan yang menggerakkan kerja parlemen mahasiswa.</p>
       </div>
     </div>
@@ -443,7 +438,7 @@
                 @endif
               </div>
               <div>
-                <div class="meta">{{ $post->isSocialization() ? $post->type_label : $post->category_label }} · {{ $post->published_at?->translatedFormat('d M Y') }}</div>
+                <div class="meta">{{ $post->isSocialization() ? $post->type_label : $post->category_label }} · {{ $post->published_at?->locale('id')->translatedFormat('l, d M Y') }}</div>
                 <h3>{{ Str::limit($post->title, 60) }}</h3>
                 <p>{{ Str::limit($post->excerpt ?? $post->body, 120) }}</p>
               </div>
@@ -509,7 +504,7 @@
     <div class="reveal">
       <span class="eyebrow">Aspirasi</span>
       <h2>Suaramu Menentukan Arah Keluarga Mahasiswa</h2>
-      <p style="color:var(--t-sub);font-size:15.5px;max-width:480px">Sampaikan kritik, saran, atau gagasanmu langsung kepada DPM UII. Setiap aspirasi dicatat dan diteruskan kepada pihak yang terkait</p>
+      <p style="color:var(--t-sub);font-size:15.5px;max-width:480px">Sampaikan kritik, saran, atau gagasanmu langsung kepada DPM UII. Setiap aspirasi dicatat dan diteruskan kepada pihak yang terkait.</p>
       <span class="hash">#RumahAspirasiMahasiswa</span>
     </div>
 

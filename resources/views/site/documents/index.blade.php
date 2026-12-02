@@ -165,9 +165,9 @@
     padding: 0 24px;
   }
   .keuangan-h1 {
-    font-size: clamp(30px, 4.6vw, 44px);
+    font-size: clamp(32px, 5vw, 52px);
     font-weight: 800;
-    letter-spacing: -.03em;
+    letter-spacing: -1.4px;
     color: #fff;
     margin: 0;
   }
@@ -201,7 +201,7 @@
   }
   .quick:hover { background: rgba(255,255,255,0.05); }
   .quick .t {
-    font-family: 'Wix Madefor Display', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 16px;
     font-weight: 600;
     color: #fff;

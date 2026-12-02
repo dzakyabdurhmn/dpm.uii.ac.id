@@ -105,8 +105,8 @@ class LegalProductRequest extends FormRequest
     {
         return [
             'type.required' => 'Jenis produk hukum wajib dipilih.',
-            'number.required' => 'Nomor peraturan wajib diisi untuk PKM/PDPM.',
-            'year.required' => 'Tahun peraturan wajib diisi untuk PKM/PDPM.',
+            'number.required' => 'Nomor peraturan wajib diisi untuk PKM/PDPM UII.',
+            'year.required' => 'Tahun peraturan wajib diisi untuk PKM/PDPM UII.',
             'title.required' => 'Judul / pokok peraturan wajib diisi.',
             'period_id.required' => 'Periode kepengurusan wajib dipilih untuk GBHKM.',
             'file.mimes' => 'Berkas produk hukum harus PDF, DOC, atau DOCX.',

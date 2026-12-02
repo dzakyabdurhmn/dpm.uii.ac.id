@@ -25,7 +25,7 @@
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
   .pg-head h1.big { font-size: clamp(64px, 11vw, 132px); letter-spacing: -5px; line-height: .95; margin-bottom: 12px; }
-  .pg-sub { margin-bottom: 14px; font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--white); }
+  .pg-sub { margin-bottom: 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; color: var(--white); }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .btn.lg { padding: 13px 24px; font-size: 14px; }
@@ -36,11 +36,10 @@
   .sheet small { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); }
   .sheet > small:first-of-type { max-width: calc(100% - 64px); line-height: 1.6; }
   .sheet .sh-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; }
-  .sheet .sh-mid b { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .sheet .sh-mid b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
   .sheet .sh-mid span { display: block; margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--t-sub); }
-  .sheet .sh-line { height: 1px; margin: 0 auto 14px; width: 60%; background: var(--b-btn); }
   .sheet .sh-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-  .sheet .sh-bot strong { font-family: 'Wix Madefor Display', sans-serif; font-size: 20px; text-align: right; }
+  .sheet .sh-bot strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; text-align: right; }
   .sheet .seal { position: absolute; right: 26px; top: 26px; width: 44px; height: 44px; border: 1px solid var(--b-btn); border-radius: 50%; display: grid; place-items: center; }
   .sheet .seal svg { width: 20px; height: 20px; stroke: rgba(255,255,255,.7); fill: none; stroke-width: 1.6; }
 
@@ -49,24 +48,21 @@
   .facts-row div { padding: 22px 24px; }
   .facts-row div + div { border-left: 1px solid var(--b-default); }
   .facts-row small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--t-cap); }
-  .facts-row b { font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; }
+  .facts-row b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; }
 
   .edbar-wrap { padding: 36px 0 0; }
   .edhead { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
   .edhead span { font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); white-space: nowrap; }
-  .edhead i { flex: 1; height: 1px; background: var(--b-default); }
   .edcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .edc { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 18px; text-align: left; font: inherit; color: var(--t-cap); background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; cursor: pointer; overflow: hidden; transition: border-color .2s, background .2s, color .2s, transform .2s; }
-  .edc::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--white); transform: scaleX(0); opacity: 0; transform-origin: left; transition: transform .3s, opacity .3s; }
   .edc:hover { border-color: var(--b-btn); background: var(--navy-hover); color: var(--white); }
   .edc[aria-selected="true"] { color: var(--white); border-color: var(--b-btn-hover); background: var(--navy-hover); box-shadow: var(--sh-md); }
-  .edc[aria-selected="true"]::before { transform: scaleX(1); opacity: 1; }
   .edc .e-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .edc .e-lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
   .edc .e-badge { padding: 3px 10px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--white); white-space: nowrap; }
   .edc .e-badge.run { border-color: rgba(126,217,167,.55); color: #9FE3C0; }
   .edc .e-badge.off { border-style: dashed; color: var(--t-cap); }
-  .edc .e-no { font-family: 'Wix Madefor Display', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: inherit; }
+  .edc .e-no { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: inherit; }
   .edc .e-meta { font-size: 12.5px; color: var(--t-cap); }
   .edc[aria-selected="true"] .e-meta { color: var(--t-sub); }
   @media (max-width: 480px) { .edc { padding: 16px; } .edc .e-no { font-size: 26px; } }
@@ -76,7 +72,7 @@
 
   .rule { display: flex; gap: 16px; align-items: flex-start; margin-top: 28px; padding: 20px 22px; border: 1px solid var(--b-btn); border-radius: 8px; background: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); }
   .rule svg { flex-shrink: 0; width: 22px; height: 22px; margin-top: 2px; stroke: var(--white); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .rule strong { display: block; margin-bottom: 4px; font-family: 'Wix Madefor Display', sans-serif; font-size: 16px; }
+  .rule strong { display: block; margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; }
   .rule p { font-size: 13.5px; color: var(--t-sub); line-height: 1.7; }
 
   .band-wide { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
@@ -99,7 +95,7 @@
   /* alur penetapan */
   .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; counter-reset: f; padding: 0; }
   .flow li { position: relative; counter-increment: f; padding: 22px 20px 20px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); }
-  .flow li::before { content: counter(f, decimal-leading-zero); display: block; margin-bottom: 12px; font-family: 'Wix Madefor Display', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -1px; color: var(--t-cap); }
+  .flow li::before { content: counter(f, decimal-leading-zero); display: block; margin-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -1px; color: var(--t-cap); }
   .flow li::after { content: '\2192'; position: absolute; right: -13px; top: 26px; z-index: 1; font-size: 15px; color: var(--t-cap); }
   .flow li:last-child::after { content: none; }
   .flow strong { display: block; margin-bottom: 6px; font-size: 15px; }
@@ -112,7 +108,7 @@
   .tbl td { padding: 15px 18px; border-bottom: 1px solid var(--b-default); color: var(--t-sub); vertical-align: middle; }
   .tbl tr:last-child td { border-bottom: 0; }
   .tbl tr:hover td { background: rgba(255,255,255,.02); }
-  .tbl td b { font-family: 'Wix Madefor Display', sans-serif; font-size: 15px; color: var(--white); }
+  .tbl td b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; color: var(--white); }
   .tbl .st { display: inline-block; padding: 3px 10px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--white); white-space: nowrap; }
   .tbl .st.run { border-color: rgba(126,217,167,.55); color: #9FE3C0; }
   .tbl .st.off { border-style: dashed; color: var(--t-cap); }
@@ -182,7 +178,6 @@
         <b>GBHKM</b>
         <span>Garis-Garis Besar Haluan<br>Keluarga Mahasiswa<br>Universitas Islam Indonesia</span>
       </div>
-      <div class="sh-line"></div>
       <div class="sh-bot"><small>Periode</small><strong id="shEd">{{ $active['label'] }}</strong></div>
     </div>
   </div>
@@ -190,7 +185,7 @@
 
 <div class="edbar-wrap">
   <div class="container">
-    <div class="edhead"><span id="edLbl">Periode Kepengurusan</span><i></i></div>
+    <div class="edhead"><span id="edLbl">Periode Kepengurusan</span></div>
     <div class="edcards" role="tablist" aria-labelledby="edLbl" id="edsw">
       @foreach ($entries as $i => $entry)
         <button type="button" class="edc" role="tab" data-index="{{ $i }}" aria-selected="{{ $i === $defaultIndex ? 'true' : 'false' }}" tabindex="{{ $i === $defaultIndex ? '0' : '-1' }}">
@@ -328,7 +323,7 @@
         <em>Buka arsip &rarr;</em>
       </a>
       <a href="{{ route('legal-products.type', 'pdpm') }}">
-        <strong>Peraturan DPM (PDPM)</strong>
+        <strong>Peraturan DPM UII (PDPM UII)</strong>
         <span>Tata tertib, mekanisme kerja, dan persidangan DPM UII.</span>
         <em>Buka arsip &rarr;</em>
       </a>

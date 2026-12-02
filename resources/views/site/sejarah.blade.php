@@ -20,7 +20,7 @@
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(34px, 5.6vw, 62px); letter-spacing: -1.6px; line-height: 1.06; margin-bottom: 18px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 18px; }
   .pg-desc { max-width: 580px; margin-bottom: 28px; font-size: 16px; color: var(--t-sub); }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .meta span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 12.5px; font-weight: 600; color: var(--white); background: rgba(0,22,51,.5); }
@@ -36,18 +36,18 @@
   .tlh li { position: relative; padding-top: 28px; padding-right: 16px; }
   .tlh i { position: absolute; left: 0; top: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--navy-footer); border: 2px solid var(--white); }
   .tlh li:nth-child(3) i { background: var(--white); box-shadow: 0 0 0 5px rgba(255,255,255,.15); }
-  .tlh b { display: block; margin-bottom: 4px; font-family: 'Wix Madefor Display', sans-serif; font-size: 15px; }
+  .tlh b { display: block; margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; }
   .tlh span { font-size: 13px; line-height: 1.5; color: var(--t-cap); }
   .tl-hint { display: none; margin-top: 10px; font-size: 12.5px; color: var(--t-cap); }
   .prose { max-width: 740px; }
   .prose > p { margin-bottom: 20px; font-size: 16px; line-height: 1.9; color: var(--t-body); }
   .prose em { font-style: italic; color: var(--white); } .prose strong { color: var(--white); }
   .ph { margin: 40px 0 16px; font-size: 22px; letter-spacing: -.4px; }
-  .bq { margin: 28px 0; padding: 24px 28px; border-left: 2px solid var(--b-btn-hover); background: var(--navy-card); border-radius: 0 8px 8px 0; font-family: 'Wix Madefor Display', sans-serif; font-size: 17px; line-height: 1.75; color: var(--white); font-weight: 500; }
+  .bq { margin: 28px 0; padding: 24px 28px; border-left: 2px solid var(--b-btn-hover); background: var(--navy-card); border-radius: 0 8px 8px 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; line-height: 1.75; color: var(--white); font-weight: 500; }
   .bq cite { display: block; margin-top: 14px; font-family: 'Inter', sans-serif; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--t-cap); }
   .dg { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 28px 0; }
   .dg div { padding: 18px 20px; border: 1px solid var(--b-btn); border-radius: 8px; background: var(--navy-card); }
-  .dg b { display: block; margin-bottom: 4px; font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; }
+  .dg b { display: block; margin-bottom: 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; }
   .dg span { font-size: 13.5px; line-height: 1.55; color: var(--t-sub); }
   .pl { margin: 0 0 22px; padding-left: 0; list-style: none; counter-reset: n; }
   .pl li { position: relative; padding: 10px 0 10px 28px; font-size: 15.5px; line-height: 1.75; color: var(--t-body); border-bottom: 1px solid var(--b-default); }
@@ -58,10 +58,9 @@
   .two > div { padding: 22px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); }
   .two h4 { margin-bottom: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--t-cap); font-family: 'Inter', sans-serif; }
   .five { display: grid; gap: 12px; margin-bottom: 28px; }
-  .five article { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; padding: 22px 24px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); transition: border-color .2s, background .2s; }
+  .five article { display: block; padding: 22px 24px; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); transition: border-color .2s, background .2s; }
   .five article:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .five b { grid-row: 1 / span 2; font-family: 'Wix Madefor Display', sans-serif; font-size: 30px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
-  .five h4 { margin-bottom: 6px; font-size: 16px; font-family: 'Wix Madefor Display', sans-serif; }
+  .five h4 { margin-bottom: 6px; font-size: 16px; font-family: 'Plus Jakarta Sans', sans-serif; }
   .five p { font-size: 14.5px; line-height: 1.75; color: var(--t-sub); }
 
   /* subnav */
@@ -71,7 +70,6 @@
   .subnav ol { list-style: none; display: flex; gap: 4px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; }
   .subnav ol::-webkit-scrollbar { display: none; }
   .subnav li a { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; border: 1px solid transparent; white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--t-cap); transition: color .2s, background .2s, border-color .2s; }
-  .subnav li a em { font-style: normal; font-size: 11px; opacity: .6; }
   .subnav li a:hover { color: var(--white); }
   .subnav li a[aria-current="true"] { color: var(--white); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.35); }
   .subnav .btn { flex-shrink: 0; }
@@ -81,7 +79,6 @@
   .band.alt { background: var(--navy-footer); }
   .band-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; align-items: start; }
   .band-head { position: sticky; top: 150px; }
-  .big-no { display: block; margin-bottom: 8px; font-family: 'Wix Madefor Display', sans-serif; font-size: 88px; font-weight: 800; line-height: 1; letter-spacing: -4px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
   .band-head h2 { margin-bottom: 14px; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -.9px; line-height: 1.15; }
   .band-head p { font-size: 14.5px; color: var(--t-cap); line-height: 1.75; }
 
@@ -91,7 +88,6 @@
     .band { padding: 72px 0; }
     .band-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .band-head { position: static; }
-    .big-no { font-size: 64px; }
     .subnav .btn { display: none; }
   }
   @media (max-width: 720px) {
@@ -102,8 +98,6 @@
     .bq { padding: 18px 20px; font-size: 15.5px; }
     .two { grid-template-columns: 1fr; }
     .prose > p { font-size: 15.5px; }
-    .five article { grid-template-columns: 1fr; }
-    .five b { grid-row: auto; margin-bottom: 8px; }
   }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>
@@ -163,12 +157,12 @@
 <div class="subnav" id="subnav">
   <div class="container subnav-inner">
     <ol id="toc">
-      <li><a href="#awal"><em>01</em>Awal Mula</a></li>
-      <li><a href="#mpm"><em>02</em>MPM dan DEMA</a></li>
-      <li><a href="#bkk"><em>03</em>BKK-KUA</a></li>
-      <li><a href="#dpm-lem"><em>04</em>DPM-LEM</a></li>
-      <li><a href="#realita"><em>05</em>Realita</a></li>
-      <li><a href="#sg"><em>06</em>Student Government</a></li>
+      <li><a href="#awal">Awal Mula</a></li>
+      <li><a href="#mpm">MPM dan DEMA</a></li>
+      <li><a href="#bkk">BKK-KUA</a></li>
+      <li><a href="#dpm-lem">DPM-LEM</a></li>
+      <li><a href="#realita">Realita</a></li>
+      <li><a href="#sg">Student Government</a></li>
     </ol>
   </div>
 </div>
@@ -177,7 +171,6 @@
 <section class="band" id="awal" aria-labelledby="h-awal">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">01</span>
       <h2 id="h-awal">Awal Mula</h2>
       <p>Sekolah Tinggi Islam dan lahirnya lembaga kemahasiswaan pertama.</p>
     </header>
@@ -195,7 +188,6 @@
 <section class="band alt" id="mpm" aria-labelledby="h-mpm">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">02</span>
       <h2 id="h-mpm">Era MPM dan DEMA</h2>
       <p>Lahirnya student government pada 1950.</p>
     </header>
@@ -233,7 +225,6 @@
 <section class="band" id="bkk" aria-labelledby="h-bkk">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">03</span>
       <h2 id="h-bkk">Era BKK-KUA</h2>
       <p>Pembekuan Dewan Mahasiswa dan kebijakan NKK.</p>
     </header>
@@ -263,7 +254,6 @@
 <section class="band alt" id="dpm-lem" aria-labelledby="h-dpm-lem">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">04</span>
       <h2 id="h-dpm-lem">Era DPM-LEM</h2>
       <p>Berdirinya DPM dan LEM sejak 1993.</p>
     </header>
@@ -282,7 +272,6 @@
 <section class="band" id="realita" aria-labelledby="h-realita">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">05</span>
       <h2 id="h-realita">Realita Kemahasiswaan</h2>
       <p>Sistem perwakilan dan tantangan yang dihadapi lembaga mahasiswa.</p>
     </header>
@@ -302,7 +291,6 @@
 <section class="band alt" id="sg" aria-labelledby="h-sg">
   <div class="container band-grid">
     <header class="band-head">
-      <span class="big-no" aria-hidden="true">06</span>
       <h2 id="h-sg">Student Government</h2>
       <p>Kemandirian, independensi, dan tanggung jawab.</p>
     </header>
@@ -315,27 +303,22 @@
       <h3 class="ph">Lima perwujudan kemandirian dan independensi</h3>
       <div class="five">
         <article>
-          <b>01</b>
           <h4>Regenerasi</h4>
           <p>Segala proses regenerasi fungsionaris lembaga dilaksanakan oleh mahasiswa secara mandiri dan independen, tanpa pengaruh pihak mana pun.</p>
         </article>
         <article>
-          <b>02</b>
           <h4>Kegiatan</h4>
           <p>Seluruh proses perencanaan, pelaksanaan, hingga pertanggungjawaban dilaksanakan secara mandiri oleh lembaga mahasiswa. Hal ini memungkinkan lembaga mahasiswa berkreasi leluasa, tanpa intervensi, "pesanan", dan tekanan dari pihak mana pun.</p>
         </article>
         <article>
-          <b>03</b>
           <h4>Keuangan</h4>
           <p>Seluruh proses penerimaan, pengelolaan, dan pendistribusian hingga pertanggungjawaban dana kemahasiswaan dilaksanakan secara mandiri oleh lembaga mahasiswa.</p>
         </article>
         <article>
-          <b>04</b>
           <h4>Struktur dan hubungan dengan UII</h4>
           <p>Organisasi KM UII tidak terikat struktural dengan UII, tidak berada di bawah Rektorat maupun Dekanat. Namun KM UII merupakan bagian dari UII yang tidak dapat dipisahkan. Hubungan keduanya dijalankan secara koordinatif, dengan mengedepankan hubungan yang sinergis dan harmonis, baik di lingkup universitas maupun fakultas.</p>
         </article>
         <article>
-          <b>05</b>
           <h4>Sikap politik</h4>
           <p>KM UII memiliki sikap politik yang bebas dan merdeka. Dalam menentukan sikap politik, tidak ada pihak mana pun yang dapat mengintervensi atau memengaruhinya.</p>
         </article>

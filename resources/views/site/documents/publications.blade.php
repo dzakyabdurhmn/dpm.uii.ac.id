@@ -24,7 +24,7 @@
   .pubs-crumb a:hover { color: var(--white); }
   .pubs-crumb span[aria-hidden] { opacity: .5; }
   .pubs-crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pubs-hero h1 { margin: 0 0 18px; font-size: clamp(34px, 5.6vw, 62px); line-height: 1.06; letter-spacing: -1.6px; }
+  .pubs-hero h1 { margin: 0 0 18px; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; }
   .pubs-hero p { max-width: 580px; margin: 0; font-size: 16px; color: var(--t-sub); }
   .pubs-hero-art { display: flex; justify-content: flex-end; }
   .pubs-hero-art svg { width: min(100%, 460px); height: auto; }
@@ -42,7 +42,7 @@
   .pubs-sm:hover { background: var(--bg-hover); }
   .pubs-sm[aria-current="true"] { background: var(--navy-hover); }
   .pubs-sm small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--t-cap); }
-  .pubs-sm b { display: block; margin-top: 6px; font-family: 'Wix Madefor Display', sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--white); }
+  .pubs-sm b { display: block; margin-top: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: var(--white); }
   .pubs-sm span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--t-cap); }
 
   /* ---------- Layout utama ---------- */
@@ -60,7 +60,7 @@
   }
   .pubs-rail a:hover { background: var(--bg-hover); color: var(--white); }
   .pubs-rail a[aria-current="true"] { background: var(--navy-hover); border-color: var(--b-btn-hover); color: var(--white); box-shadow: var(--sh-md); }
-  .pubs-rail b { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; font-weight: 700; color: inherit; }
+  .pubs-rail b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; color: inherit; }
   .pubs-rail small { display: block; margin-top: 2px; font-size: 12px; }
   .pubs-now {
     display: inline-block; margin-left: 8px; padding: 2px 8px;
@@ -110,7 +110,6 @@
     font-size: 11.5px; font-weight: 600; letter-spacing: 1.8px;
     text-transform: uppercase; color: var(--t-cap);
   }
-  .pubs-grp > h3::after { content: ''; flex: 1; height: 1px; background: var(--b-default); }
 
   .pubs-rows { margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--b-btn); border-radius: 12px; background: var(--navy-card); }
   .pubs-row {
@@ -130,7 +129,7 @@
     color: var(--t-sub); text-align: center;
   }
   .pubs-ext svg { width: 22px; height: 22px; }
-  .pubs-row h4 { margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.4; }
+  .pubs-row h4 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.4; }
   .pubs-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 5px; font-size: 12.5px; color: var(--t-cap); }
   .pubs-tag {
     padding: 1px 9px; border: 1px solid var(--b-btn); border-radius: 100px;

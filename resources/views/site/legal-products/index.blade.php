@@ -5,7 +5,7 @@
     $pageTitle = $typeMeta ? $typeMeta['name'].' ('.$typeMeta['label'].')' : 'Produk Hukum & Peraturan';
     $pageDesc = $typeMeta
         ? $typeMeta['description']
-        : 'Koleksi resmi perundang-undangan Keluarga Mahasiswa Universitas Islam Indonesia: Konstitusi Pokok (PDKM & GBHKM), Peraturan Mahasiswa (PKM), dan Peraturan Dewan (PDPM).';
+        : 'Koleksi resmi perundang-undangan Keluarga Mahasiswa Universitas Islam Indonesia: Konstitusi Pokok (PDKM & GBHKM), Peraturan Mahasiswa (PKM), dan Peraturan Dewan (PDPM UII).';
     $numberedProducts = $products->filter(fn ($p) => $p->isNumbered());
     $groupedByYear = $numberedProducts->groupBy(fn ($p) => $p->year ?? 'Tanpa tahun');
 @endphp
@@ -54,7 +54,7 @@
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
   .eyebrow2 { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--t-cap); }
   .pg-head h1.big { font-size: clamp(40px, 7vw, 72px); letter-spacing: -2px; line-height: 1.02; margin-bottom: 10px; color: var(--white); font-weight: 800; }
-  .pg-sub { font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--t-body); margin-bottom: 14px; }
+  .pg-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--t-body); margin-bottom: 14px; }
   .pg-desc { max-width: 600px; font-size: 15px; color: var(--t-sub); }
   .hero-btns { margin-top: 24px; }
   .btn.lg { padding: 16px 32px; font-size: 15px; }
@@ -66,11 +66,10 @@
   .seal svg { width: 28px; height: 28px; stroke: var(--white); stroke-width: 2; fill: none; margin: 10px auto; display: block; }
   .sheet small { display: block; font-size: 11px; color: var(--t-cap); margin-bottom: 16px; }
   .sh-mid { font-size: 13px; line-height: 1.6; color: var(--t-sub); margin-bottom: 12px; }
-  .sh-mid b { font-family: 'Wix Madefor Display', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); display: block; margin-bottom: 4px; }
-  .sh-line { height: 1px; background: var(--b-default); margin: 16px 0; }
+  .sh-mid b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); display: block; margin-bottom: 4px; }
   .sh-bot { display: flex; align-items: baseline; justify-content: space-between; }
   .sh-bot small { font-size: 11px; color: var(--t-cap); }
-  .sh-bot strong { font-family: 'Wix Madefor Display', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); }
+  .sh-bot strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); }
 
   .edbar-wrap {
     position: sticky;
@@ -128,7 +127,7 @@
   }
   .edcard .ec-year {
     display: block;
-    font-family: 'Wix Madefor Display', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 28px;
     font-weight: 800;
     color: #ffffff;
@@ -156,19 +155,19 @@
   .facts-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .facts-row > div { background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 10px; padding: 20px; text-align: center; }
   .facts-row small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--t-cap); margin-bottom: 8px; }
-  .facts-row b { font-family: 'Wix Madefor Display', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); }
+  .facts-row b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; color: var(--white); }
 
   .band-wide { padding: 48px 0; }
   .band-wide.alt { background: rgba(0,22,51,0.3); border-top: 1px solid var(--b-default); border-bottom: 1px solid var(--b-default); }
   .band-wide .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
   .sec-h { margin-bottom: 28px; }
   .sec-h .eyebrow2 { margin-bottom: 10px; }
-  .sec-h h2 { font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; color: var(--white); margin-bottom: 8px; }
+  .sec-h h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; color: var(--white); margin-bottom: 8px; }
   .sec-h p { color: var(--t-sub); font-size: 14px; }
 
   .reader { background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 12px; overflow: hidden; }
   .reader-bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--b-default); background: rgba(0,22,51,0.5); }
-  .reader-bar strong { font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); }
+  .reader-bar strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); }
   .btn.sm.dl { padding: 10px 18px; font-size: 12px; }
   .btn.sm.dl svg { width: 14px; height: 14px; }
   .reader-body { min-height: 280px; padding: 24px; }
@@ -178,7 +177,7 @@
   .links { display: flex; flex-direction: column; gap: 16px; }
   .links a { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 10px; transition: all .2s; text-decoration: none; }
   .links a:hover { border-color: var(--b-btn); background: var(--bg-hover); transform: translateX(4px); }
-  .links strong { display: block; font-family: 'Wix Madefor Display', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .links strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
   .links span { font-size: 13.5px; color: var(--t-sub); line-height: 1.6; }
   .links em { display: block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--white); font-style: normal; }
 
@@ -188,15 +187,15 @@
   .crumb a { transition: color .2s; } .crumb a:hover { color: var(--white); }
   .crumb span[aria-hidden] { opacity: .5; }
   .crumb span[aria-current] { color: var(--white); font-weight: 600; }
-  .pg-head h1 { font-size: clamp(40px, 7vw, 72px); letter-spacing: -2px; line-height: 1.02; margin-bottom: 10px; }
-  .pg-sub { font-family: 'Wix Madefor Display', sans-serif; font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--t-body); margin-bottom: 14px; }
+  .pg-head h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 10px; }
+  .pg-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(16px, 2vw, 20px); font-weight: 600; color: var(--t-body); margin-bottom: 14px; }
   .pg-desc { max-width: 600px; font-size: 15px; color: var(--t-sub); }
 
   .pg-stats { border: 1px solid var(--b-btn); border-radius: 8px; background: rgba(0,22,51,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .pg-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 16px 22px; }
   .pg-stat + .pg-stat { border-top: 1px solid var(--b-default); }
   .pg-stat span { font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-cap); }
-  .pg-stat strong { font-family: 'Wix Madefor Display', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); letter-spacing: -.5px; text-align: right; }
+  .pg-stat strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; color: var(--white); letter-spacing: -.5px; text-align: right; }
 
   /* toolbar sticky */
   .pkm-bar { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -226,13 +225,12 @@
   .yr { display: flex; align-items: baseline; gap: 14px; margin: 38px 0 16px; font-size: 30px; letter-spacing: -.8px; }
   .yr:first-child { margin-top: 0; }
   .yr span { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-cap); }
-  .yr::after { content: ''; flex: 1; height: 1px; background: var(--b-default); align-self: center; }
   .docs { display: grid; gap: 10px; }
   .doc { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: center; padding: 18px 20px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 8px; transition: border-color .2s, background .2s; }
   .doc:hover { border-color: var(--b-btn); background: var(--navy-hover); }
   .doc-no { height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--b-btn); border-radius: 8px; }
   .doc-no small { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-cap); line-height: 1; margin-bottom: 4px; }
-  .doc-no b { font-family: 'Wix Madefor Display', sans-serif; font-size: 22px; font-weight: 800; color: var(--white); line-height: 1; }
+  .doc-no b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: var(--white); line-height: 1; }
   .doc-label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--t-cap); }
   .badge { padding: 2px 9px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; letter-spacing: 1px; color: var(--white); }
   .badge-status {
@@ -264,7 +262,7 @@
   .btn.sm:hover svg { transform: none; }
 
   .empty { padding: 64px 24px; text-align: center; border: 1px dashed var(--b-btn); border-radius: 8px; color: var(--t-cap); font-size: 14.5px; }
-  .empty strong { display: block; margin-bottom: 6px; font-family: 'Wix Madefor Display', sans-serif; font-size: 18px; color: var(--white); }
+  .empty strong { display: block; margin-bottom: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; color: var(--white); }
   .empty .btn { margin-top: 18px; }
 
   .note { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 48px; padding: 28px 30px; background: var(--navy-card); border: 1px solid var(--b-btn); border-radius: 12px; }
@@ -437,11 +435,11 @@
   }
 
   .law-hero h1 {
-      font-family: 'Wix Madefor Display', sans-serif;
-      font-size: clamp(30px, 4.6vw, 48px);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
       font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.15;
+      letter-spacing: -1.4px;
+      line-height: 1.08;
       margin-bottom: 12px;
       color: var(--white, #fff);
   }
@@ -478,7 +476,7 @@
       color: var(--t-cap, rgba(255,255,255,0.62));
   }
   .law-stat strong {
-      font-family: 'Wix Madefor Display', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 22px;
       font-weight: 800;
       color: var(--white, #fff);
@@ -557,7 +555,7 @@
       border-bottom: 1px solid var(--b-default, rgba(255,255,255,0.10));
   }
   .sec-title-wrap h2 {
-      font-family: 'Wix Madefor Display', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: clamp(20px, 3vw, 24px);
       font-weight: 800;
       letter-spacing: -.5px;
@@ -610,7 +608,7 @@
       background: rgba(255,255,255,0.08);
       border: 1px solid var(--b-btn, rgba(255,255,255,0.30));
       color: var(--white, #fff);
-      font-family: 'Wix Madefor Display', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 1px;
@@ -821,12 +819,6 @@
       background: rgba(255,255,255,0.08);
       color: var(--white, #fff);
   }
-  .year-group-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--b-default, rgba(255,255,255,0.10));
-  }
 
   .doc-list {
       display: grid;
@@ -877,7 +869,7 @@
       color: var(--t-sub, rgba(255,255,255,0.75));
   }
   .doc-badge-box .b-no {
-      font-family: 'Wix Madefor Display', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 19px;
       font-weight: 800;
       line-height: 1;
@@ -1029,7 +1021,7 @@
   }
   .empty-state strong {
       display: block;
-      font-family: 'Wix Madefor Display', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 16px;
       color: var(--white, #fff);
       margin-bottom: 6px;
@@ -1225,7 +1217,6 @@
           <span class="seal"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z"/></svg></span>
           <small>Keluarga Mahasiswa UII</small>
           <div class="sh-mid"><b>{{ $abbr }}</b><span>Peraturan Keluarga<br>Mahasiswa<br>Universitas Islam Indonesia</span></div>
-          <div class="sh-line"></div>
           <div class="sh-bot"><small>Tahun Terbaru</small><strong id="shYr">{{ $currentEdition['year'] ?? '–' }}</strong></div>
         </div>
       </div>
@@ -1514,7 +1505,7 @@
                       <div class="sec-title-wrap">
                           <div>
                               <h2 id="numbered-heading">Arsip Peraturan Bernomor</h2>
-                              <p>Peraturan teknis tahunan Keluarga Mahasiswa (PKM) dan Peraturan Dewan (PDPM).</p>
+                              <p>Peraturan teknis tahunan Keluarga Mahasiswa (PKM) dan Peraturan Dewan (PDPM UII).</p>
                           </div>
                       </div>
                   @endif
@@ -1568,7 +1559,7 @@
                       @if (empty($groupedByYear))
                           <div class="empty-state">
                               <strong>Belum ada peraturan bernomor</strong>
-                              Dokumen PKM dan PDPM sedang dalam proses pengarsipan digital.
+                              Dokumen PKM dan PDPM UII sedang dalam proses pengarsipan digital.
                           </div>
                       @else
                           @foreach ($groupedByYear as $year => $items)
