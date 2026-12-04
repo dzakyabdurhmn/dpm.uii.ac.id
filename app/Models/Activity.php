@@ -94,10 +94,10 @@ class Activity extends Model
     }
 
     /**
-     * Foto dari album Google Drive, diambil langsung dari folder publik
-     * agar galeri dapat ditampilkan dengan tampilan situs sendiri.
+     * Foto dan video dari album Google Drive, diambil langsung dari folder
+     * publik agar galeri dapat ditampilkan dengan tampilan situs sendiri.
      *
-     * @return array<int, array{id: string, title: string, thumbnail: string, full: string, url: string}>
+     * @return array<int, array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}>
      */
     public function getDrivePhotosAttribute(): array
     {
@@ -111,7 +111,7 @@ class Activity extends Model
             return [self::makeDrivePhoto($driveId, $this->title)];
         }
 
-        $cacheKey = 'activity-drive-photos:'.$driveId;
+        $cacheKey = 'activity-drive-photos:v2:'.$driveId;
         $cached = Cache::get($cacheKey);
 
         if (is_array($cached)) {
@@ -125,7 +125,7 @@ class Activity extends Model
                 ->retry(2, 250)
                 ->get('https://drive.google.com/embeddedfolderview', ['id' => $driveId]);
         } catch (Throwable $exception) {
-            Log::warning('Gagal mengambil foto album Google Drive.', [
+            Log::warning('Gagal mengambil media album Google Drive.', [
                 'drive_id' => $driveId,
                 'error' => $exception->getMessage(),
             ]);
@@ -145,21 +145,25 @@ class Activity extends Model
         $photos = self::parseDriveFolderPhotos($response->body());
 
         if ($photos === []) {
-            Log::warning('Halaman folder Google Drive tidak berisi foto yang dapat dibaca.', [
+            Log::warning('Halaman folder Google Drive tidak berisi media yang dapat dibaca.', [
                 'drive_id' => $driveId,
                 'length' => strlen($response->body()),
             ]);
         }
 
-        // Jangan simpan hasil kosong terlalu lama: kegagalan sementara dari
-        // Google Drive tidak boleh membuat album "hilang" selama 10 menit.
-        Cache::put($cacheKey, $photos, $photos === [] ? now()->addMinute() : now()->addMinutes(10));
+        // Album dibaca ulang secara berkala supaya penambahan dan penghapusan
+        // file di Google Drive ikut terlihat tanpa mengubah data di website.
+        Cache::put($cacheKey, $photos, $photos === [] ? now()->addSeconds(15) : now()->addSeconds(30));
 
         return $photos;
     }
 
+    private const DRIVE_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'heic', 'heif', 'avif'];
+
+    private const DRIVE_VIDEO_EXTENSIONS = ['mp4', 'mov', 'webm', 'm4v', 'avi', 'mkv', '3gp', 'ogv'];
+
     /**
-     * @return array<int, array{id: string, title: string, thumbnail: string, full: string, url: string}>
+     * @return array<int, array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}>
      */
     private static function parseDriveFolderPhotos(string $html): array
     {
@@ -199,33 +203,60 @@ class Activity extends Model
 
             $titleNode = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " flip-entry-title ")]', $entry)->item(0);
             $title = $titleNode instanceof DOMElement
-                ? trim(preg_replace('/s+/u', ' ', $titleNode->textContent))
+                ? trim(preg_replace('/\s+/u', ' ', $titleNode->textContent))
                 : '';
 
             $imageNode = $xpath->query('.//img', $entry)->item(0);
             $alt = $imageNode instanceof DOMElement ? strtolower($imageNode->getAttribute('alt')) : '';
 
-            $isImage = preg_match('/.(jpe?g|png|webp|gif|bmp|heic|heif)$/i', $title) === 1
-                || str_contains($alt, 'image');
+            $type = self::driveMediaType($title, $alt);
 
-            if (! $isImage) {
+            if ($type === null) {
                 continue;
             }
 
-            $photos[] = self::makeDrivePhoto($matches[1], $title);
+            $photos[] = self::makeDrivePhoto($matches[1], $title, $type);
         }
 
         return array_values($photos);
     }
 
-    /**
-     * @return array{id: string, title: string, thumbnail: string, full: string, url: string}
-     */
-    private static function makeDrivePhoto(string $fileId, string $title): array
+    private static function driveMediaType(string $title, string $alt = ''): ?string
     {
+        $extension = strtolower(pathinfo(trim($title), PATHINFO_EXTENSION));
+
+        if (in_array($extension, self::DRIVE_IMAGE_EXTENSIONS, true)) {
+            return 'image';
+        }
+
+        if (in_array($extension, self::DRIVE_VIDEO_EXTENSIONS, true)) {
+            return 'video';
+        }
+
+        $alt = strtolower($alt);
+
+        if (str_contains($alt, 'video')) {
+            return 'video';
+        }
+
+        if (str_contains($alt, 'image')) {
+            return 'image';
+        }
+
+        return null;
+    }
+
+    /**
+     * @return array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}
+     */
+    private static function makeDrivePhoto(string $fileId, string $title, string $type = 'image'): array
+    {
+        $isVideo = $type === 'video';
+
         return [
             'id' => $fileId,
-            'title' => $title !== '' ? $title : 'Foto kegiatan',
+            'title' => $title !== '' ? $title : ($isVideo ? 'Video kegiatan' : 'Foto kegiatan'),
+            'type' => $isVideo ? 'video' : 'image',
             'thumbnail' => 'https://drive.google.com/thumbnail?id='.$fileId.'&sz=w1200',
             'full' => 'https://drive.google.com/thumbnail?id='.$fileId.'&sz=w2400',
             'url' => 'https://drive.google.com/file/d/'.$fileId.'/view',

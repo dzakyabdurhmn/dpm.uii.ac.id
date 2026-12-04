@@ -38,42 +38,60 @@
 
                 <div class="doc-gallery-head">
                     <div>
-                        <p class="doc-eyebrow">Album Foto</p>
-                        <h2>Semua foto kegiatan</h2>
+                        <p class="doc-eyebrow">Album Media</p>
+                        <h2>Semua foto &amp; video kegiatan</h2>
                     </div>
 
                     @if ($photoCount > 0)
-                        <span class="doc-gallery-total">{{ $photoCount }} foto</span>
+                        <span class="doc-gallery-total">{{ $photoCount }} media</span>
                     @endif
                 </div>
 
                 @if ($photoCount > 0)
                     <div class="doc-gallery-grid" data-drive-gallery>
                         @foreach ($photos as $photo)
+                            @php($isVideo = $photo['type'] === 'video')
                             <a href="{{ $photo['url'] }}"
-                               class="doc-photo"
+                               class="doc-photo{{ $isVideo ? ' doc-photo-video' : '' }}"
                                title="{{ $photo['title'] }}"
-                               aria-label="Perbesar foto: {{ $photo['title'] }}"
+                               aria-label="{{ $isVideo ? 'Putar video' : 'Perbesar foto' }}: {{ $photo['title'] }}"
                                target="_blank"
                                rel="noopener noreferrer"
                                data-gallery-item
+                               data-type="{{ $photo['type'] }}"
+                               data-file-id="{{ $photo['id'] }}"
                                data-full="{{ $photo['full'] }}"
                                data-title="{{ $photo['title'] }}">
                                 <img src="{{ $photo['thumbnail'] }}"
                                      alt="{{ $photo['title'] }}"
                                      loading="lazy"
                                      decoding="async">
+
+                                @if ($isVideo)
+                                    <span class="doc-photo-badge">Video</span>
+                                    <span class="doc-photo-play" aria-hidden="true">
+                                        <span>
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                                        </span>
+                                    </span>
+                                @endif
+
                                 <span class="doc-photo-shade" aria-hidden="true"></span>
                                 <span class="doc-photo-hint">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-                                    Perbesar
+                                    @if ($isVideo)
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                        Putar video
+                                    @else
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                                        Perbesar
+                                    @endif
                                 </span>
                             </a>
                         @endforeach
                     </div>
 
                     <div class="doc-lightbox" data-lightbox hidden>
-                        <div class="doc-lightbox-stage" role="dialog" aria-modal="true" aria-label="Galeri foto {{ $activity->title }}">
+                        <div class="doc-lightbox-stage" role="dialog" aria-modal="true" aria-label="Galeri media {{ $activity->title }}">
                             <button type="button" class="doc-lightbox-close" data-lightbox-close aria-label="Tutup galeri">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                             </button>
@@ -81,10 +99,11 @@
                             <div class="doc-lightbox-frame">
                                 <span class="doc-lightbox-loader" data-lightbox-loader aria-hidden="true"></span>
                                 <img src="" alt="" data-lightbox-image>
+                                <div class="doc-lightbox-player" data-lightbox-player hidden></div>
                             </div>
 
                             <div class="doc-lightbox-footer">
-                                <button type="button" class="doc-lightbox-nav" data-lightbox-prev aria-label="Foto sebelumnya">
+                                <button type="button" class="doc-lightbox-nav" data-lightbox-prev aria-label="Media sebelumnya">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
                                 </button>
 
@@ -93,7 +112,7 @@
                                     <span data-lightbox-counter></span>
                                 </div>
 
-                                <button type="button" class="doc-lightbox-nav" data-lightbox-next aria-label="Foto berikutnya">
+                                <button type="button" class="doc-lightbox-nav" data-lightbox-next aria-label="Media berikutnya">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                                 </button>
                             </div>
@@ -105,7 +124,7 @@
                         <h2>Album belum bisa ditampilkan</h2>
                         <p>
                             Pastikan folder Google Drive sudah dibagikan sebagai
-                            <strong>“Siapa saja yang memiliki link”</strong> dan berisi foto.
+                            <strong>“Siapa saja yang memiliki link”</strong> dan berisi foto atau video.
                             Jika sudah, coba muat ulang halaman beberapa saat lagi.
                         </p>
                     </div>
@@ -154,27 +173,64 @@
             const items = Array.from(gallery.querySelectorAll('[data-gallery-item]'));
             const image = lightbox.querySelector('[data-lightbox-image]');
             const loader = lightbox.querySelector('[data-lightbox-loader]');
+            const player = lightbox.querySelector('[data-lightbox-player]');
             const title = lightbox.querySelector('[data-lightbox-title]');
             const counter = lightbox.querySelector('[data-lightbox-counter]');
             const closeButton = lightbox.querySelector('[data-lightbox-close]');
             const prevButton = lightbox.querySelector('[data-lightbox-prev]');
             const nextButton = lightbox.querySelector('[data-lightbox-next]');
 
-            if (!items.length || !image || !loader || !closeButton || !prevButton || !nextButton) {
+            if (!items.length || !image || !loader || !player || !closeButton || !prevButton || !nextButton) {
                 return;
             }
 
             let currentIndex = 0;
             let lastFocused = null;
+            let videoFrame = null;
+
+            const clearVideo = () => {
+                if (videoFrame) {
+                    videoFrame.remove();
+                    videoFrame = null;
+                }
+
+                player.hidden = true;
+            };
+
+            const renderVideo = (item) => {
+                videoFrame = document.createElement('iframe');
+                videoFrame.src = 'https://drive.google.com/file/d/' + item.dataset.fileId + '/preview';
+                videoFrame.title = 'Video: ' + item.dataset.title;
+                videoFrame.allow = 'autoplay; fullscreen; encrypted-media';
+                videoFrame.setAttribute('allowfullscreen', '');
+                videoFrame.loading = 'eager';
+                videoFrame.referrerPolicy = 'no-referrer';
+                videoFrame.addEventListener('load', () => {
+                    loader.hidden = true;
+                });
+
+                loader.hidden = false;
+                image.hidden = true;
+                image.removeAttribute('src');
+                player.replaceChildren(videoFrame);
+                player.hidden = false;
+            };
 
             const render = () => {
                 const item = items[currentIndex];
 
+                clearVideo();
                 loader.hidden = false;
-                image.src = item.dataset.full;
+                image.hidden = false;
                 image.alt = item.dataset.title;
                 title.textContent = item.dataset.title;
                 counter.textContent = (currentIndex + 1) + ' / ' + items.length;
+
+                if (item.dataset.type === 'video') {
+                    renderVideo(item);
+                } else {
+                    image.src = item.dataset.full;
+                }
             };
 
             const open = (index) => {
@@ -189,7 +245,10 @@
             const close = () => {
                 lightbox.hidden = true;
                 document.body.style.overflow = '';
+                clearVideo();
+                image.hidden = false;
                 image.removeAttribute('src');
+                loader.hidden = true;
 
                 if (lastFocused instanceof HTMLElement) {
                     lastFocused.focus();
@@ -209,11 +268,15 @@
             });
 
             image.addEventListener('load', () => {
-                loader.hidden = true;
+                if (!image.hidden) {
+                    loader.hidden = true;
+                }
             });
 
             image.addEventListener('error', () => {
-                loader.hidden = true;
+                if (!image.hidden) {
+                    loader.hidden = true;
+                }
             });
 
             closeButton.addEventListener('click', close);

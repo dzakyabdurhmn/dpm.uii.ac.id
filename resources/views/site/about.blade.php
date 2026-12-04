@@ -107,7 +107,6 @@
         .about-prose--sambutan p { text-align: justify; }
         .about-prose--sambutan > p:first-child { margin-bottom: 26px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; line-height: 1.55; letter-spacing: -.2px; color: #fff; }
         .about-prose--sambutan > p:nth-child(2) { font-size: 17px; font-weight: 600; color: rgba(255,255,255,.95); }
-        .about-prose--sambutan > p:nth-child(3)::first-letter { float: left; margin: .08em 12px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 4.1em; font-weight: 800; line-height: .78; color: #fff; }
         .about-signature { display: grid; justify-items: start; gap: 3px; margin-top: 38px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12); }
         .about-signature-role { font-family: var(--font-heading); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.62); }
         .about-signature-name { margin: 3px 0 7px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(21px, 2.8vw, 27px); font-weight: 800; line-height: 1.2; letter-spacing: -.4px; color: #fff; }
@@ -140,7 +139,6 @@
             .about-section { padding: 34px 0 52px; }
             .about-units-grid { grid-template-columns: 1fr; }
             .about-panel--letter .about-panel-body::before { top: 0; right: 16px; font-size: 120px; }
-            .about-prose--sambutan > p:nth-child(3)::first-letter { font-size: 3.4em; margin-right: 9px; }
         }
     </style>
 

@@ -42,10 +42,14 @@ class DocumentationTest extends TestCase
         $this->get(route('documentation.show', $activity))
             ->assertOk()
             ->assertSee('Aksi Demo')
-            ->assertSee('1 foto')
+            ->assertSee('2 media')
             ->assertSee('Foto Uji.jpg')
+            ->assertSee('Video Uji.mp4')
+            ->assertSee('data-type="video"', false)
             ->assertSee('https://drive.google.com/thumbnail?id=1FotoUji1234567890&amp;sz=w1200', false)
             ->assertSee('https://drive.google.com/file/d/1FotoUji1234567890/view', false)
+            ->assertSee('https://drive.google.com/file/d/1VideoUji1234567890/view', false)
+            ->assertDontSee('Undangan.pdf')
             ->assertDontSee('Buka di Google Drive')
             ->assertDontSee('Foto dimuat langsung dari album Google Drive')
             ->assertDontSee('<iframe', false);
@@ -150,6 +154,18 @@ class DocumentationTest extends TestCase
                                 </div>
                             </div>
                             <div class="flip-entry-title">Foto Uji.jpg</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/file/d/1VideoUji1234567890/view?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://lh3.googleusercontent.com/video=s190" alt="Video">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Video Uji.mp4</div>
                         </a>
                     </div>
                 </div>
