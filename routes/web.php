@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\ComplaintController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Site\AboutController;
 use App\Http\Controllers\Site\AspirasiController;
 use App\Http\Controllers\Site\BioLinkController;
 use App\Http\Controllers\Site\DistribusiDanaController;
+use App\Http\Controllers\Site\DocumentationController;
 use App\Http\Controllers\Site\DocumentController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\HumasController;
@@ -54,6 +56,9 @@ Route::get('/dana/lpj', [DocumentController::class, 'lpj'])->name('documents.lpj
 Route::get('/dana/lha', [DocumentController::class, 'lha'])->name('documents.lha');
 Route::get('/dana/distribusi-dana', [DistribusiDanaController::class, 'index'])->name('dana.distribusi');
 Route::get('/dana/{category:slug}', [DocumentController::class, 'danaCategory'])->name('documents.dana.category');
+
+Route::get('/dokumentasi-kegiatan', [DocumentationController::class, 'index'])->name('documentation.index');
+Route::get('/dokumentasi-kegiatan/{activity:slug}', [DocumentationController::class, 'show'])->name('documentation.show');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita-kegiatan', [NewsController::class, 'activities'])->name('news.activities');
@@ -104,6 +109,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('periode-kerja/{period}', [PeriodController::class, 'context'])->name('periods.context');
 
         Route::resource('posts', PostController::class)->except(['show']);
+        Route::resource('dokumentasi-kegiatan', AdminActivityController::class)
+            ->except(['show'])
+            ->parameters(['dokumentasi-kegiatan' => 'activity'])
+            ->names('activities');
         Route::resource('documents', AdminDocumentController::class)->except(['show']);
         Route::resource('legal-products', AdminLegalProductController::class)->except(['show']);
 

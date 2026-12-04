@@ -9,6 +9,7 @@
         ]],
         ['group' => 'Konten', 'items' => [
             ['label' => 'Berita & Pengumuman', 'url' => route('admin.posts.index'), 'match' => 'admin.posts.*'],
+            ['label' => 'Dokumentasi Kegiatan', 'url' => route('admin.activities.index'), 'match' => 'admin.activities.*'],
             ['label' => 'Produk Hukum', 'url' => route('admin.legal-products.index'), 'match' => 'admin.legal-products.*'],
             ['label' => 'Dokumen & Publikasi', 'url' => route('admin.documents.index'), 'match' => 'admin.documents.*'],
             ['label' => 'Kategori Dokumen', 'url' => route('admin.document-categories.index'), 'match' => 'admin.document-categories.*'],

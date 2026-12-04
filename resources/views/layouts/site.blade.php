@@ -570,6 +570,7 @@
               </div>
               <div class="mega-links">
                 <a href="{{ route('documents.index') }}"><span>Surat Keputusan<small>Keputusan dan ketetapan resmi per periode</small></span></a>
+                <a href="{{ route('documentation.index') }}"><span>Dokumentasi Kegiatan<small>Galeri foto kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.index') }}"><span>Berita Kegiatan<small>Kabar dan dokumentasi kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.announcements') }}"><span>Pengumuman<small>Informasi resmi untuk mahasiswa</small></span></a>
                 <div class="sub-group">
