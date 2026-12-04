@@ -557,19 +557,20 @@
           <a href="{{ url('/laporan-kinerja') }}">LAPORAN KINERJA</a>
         </li>
         <li class="nav-item">
-          <a href="{{ route('documents.index') }}">PUBLIKASI <svg class="chev" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></a>
+          <a href="{{ route('publications.keputusan') }}">PUBLIKASI <svg class="chev" viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></a>
           <div class="mega">
             <div class="mega-inner">
               <div class="mega-info">
                 <span class="eyebrow">Publikasi Resmi</span>
                 <h2>PUBLIKASI</h2>
-                <p>Arsip keputusan, ketetapan, laporan kinerja, berita, dan pengumuman resmi DPM UII dalam satu tempat.</p>
+                <p>Surat keputusan, surat ketetapan, dan keterangan akademik DPM UII, masing-masing tersedia di halaman terpisah dan dikelompokkan per periode.</p>
                 <div class="mega-docs">
-                  <a href="{{ route('documents.index') }}">Arsip Dokumen DPM UII<small>Keputusan, ketetapan, dan laporan per periode</small></a>
+                  <a href="{{ route('publications.keputusan') }}">Surat Keputusan<small>Keputusan resmi DPM UII per periode</small></a>
+                  <a href="{{ route('publications.ketetapan') }}">Surat Ketetapan<small>Ketetapan sidang paripurna per periode</small></a>
+                  <a href="{{ route('publications.keterangan-akademik') }}">Keterangan Akademik<small>Surat keterangan akademik DPM UII</small></a>
                 </div>
               </div>
               <div class="mega-links">
-                <a href="{{ route('documents.index') }}"><span>Surat Keputusan<small>Keputusan dan ketetapan resmi per periode</small></span></a>
                 <a href="{{ route('documentation.index') }}"><span>Dokumentasi Kegiatan<small>Galeri foto kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.index') }}"><span>Berita Kegiatan<small>Kabar dan dokumentasi kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.announcements') }}"><span>Pengumuman<small>Informasi resmi untuk mahasiswa</small></span></a>
@@ -581,10 +582,10 @@
                   </div>
                 </div>
               </div>
-              <a class="mega-feature" href="{{ route('documents.index') }}">
+              <a class="mega-feature" href="{{ route('publications.keputusan') }}">
                 <div class="mf-art" aria-hidden="true"><img src="{{ asset('images/hero-4-dokumen.webp') }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"></div>
                 <img src="{{ asset('images/hero-overlay-dokumen.jpg') }}" alt="" loading="lazy" onerror="this.remove()">
-                <div class="mf-cap"><strong>Arsip Dokumen</strong><span>Telusuri dokumen resmi DPM UII berdasarkan periode dan jenis.</span></div>
+                <div class="mf-cap"><strong>Publikasi Resmi</strong><span>Telusuri surat keputusan, ketetapan, dan keterangan akademik DPM UII per periode.</span></div>
                 <span class="mf-arrow" aria-hidden="true">↗</span>
               </a>
             </div>

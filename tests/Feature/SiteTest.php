@@ -103,7 +103,7 @@ class SiteTest extends TestCase
 
     public function test_document_download_counts_and_redirects(): void
     {
-        $category = DocumentCategory::query()->firstOrFail();
+        $category = DocumentCategory::query()->where('slug', 'surat-keputusan')->firstOrFail();
 
         $document = Document::query()->create([
             'document_category_id' => $category->id,
@@ -115,7 +115,7 @@ class SiteTest extends TestCase
             'published_at' => now()->subDay(),
         ]);
 
-        $this->get(route('documents.index'))->assertOk()->assertSee('Laporan Keuangan Triwulan I');
+        $this->get(route('publications.keputusan'))->assertOk()->assertSee('Laporan Keuangan Triwulan I');
 
         $this->get(route('documents.download', $document))
             ->assertRedirect('https://drive.google.com/file/d/example/view');
@@ -129,7 +129,7 @@ class SiteTest extends TestCase
             ->assertOk()
             ->assertSee('@dpmuii')
             ->assertSee('Produk Hukum')
-            ->assertSee('Dokumen dan Publikasi')
+            ->assertSee('Surat Ketetapan')
             ->assertSee('SOP Penerimaan Kunjungan Lembaga')
             ->assertSee('https://drive.google.com/file/d/1xJGAk8FctatV3Gc5QWZxQMAKVcssZpFj/view?usp=sharing')
             ->assertSee('Formulir Permohonan Dana Taktis')
@@ -164,36 +164,48 @@ class SiteTest extends TestCase
             ->assertSee('PDPM');
     }
 
-    public function test_documents_page_filters_by_publication_type_and_search(): void
+    public function test_publication_pages_are_separated_by_type(): void
     {
         $keputusan = DocumentCategory::query()->where('slug', 'surat-keputusan')->firstOrFail();
-        $laporan = DocumentCategory::query()->where('slug', 'laporan-kinerja')->firstOrFail();
+        $ketetapan = DocumentCategory::query()->where('slug', 'surat-ketetapan')->firstOrFail();
+        $akademik = DocumentCategory::query()->where('slug', 'keterangan-akademik')->firstOrFail();
 
-        Document::query()->create([
-            'document_category_id' => $keputusan->id,
-            'title' => 'Keputusan Uji Publikasi',
-            'external_url' => 'https://example.com/keputusan.pdf',
-            'year' => 2026,
-            'published_at' => now()->subDay(),
-        ]);
+        foreach ([
+            [$keputusan, 'Keputusan Uji Publikasi'],
+            [$ketetapan, 'Ketetapan Uji Publikasi'],
+            [$akademik, 'Keterangan Uji Publikasi'],
+        ] as [$category, $title]) {
+            Document::query()->create([
+                'document_category_id' => $category->id,
+                'title' => $title,
+                'external_url' => 'https://example.com/'.$category->slug.'.pdf',
+                'year' => 2026,
+                'published_at' => now()->subDay(),
+            ]);
+        }
 
-        Document::query()->create([
-            'document_category_id' => $laporan->id,
-            'title' => 'Laporan Uji Publikasi',
-            'external_url' => 'https://example.com/laporan.pdf',
-            'year' => 2026,
-            'published_at' => now()->subDay(),
-        ]);
-
-        $this->get(route('documents.index', ['periode' => 'all', 'jenis' => 'keputusan']))
+        $this->get(route('publications.keputusan', ['periode' => 'all']))
             ->assertOk()
             ->assertSee('Keputusan Uji Publikasi')
-            ->assertDontSee('Laporan Uji Publikasi');
+            ->assertDontSee('Ketetapan Uji Publikasi')
+            ->assertDontSee('Keterangan Uji Publikasi');
 
-        $this->get(route('documents.index', ['periode' => 'all', 'q' => 'Laporan Uji']))
+        $this->get(route('publications.ketetapan', ['periode' => 'all']))
             ->assertOk()
-            ->assertSee('Laporan Uji Publikasi')
-            ->assertDontSee('Keputusan Uji Publikasi');
+            ->assertSee('Ketetapan Uji Publikasi')
+            ->assertDontSee('Keputusan Uji Publikasi')
+            ->assertDontSee('Keterangan Uji Publikasi');
+
+        $this->get(route('publications.keterangan-akademik', ['periode' => 'all']))
+            ->assertOk()
+            ->assertSee('Keterangan Uji Publikasi')
+            ->assertDontSee('Keputusan Uji Publikasi')
+            ->assertDontSee('Ketetapan Uji Publikasi');
+
+        $this->get(route('publications.keputusan', ['periode' => 'all', 'q' => 'Keputusan Uji']))
+            ->assertOk()
+            ->assertSee('Keputusan Uji Publikasi')
+            ->assertDontSee('Ketetapan Uji Publikasi');
     }
 
     public function test_lpj_and_lha_pages_group_documents_from_the_database(): void
@@ -237,6 +249,7 @@ class SiteTest extends TestCase
 
     public function test_removed_publication_pages_no_longer_exist(): void
     {
+        $this->get('/dokumen')->assertNotFound();
         $this->get('/keputusan')->assertNotFound();
         $this->get('/dokumen/kategori/surat-keputusan')->assertNotFound();
     }

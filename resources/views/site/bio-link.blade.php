@@ -247,11 +247,31 @@
         </a>
       </li>
       <li>
-        <a class="lnk" href="{{ route('documents.index') }}">
+        <a class="lnk" href="{{ route('publications.keputusan') }}">
           <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
           <span class="tx">
-            <strong>Dokumen dan Publikasi</strong>
-            <small>Keputusan, ketetapan, laporan kinerja, berita &amp; pengumuman</small>
+            <strong>Surat Keputusan</strong>
+            <small>Keputusan resmi DPM UII per periode</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="lnk" href="{{ route('publications.ketetapan') }}">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <span class="tx">
+            <strong>Surat Ketetapan</strong>
+            <small>Ketetapan sidang paripurna DPM UII</small>
+          </span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="lnk" href="{{ route('publications.keterangan-akademik') }}">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+          <span class="tx">
+            <strong>Keterangan Akademik</strong>
+            <small>Surat keterangan akademik DPM UII</small>
           </span>
           <span class="go" aria-hidden="true">→</span>
         </a>

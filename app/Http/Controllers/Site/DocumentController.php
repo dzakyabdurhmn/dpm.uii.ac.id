@@ -14,43 +14,73 @@ use Illuminate\View\View;
 class DocumentController extends Controller
 {
     /**
-     * Jenis publikasi yang tampil di halaman Dokumen dan Publikasi.
+     * Arsip publikasi resmi; setiap jenis tampil di halaman terpisah.
      *
-     * @var array<string, string>
+     * @var array<string, array{label: string, description: string}>
      */
     private const PUBLICATION_TYPES = [
-        'keputusan' => 'Keputusan',
-        'ketetapan' => 'Ketetapan',
-        'laporan' => 'Laporan Kinerja',
-        'dokumen' => 'Dokumen Resmi',
+        'keputusan' => [
+            'label' => 'Surat Keputusan',
+            'description' => 'Surat keputusan DPM UII beserta badan kelengkapan dewan, DPM fakultas, dan lembaga, dikelompokkan per periode kepengurusan.',
+        ],
+        'ketetapan' => [
+            'label' => 'Surat Ketetapan',
+            'description' => 'Surat ketetapan dan penetapan DPM UII yang ditetapkan dalam sidang paripurna, dikelompokkan per periode kepengurusan.',
+        ],
+        'keterangan-akademik' => [
+            'label' => 'Keterangan Akademik',
+            'description' => 'Surat keterangan akademik yang diterbitkan DPM UII, dikelompokkan per periode kepengurusan.',
+        ],
     ];
 
     /**
-     * Dokumen dan Publikasi: satu arsip untuk keputusan, ketetapan, laporan
-     * kinerja, dan dokumen resmi DPM UII, dikelompokkan per periode.
+     * Arsip Surat Keputusan DPM UII.
      */
-    public function index(Request $request): View
+    public function keputusan(Request $request): View
     {
+        return $this->publication($request, 'keputusan');
+    }
+
+    /**
+     * Arsip Surat Ketetapan DPM UII.
+     */
+    public function ketetapan(Request $request): View
+    {
+        return $this->publication($request, 'ketetapan');
+    }
+
+    /**
+     * Arsip Keterangan Akademik DPM UII.
+     */
+    public function keteranganAkademik(Request $request): View
+    {
+        return $this->publication($request, 'keterangan-akademik');
+    }
+
+    /**
+     * Satu jenis publikasi resmi pada halaman terpisah, dikelompokkan per periode.
+     */
+    private function publication(Request $request, string $type): View
+    {
+        $configuration = self::PUBLICATION_TYPES[$type];
+
         $categories = DocumentCategory::query()->orderBy('sort_order')->get();
-        $categoryType = $categories->mapWithKeys(
-            fn (DocumentCategory $category): array => [$category->id => $this->publicationType($category)],
-        );
 
         $categoryIdsByType = collect(self::PUBLICATION_TYPES)->map(
-            fn (string $label, string $key): array => $categories
+            fn (array $configuration, string $key): array => $categories
                 ->filter(fn (DocumentCategory $category): bool => $this->publicationType($category) === $key)
                 ->pluck('id')
                 ->all(),
         );
 
-        $totalCategoryCounts = Document::query()
+        $categoryCounts = Document::query()
             ->published()
             ->selectRaw('document_category_id, count(*) as aggregate')
             ->groupBy('document_category_id')
             ->pluck('aggregate', 'document_category_id');
 
         $typeCounts = collect(self::PUBLICATION_TYPES)->map(
-            fn (string $label, string $key): int => (int) $totalCategoryCounts
+            fn (array $configuration, string $key): int => (int) $categoryCounts
                 ->only($categoryIdsByType[$key])
                 ->sum(),
         );
@@ -59,24 +89,20 @@ class DocumentController extends Controller
 
         $periodDocCounts = Document::query()
             ->published()
+            ->whereIn('document_category_id', $categoryIdsByType[$type])
             ->selectRaw('period_id, count(*) as aggregate')
             ->groupBy('period_id')
             ->pluck('aggregate', 'period_id');
 
         $selectedPeriod = $this->selectedPeriod($request, $periods, $periodDocCounts);
 
-        $type = $this->queryString($request, 'jenis');
-        if ($type === null || ! array_key_exists($type, self::PUBLICATION_TYPES)) {
-            $type = 'semua';
-        }
-
         $search = $this->queryString($request, 'q');
 
         $documents = Document::query()
             ->published()
             ->with(['category.parent'])
+            ->whereIn('document_category_id', $categoryIdsByType[$type])
             ->when($selectedPeriod, fn ($query) => $query->where('period_id', $selectedPeriod->id))
-            ->when($type !== 'semua', fn ($query) => $query->whereIn('document_category_id', $categoryIdsByType[$type]))
             ->when($search, fn ($query) => $query->where(function ($query) use ($search): void {
                 $query->where('title', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%");
@@ -86,44 +112,18 @@ class DocumentController extends Controller
             ->orderBy('title')
             ->get();
 
-        $periodCategoryCounts = Document::query()
-            ->published()
-            ->when($selectedPeriod, fn ($query) => $query->where('period_id', $selectedPeriod->id))
-            ->selectRaw('document_category_id, count(*) as aggregate')
-            ->groupBy('document_category_id')
-            ->pluck('aggregate', 'document_category_id');
-
-        $periodTypeCounts = collect(self::PUBLICATION_TYPES)->map(
-            fn (string $label, string $key): int => (int) $periodCategoryCounts
-                ->filter(fn (int|string $count, int|string $categoryId): bool => ($categoryType[$categoryId] ?? 'dokumen') === $key)
-                ->sum(),
-        );
-
-        $groups = collect(self::PUBLICATION_TYPES)
-            ->map(fn (string $label, string $key): array => [
-                'key' => $key,
-                'label' => $label,
-                'documents' => $documents
-                    ->filter(fn (Document $document): bool => $this->publicationType($document->category) === $key)
-                    ->values(),
-            ])
-            ->filter(fn (array $group): bool => $group['documents']->isNotEmpty())
-            ->values();
-
-        return view('site.documents.publications', [
+        return view('site.documents.publication', [
+            'type' => $type,
+            'routeName' => 'publications.'.$type,
+            'label' => $configuration['label'],
+            'description' => $configuration['description'],
             'types' => self::PUBLICATION_TYPES,
             'typeCounts' => $typeCounts,
-            'periodTypeCounts' => $periodTypeCounts,
             'periods' => $periods,
             'periodDocCounts' => $periodDocCounts,
             'selectedPeriod' => $selectedPeriod,
-            'groups' => $groups,
-            'totalCount' => $documents->count(),
-            'filters' => [
-                'periode' => $selectedPeriod?->id ?? 'all',
-                'jenis' => $type,
-                'q' => $search,
-            ],
+            'documents' => $documents,
+            'search' => $search,
         ]);
     }
 
@@ -214,23 +214,22 @@ class DocumentController extends Controller
         return redirect()->away($document->download_url);
     }
 
-    private function publicationType(?DocumentCategory $category): string
+    /**
+     * Jenis publikasi resmi untuk sebuah kategori, bila termasuk arsip publikasi.
+     */
+    private function publicationType(?DocumentCategory $category): ?string
     {
         if ($category === null) {
-            return 'dokumen';
+            return null;
         }
 
-        return match ($category->slug) {
-            'surat-ketetapan' => 'ketetapan',
-            'laporan-kinerja' => 'laporan',
-            'surat-keputusan' => 'keputusan',
-            default => $category->parent?->slug === 'surat-keputusan'
-                ? 'keputusan'
-                : match ($category->group) {
-                    'Keputusan' => 'keputusan',
-                    'Kinerja', 'Laporan' => 'laporan',
-                    default => 'dokumen',
-                },
+        return match (true) {
+            $category->slug === 'surat-ketetapan', $category->group === 'Ketetapan' => 'ketetapan',
+            $category->slug === 'keterangan-akademik', $category->group === 'Akademik' => 'keterangan-akademik',
+            $category->slug === 'surat-keputusan',
+            $category->group === 'Keputusan',
+            $category->parent?->slug === 'surat-keputusan' => 'keputusan',
+            default => null,
         };
     }
 

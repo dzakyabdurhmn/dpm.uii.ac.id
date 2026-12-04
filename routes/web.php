@@ -48,8 +48,10 @@ Route::get('/produk-hukum/{type}', [LegalProductController::class, 'type'])->nam
     ->whereIn('type', array_keys(LegalProduct::TYPES));
 Route::get('/produk-hukum/{legalProduct:slug}/unduh', [LegalProductController::class, 'download'])->name('legal-products.download');
 
-Route::get('/dokumen', [DocumentController::class, 'index'])->name('documents.index');
-Route::get('/dokumen/{document:slug}/unduh', [DocumentController::class, 'download'])->name('documents.download');
+Route::get('/publikasi/surat-keputusan', [DocumentController::class, 'keputusan'])->name('publications.keputusan');
+Route::get('/publikasi/surat-ketetapan', [DocumentController::class, 'ketetapan'])->name('publications.ketetapan');
+Route::get('/publikasi/keterangan-akademik', [DocumentController::class, 'keteranganAkademik'])->name('publications.keterangan-akademik');
+Route::get('/publikasi/{document:slug}/unduh', [DocumentController::class, 'download'])->name('documents.download');
 
 Route::get('/dana', [DocumentController::class, 'dana'])->name('documents.dana');
 Route::get('/dana/lpj', [DocumentController::class, 'lpj'])->name('documents.lpj');

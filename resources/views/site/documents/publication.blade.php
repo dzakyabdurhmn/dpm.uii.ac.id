@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
-@section('title', 'Dokumen dan Publikasi — '.($siteSettings['site_name'] ?? 'DPM UII'))
-@section('meta_description', 'Arsip resmi DPM UII: surat keputusan, ketetapan, laporan kinerja, dan dokumen resmi yang dikelompokkan per periode kepengurusan.')
+@section('title', $label.' — '.($siteSettings['site_name'] ?? 'DPM UII'))
+@section('meta_description', $description)
 
 @push('styles')
 <style>
@@ -31,7 +31,7 @@
 
   /* ---------- Ringkasan jenis ---------- */
   .pubs-sum { border-bottom: 1px solid var(--b-default); background: var(--navy-card); }
-  .pubs-sum .container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pubs-sum .container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pubs-sm {
     display: block; padding: 26px 24px;
     border-left: 1px solid var(--b-default);
@@ -80,18 +80,8 @@
     margin-bottom: 26px; padding: 12px;
     border: 1px solid var(--b-btn); border-radius: 12px; background: var(--navy-card);
   }
-  .pubs-cats { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pubs-cats a {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 14px; border: 1px solid transparent; border-radius: 100px;
-    color: var(--t-sub); font-size: 13.5px; font-weight: 600;
-    transition: background .2s, border-color .2s, color .2s;
-  }
-  .pubs-cats a:hover { background: var(--bg-hover); color: var(--white); }
-  .pubs-cats a[aria-current="true"] { border-color: var(--b-btn-hover); background: var(--navy-hover); color: var(--white); }
-  .pubs-cats em { font-style: normal; padding: 1px 7px; border-radius: 100px; background: rgba(255,255,255,.10); font-size: 11.5px; }
 
-  .pubs-srch { position: relative; flex: 1 1 220px; max-width: 320px; }
+  .pubs-srch { position: relative; flex: 1 1 220px; max-width: 320px; margin-left: auto; }
   .pubs-srch input {
     width: 100%; height: 40px; padding: 0 14px 0 38px;
     border: 1px solid var(--b-btn); border-radius: 8px;
@@ -164,22 +154,19 @@
     .pubs-ext { display: none; }
     .pubs-acts .btn { flex: 1; justify-content: center; }
     .pubs-srch { max-width: none; }
-    .pubs-cats { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
-    .pubs-cats a { flex: none; }
   }
 </style>
 @endpush
 
 @section('content')
     @php
-        $documentsUrl = function (array $overrides = []) use ($filters): string {
+        $pageUrl = function (array $overrides = []) use ($routeName, $selectedPeriod, $search): string {
             $query = array_merge([
-                'periode' => $filters['periode'],
-                'jenis' => $filters['jenis'] === 'semua' ? null : $filters['jenis'],
-                'q' => $filters['q'],
+                'periode' => $selectedPeriod?->id ?? 'all',
+                'q' => $search,
             ], $overrides);
 
-            return route('documents.index', array_filter(
+            return route($routeName, array_filter(
                 $query,
                 fn ($value): bool => $value !== null && $value !== '',
             ));
@@ -193,11 +180,13 @@
                     <nav class="pubs-crumb" aria-label="Breadcrumb">
                         <a href="{{ route('home') }}">Beranda</a>
                         <span aria-hidden="true">/</span>
-                        <span aria-current="page">Dokumen dan Publikasi</span>
+                        <span>Publikasi</span>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">{{ $label }}</span>
                     </nav>
-                    <span class="eyebrow">Arsip Resmi</span>
-                    <h1>Dokumen dan Publikasi</h1>
-                    <p>Keputusan, ketetapan, laporan kinerja, dan dokumen resmi DPM UII yang dikelompokkan per periode kepengurusan.</p>
+                    <span class="eyebrow">Publikasi Resmi</span>
+                    <h1>{{ $label }}</h1>
+                    <p>{{ $description }}</p>
                 </div>
                 <div class="pubs-hero-art" aria-hidden="true">
                     <svg viewBox="0 0 460 320" role="img" aria-label="Tumpukan dokumen">
@@ -214,11 +203,11 @@
             </div>
         </section>
 
-        <section class="pubs-sum" aria-label="Ringkasan dokumen">
+        <section class="pubs-sum" aria-label="Jenis publikasi resmi">
             <div class="container">
-                @foreach ($types as $key => $label)
-                    <a class="pubs-sm" href="{{ $documentsUrl(['jenis' => $key]) }}" @if ($filters['jenis'] === $key) aria-current="true" @endif>
-                        <small>{{ $label }}</small>
+                @foreach ($types as $key => $publicationType)
+                    <a class="pubs-sm" href="{{ route('publications.'.$key, ['periode' => $selectedPeriod?->id ?? 'all']) }}" @if ($key === $type) aria-current="true" @endif>
+                        <small>{{ $publicationType['label'] }}</small>
                         <b>{{ $typeCounts[$key] }}</b>
                         <span>di semua periode</span>
                     </a>
@@ -232,14 +221,14 @@
                     <h2>Periode kepengurusan</h2>
                     <ol>
                         <li>
-                            <a href="{{ $documentsUrl(['periode' => 'all']) }}" @if ($selectedPeriod === null) aria-current="true" @endif>
+                            <a href="{{ $pageUrl(['periode' => 'all']) }}" @if ($selectedPeriod === null) aria-current="true" @endif>
                                 <b>Semua periode</b>
                                 <small>{{ $periodDocCounts->sum() }} dokumen</small>
                             </a>
                         </li>
                         @foreach ($periods as $period)
                             <li>
-                                <a href="{{ $documentsUrl(['periode' => $period->id]) }}" @if ($selectedPeriod?->id === $period->id) aria-current="true" @endif>
+                                <a href="{{ $pageUrl(['periode' => $period->id]) }}" @if ($selectedPeriod?->id === $period->id) aria-current="true" @endif>
                                     <b>
                                         {{ $period->name }}
                                         @if ($period->is_active)
@@ -251,7 +240,7 @@
                             </li>
                         @endforeach
                     </ol>
-                    <p class="pubs-note">Arsip ini diperbarui dari panel admin DPM UII. Gunakan periode dan jenis dokumen untuk mempersempit hasil.</p>
+                    <p class="pubs-note">Arsip ini diperbarui dari panel admin DPM UII. Gunakan periode dan kata kunci untuk mempersempit hasil.</p>
                 </aside>
 
                 <div>
@@ -259,85 +248,69 @@
                         <div>
                             <h2>{{ $selectedPeriod ? 'Periode '.$selectedPeriod->name : 'Semua periode' }}</h2>
                             <p>
-                                @if ($filters['q'])
-                                    {{ $totalCount }} dokumen cocok dengan “{{ $filters['q'] }}”
+                                @if ($search)
+                                    {{ $documents->count() }} dokumen cocok dengan “{{ $search }}”
                                 @else
-                                    {{ $totalCount }} dokumen {{ $selectedPeriod ? 'dalam periode ini' : 'di seluruh arsip' }}
+                                    {{ $documents->count() }} dokumen {{ $selectedPeriod ? 'dalam periode ini' : 'di seluruh arsip' }}
                                 @endif
                             </p>
                         </div>
                     </div>
 
                     <div class="pubs-tools">
-                        <div class="pubs-cats" role="group" aria-label="Jenis dokumen">
-                            <a href="{{ $documentsUrl(['jenis' => null]) }}" @if ($filters['jenis'] === 'semua') aria-current="true" @endif>
-                                Semua <em>{{ $periodTypeCounts->sum() }}</em>
-                            </a>
-                            @foreach ($types as $key => $label)
-                                <a href="{{ $documentsUrl(['jenis' => $key]) }}" @if ($filters['jenis'] === $key) aria-current="true" @endif>
-                                    {{ $label }} <em>{{ $periodTypeCounts[$key] }}</em>
-                                </a>
-                            @endforeach
-                        </div>
-
-                        <form class="pubs-srch" method="GET" action="{{ route('documents.index') }}" role="search" aria-label="Cari dokumen">
-                            <input type="hidden" name="periode" value="{{ $filters['periode'] }}">
-                            @if ($filters['jenis'] !== 'semua')
-                                <input type="hidden" name="jenis" value="{{ $filters['jenis'] }}">
-                            @endif
+                        <form class="pubs-srch" method="GET" action="{{ route($routeName) }}" role="search" aria-label="Cari {{ $label }}">
+                            <input type="hidden" name="periode" value="{{ $selectedPeriod?->id ?? 'all' }}">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-                            <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Cari judul atau deskripsi" aria-label="Cari dokumen">
+                            <input type="search" name="q" value="{{ $search }}" placeholder="Cari judul atau deskripsi" aria-label="Cari dokumen">
                         </form>
                     </div>
 
-                    @if ($groups->isEmpty())
+                    @if ($documents->isEmpty())
                         <div class="pubs-dempty">
                             <strong>Tidak ada dokumen yang cocok.</strong>
-                            <p>Coba ubah periode, jenis dokumen, atau kata kunci pencarian.</p>
-                            <p><a href="{{ route('documents.index') }}">Tampilkan semua dokumen</a></p>
+                            <p>Coba ubah periode atau kata kunci pencarian.</p>
+                            <p><a href="{{ $pageUrl(['periode' => 'all', 'q' => null]) }}">Tampilkan semua {{ mb_strtolower($label) }}</a></p>
                         </div>
                     @else
-                        @foreach ($groups as $group)
-                            <section class="pubs-grp" data-group>
-                                <h3>{{ $group['label'] }}</h3>
-                                <ul class="pubs-rows">
-                                    @foreach ($group['documents'] as $document)
-                                        <li class="pubs-row" data-search="{{ mb_strtolower($document->title.' '.($document->category?->name ?? '').' '.($document->category?->parent?->name ?? '').' '.$document->year) }}">
-                                            <span class="pubs-ext" aria-hidden="true">{!! $document->extension !!}</span>
-                                            <div>
-                                                <h4>{{ $document->title }}</h4>
-                                                <div class="pubs-meta">
-                                                    @if ($document->category)
-                                                        <span class="pubs-tag">{{ $document->category->name }}</span>
-                                                    @endif
-                                                    @if ($document->category?->parent)
-                                                        <span>{{ $document->category->parent->name }}</span>
-                                                    @endif
-                                                    @if ($document->published_at)
-                                                        <span>{{ $document->published_at->translatedFormat('j F Y') }}</span>
-                                                    @endif
-                                                    @if ($document->year)
-                                                        <span>Tahun {{ $document->year }}</span>
-                                                    @endif
-                                                    @if ($document->quarter_label)
-                                                        <span>{{ $document->quarter_label }}</span>
-                                                    @endif
-                                                    @if ($document->size > 0)
-                                                        <span>{{ $document->human_size }}</span>
-                                                    @endif
-                                                    <span>{{ $document->downloads }} unduhan</span>
-                                                </div>
+                        <section class="pubs-grp" data-group>
+                            <h3>{{ $label }}</h3>
+                            <ul class="pubs-rows">
+                                @foreach ($documents as $document)
+                                    <li class="pubs-row" data-search="{{ mb_strtolower($document->title.' '.($document->category?->name ?? '').' '.($document->category?->parent?->name ?? '').' '.$document->year) }}">
+                                        <span class="pubs-ext" aria-hidden="true">{!! $document->extension !!}</span>
+                                        <div>
+                                            <h4>{{ $document->title }}</h4>
+                                            <div class="pubs-meta">
+                                                @if ($document->category)
+                                                    <span class="pubs-tag">{{ $document->category->name }}</span>
+                                                @endif
+                                                @if ($document->category?->parent)
+                                                    <span>{{ $document->category->parent->name }}</span>
+                                                @endif
+                                                @if ($document->published_at)
+                                                    <span>{{ $document->published_at->translatedFormat('j F Y') }}</span>
+                                                @endif
+                                                @if ($document->year)
+                                                    <span>Tahun {{ $document->year }}</span>
+                                                @endif
+                                                @if ($document->quarter_label)
+                                                    <span>{{ $document->quarter_label }}</span>
+                                                @endif
+                                                @if ($document->size > 0)
+                                                    <span>{{ $document->human_size }}</span>
+                                                @endif
+                                                <span>{{ $document->downloads }} unduhan</span>
                                             </div>
-                                            <div class="pubs-acts">
-                                                <a class="btn" href="{{ route('documents.download', $document) }}" @if ($document->isExternal()) target="_blank" rel="noopener" @endif>
-                                                    {{ $document->isExternal() ? 'Buka tautan' : 'Unduh' }}
-                                                </a>
-                                            </div>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </section>
-                        @endforeach
+                                        </div>
+                                        <div class="pubs-acts">
+                                            <a class="btn" href="{{ route('documents.download', $document) }}" @if ($document->isExternal()) target="_blank" rel="noopener" @endif>
+                                                {{ $document->isExternal() ? 'Buka tautan' : 'Unduh' }}
+                                            </a>
+                                        </div>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </section>
 
                         <div class="pubs-dempty" data-empty hidden>
                             <strong>Tidak ada dokumen yang cocok.</strong>
@@ -349,7 +322,7 @@
         </section>
     </div>
 
-    @if ($groups->isNotEmpty())
+    @if ($documents->isNotEmpty())
         <script>
             (() => {
                 const form = document.querySelector('.pubs-srch');
