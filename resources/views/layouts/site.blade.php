@@ -563,7 +563,7 @@
               <div class="mega-info">
                 <span class="eyebrow">Publikasi Resmi</span>
                 <h2>PUBLIKASI</h2>
-                <p>Surat keputusan, surat ketetapan, dan keterangan akademik DPM UII, masing-masing tersedia di halaman terpisah dan dikelompokkan per periode.</p>
+                <p>Surat keputusan, surat ketetapan, rancangan peraturan, dan keterangan akademik DPM UII, masing-masing tersedia di halaman terpisah dan dikelompokkan per periode.</p>
                 <div class="mega-docs">
                   <a href="{{ route('publications.keputusan') }}">Surat Keputusan<small>Keputusan resmi DPM UII per periode</small></a>
                   <a href="{{ route('publications.ketetapan') }}">Surat Ketetapan<small>Ketetapan sidang paripurna per periode</small></a>
@@ -571,6 +571,20 @@
                 </div>
               </div>
               <div class="mega-links">
+                <div class="sub-group">
+                  <a class="sub-parent">Keputusan-Keputusan</a>
+                  <div class="sub-links">
+                    <a href="{{ route('publications.keputusan') }}">Surat Keputusan</a>
+                    <a href="{{ route('publications.ketetapan') }}">Surat Ketetapan</a>
+                  </div>
+                </div>
+                <div class="sub-group">
+                  <a class="sub-parent">Rancangan Peraturan</a>
+                  <div class="sub-links">
+                    <a href="{{ route('legal-products.type', 'rpkm') }}">RPKM</a>
+                    <a href="{{ route('publications.keterangan-akademik') }}">Keterangan Akademik</a>
+                  </div>
+                </div>
                 <a href="{{ route('documentation.index') }}"><span>Dokumentasi Kegiatan<small>Galeri foto kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.index') }}"><span>Berita Kegiatan<small>Kabar dan dokumentasi kegiatan DPM UII</small></span></a>
                 <a href="{{ route('news.announcements') }}"><span>Pengumuman<small>Informasi resmi untuk mahasiswa</small></span></a>

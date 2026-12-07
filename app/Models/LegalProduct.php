@@ -46,6 +46,12 @@ class LegalProduct extends Model
             'numbered' => true,
             'description' => 'Peraturan DPM UII: tata tertib, mekanisme kerja, persidangan, dan hal teknis operasional.',
         ],
+        'rpkm' => [
+            'label' => 'RPKM',
+            'name' => 'Rancangan Peraturan Keluarga Mahasiswa',
+            'numbered' => false,
+            'description' => 'Rancangan peraturan KM UII yang sedang dibahas DPM UII sebelum ditetapkan sebagai PKM.',
+        ],
     ];
 
     protected $fillable = [

@@ -47,6 +47,39 @@ class LegalProductTest extends TestCase
             ->assertSee('Tentang Pedoman Keanggotaan KM UII');
     }
 
+    public function test_rpkm_page_lists_published_draft_regulations(): void
+    {
+        LegalProduct::query()->create([
+            'type' => 'rpkm',
+            'title' => 'Rancangan Perubahan PKM UII tentang Kepanitiaan',
+            'is_published' => true,
+        ]);
+
+        $this->get(route('legal-products.type', 'rpkm'))
+            ->assertOk()
+            ->assertSee('Rancangan Peraturan Keluarga Mahasiswa')
+            ->assertSee('Rancangan Perubahan PKM UII tentang Kepanitiaan');
+    }
+
+    public function test_rpkm_does_not_require_number_and_year(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('admin.legal-products.store'), [
+                'type' => 'rpkm',
+                'title' => 'Rancangan PKM UII tentang Distribusi Dana',
+                'file' => UploadedFile::fake()->create('rpkm.pdf', 100, 'application/pdf'),
+                'is_published' => true,
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('legal_products', [
+            'type' => 'rpkm',
+            'number' => null,
+            'year' => null,
+        ]);
+    }
+
     public function test_year_filtering_shows_selected_year(): void
     {
         $this->get(route('legal-products.index', ['tahun' => 2024]))

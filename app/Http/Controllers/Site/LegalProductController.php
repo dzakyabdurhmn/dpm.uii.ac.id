@@ -17,7 +17,7 @@ class LegalProductController extends Controller
     }
 
     /**
-     * Show legal products filtered by type (pdkm, gbhkm, pkm, pdpm).
+     * Show legal products filtered by type (pdkm, gbhkm, pkm, pdpm, rpkm).
      */
     public function type(Request $request, string $type): View
     {
@@ -147,7 +147,7 @@ class LegalProductController extends Controller
             $type => $products->firstWhere('type', $type),
         ]);
 
-        $numbered = collect(['pkm', 'pdpm'])->mapWithKeys(fn (string $type) => [
+        $numbered = collect(['pkm', 'pdpm', 'rpkm'])->mapWithKeys(fn (string $type) => [
             $type => $products->where('type', $type)->groupBy(fn (LegalProduct $item) => $item->year ?? 'Tanpa tahun'),
         ]);
 

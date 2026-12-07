@@ -1047,7 +1047,7 @@
 
 @section('content')
 @if ($currentType)
-  {{-- ============ TYPE PAGE (PKM, GBHKM, PDKM, PDPM) ============ --}}
+  {{-- ============ TYPE PAGE (PKM, GBHKM, PDKM, PDPM, RPKM) ============ --}}
   @php
     $typeMeta = $types[$currentType] ?? null;
     $abbr = $typeMeta['label'] ?? Str::upper($currentType);
@@ -1295,7 +1295,7 @@
 
     <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
   @else
-    {{-- ============ OTHER TYPE PAGES (PDKM, GBHKM, PDPM) ============ --}}
+    {{-- ============ OTHER TYPE PAGES (PDKM, GBHKM, PDPM, RPKM) ============ --}}
     <!-- ================= HEAD ================= -->
     <section class="pg-head">
       <div class="container pg-head-inner">
@@ -1303,9 +1303,10 @@
           <nav class="crumb" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Beranda</a><span aria-hidden="true">/</span>
             <a href="{{ route('legal-products.index') }}">Produk Hukum</a><span aria-hidden="true">/</span>
+            <span>Rancangan Peraturan</span><span aria-hidden="true">/</span>
             <span aria-current="page">{{ $name }} ({{ $abbr }})</span>
           </nav>
-          <span class="eyebrow">Produk Hukum</span>
+          <span class="eyebrow">Produk Hukum · Rancangan Peraturan</span>
           <h1>{{ $abbr }}</h1>
           <p class="pg-sub">{{ $name }}</p>
           <p class="pg-desc">{{ $desc }}</p>
