@@ -129,7 +129,6 @@ class SiteTest extends TestCase
             ->assertOk()
             ->assertSee('@dpmuii')
             ->assertSee('Produk Hukum')
-            ->assertSee('Surat Ketetapan')
             ->assertSee('SOP Penerimaan Kunjungan Lembaga')
             ->assertSee('https://drive.google.com/file/d/1xJGAk8FctatV3Gc5QWZxQMAKVcssZpFj/view?usp=sharing')
             ->assertSee('Formulir Permohonan Dana Taktis')
@@ -167,12 +166,10 @@ class SiteTest extends TestCase
     public function test_publication_pages_are_separated_by_type(): void
     {
         $keputusan = DocumentCategory::query()->where('slug', 'surat-keputusan')->firstOrFail();
-        $ketetapan = DocumentCategory::query()->where('slug', 'surat-ketetapan')->firstOrFail();
         $akademik = DocumentCategory::query()->where('slug', 'keterangan-akademik')->firstOrFail();
 
         foreach ([
             [$keputusan, 'Keputusan Uji Publikasi'],
-            [$ketetapan, 'Ketetapan Uji Publikasi'],
             [$akademik, 'Keterangan Uji Publikasi'],
         ] as [$category, $title]) {
             Document::query()->create([
@@ -187,25 +184,16 @@ class SiteTest extends TestCase
         $this->get(route('publications.keputusan', ['periode' => 'all']))
             ->assertOk()
             ->assertSee('Keputusan Uji Publikasi')
-            ->assertDontSee('Ketetapan Uji Publikasi')
-            ->assertDontSee('Keterangan Uji Publikasi');
-
-        $this->get(route('publications.ketetapan', ['periode' => 'all']))
-            ->assertOk()
-            ->assertSee('Ketetapan Uji Publikasi')
-            ->assertDontSee('Keputusan Uji Publikasi')
             ->assertDontSee('Keterangan Uji Publikasi');
 
         $this->get(route('publications.keterangan-akademik', ['periode' => 'all']))
             ->assertOk()
             ->assertSee('Keterangan Uji Publikasi')
-            ->assertDontSee('Keputusan Uji Publikasi')
-            ->assertDontSee('Ketetapan Uji Publikasi');
+            ->assertDontSee('Keputusan Uji Publikasi');
 
         $this->get(route('publications.keputusan', ['periode' => 'all', 'q' => 'Keputusan Uji']))
             ->assertOk()
-            ->assertSee('Keputusan Uji Publikasi')
-            ->assertDontSee('Ketetapan Uji Publikasi');
+            ->assertSee('Keputusan Uji Publikasi');
     }
 
     public function test_lpj_and_lha_pages_group_documents_from_the_database(): void

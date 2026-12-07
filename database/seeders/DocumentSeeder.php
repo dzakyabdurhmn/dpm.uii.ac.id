@@ -37,10 +37,7 @@ class DocumentSeeder extends Seeder
         // 1. Surat Keputusan (Decision Letters)
         $this->importSuratKeputusan($basePath, $periods);
 
-        // 2. Surat Ketetapan (Decrees)
-        $this->importSuratKetetapan($basePath, $periods);
-
-        // 3. Keterangan Akademik (Academic Certificates)
+        // 2. Keterangan Akademik (Academic Certificates)
         $this->importKeteranganAkademik($basePath, $periods);
 
         $this->command->info('Documents synced successfully!');
@@ -84,14 +81,6 @@ class DocumentSeeder extends Seeder
                 'sort_order' => 3,
                 'type' => 'sub',
                 'parent_slug' => 'surat-keputusan',
-            ],
-            [
-                'name' => 'Surat Ketetapan',
-                'slug' => 'surat-ketetapan',
-                'group' => 'Keputusan',
-                'description' => 'Ketetapan dan penetapan yang dikeluarkan DPM UII dalam sidang paripurna.',
-                'sort_order' => 3,
-                'type' => 'main',
             ],
             [
                 'name' => 'Keterangan Akademik',
@@ -225,74 +214,6 @@ class DocumentSeeder extends Seeder
         $this->command->info("Surat Keputusan: {$processed} imported, {$skipped} duplicates skipped");
     }
 
-    private function importSuratKetetapan(string $basePath, $periods): void
-    {
-        $dir = $basePath.'/SURAT KETETAPAN';
-        if (! File::isDirectory($dir)) {
-            $this->command->warn("Surat Ketetapan directory not found: {$dir}");
-
-            return;
-        }
-
-        $category = DocumentCategory::where('slug', 'surat-ketetapan')->first();
-        if (! $category) {
-            $this->command->error('Surat Ketetapan category not found');
-
-            return;
-        }
-
-        $files = File::files($dir);
-        $processed = 0;
-        $skipped = 0;
-        $duplicatePaths = [];
-
-        foreach ($files as $file) {
-            $filename = $file->getFilename();
-            if (! Str::endsWith($filename, '.pdf')) {
-                continue;
-            }
-
-            // Skip duplicate files
-            if ($this->isDuplicate($files, $filename)) {
-                $duplicatePaths[] = 'uploads/produk-hukum/SURAT KETETAPAN/'.$filename;
-                $skipped++;
-
-                continue;
-            }
-
-            $data = $this->parseSuratKetetapanFilename($filename);
-            if (! $data) {
-                $this->command->warn("Could not parse Surat Ketetapan filename: {$filename}");
-
-                continue;
-            }
-
-            $year = $data['year'] ?? $this->extractYearFromFilename($filename) ?? 2024;
-
-            $this->storeDocument([
-                'document_category_id' => $category->id,
-                'period_id' => $this->findPeriodId($periods, $year),
-                'title' => $data['title'],
-                'description' => $data['description'] ?? 'Surat Ketetapan DPM UII',
-                'file_path' => 'uploads/produk-hukum/SURAT KETETAPAN/'.$filename,
-                'mime_type' => 'application/pdf',
-                'size' => $file->getSize(),
-                'year' => $year,
-                'quarter' => null,
-                'published_at' => $this->publishedAt($year),
-                'is_featured' => false,
-                'sort_order' => $processed + 1,
-            ]);
-
-            $this->command->info("Surat Ketetapan | {$year} | {$data['title']}");
-            $processed++;
-        }
-
-        $this->pruneDuplicateDocuments($duplicatePaths, 'uploads/produk-hukum/SURAT KETETAPAN/');
-
-        $this->command->info("Surat Ketetapan: {$processed} imported, {$skipped} duplicates skipped");
-    }
-
     private function importKeteranganAkademik(string $basePath, $periods): void
     {
         $dir = $basePath.'/KETERANGAN AKADEMIK';
@@ -402,45 +323,6 @@ class DocumentSeeder extends Seeder
         ];
     }
 
-    private function parseSuratKetetapanFilename(string $filename): ?array
-    {
-        $name = Str::replaceLast('.pdf', '', $filename);
-        $name = $this->getBaseFilename($name);
-
-        $year = $this->extractYearFromFilename($filename);
-
-        // "S-TAP-SU-XLI_DPM UII-final"
-        $title = $name;
-        $title = preg_replace('/^S-?TAP(?:[\s\-_]+SU)?[\s\-_]+/i', '', $title);
-        $title = preg_replace('/[\s\-_]+DPM\s*UII/i', '', $title);
-        $title = preg_replace('/[\s\-_]+(final|finall|fix|revisi|rev|merged|merge|copy|v?\d+)\s*$/i', '', $title);
-
-        $title = trim($title, ' -_=');
-
-        // Nomor romawi saja: beri konteks supaya judul tidak menggantung.
-        if (preg_match('/^[IVXLCDM]+$/i', $title)) {
-            $title = 'Ketetapan DPM UII Nomor '.strtoupper($title);
-        } else {
-            $title = $this->titleCase($title);
-        }
-
-        if (empty($title)) {
-            $title = 'Surat Ketetapan DPM UII';
-        }
-
-        // Parse roman numeral for number
-        $number = null;
-        if (preg_match('/X{0,3}(?:IX|IV|V?I{0,3})/i', $name, $matches)) {
-            $number = $this->romanToInt(strtoupper($matches[0]));
-        }
-
-        return [
-            'title' => $title,
-            'year' => $year,
-            'description' => 'Surat Ketetapan DPM UII',
-        ];
-    }
-
     private function parseKeteranganAkademikFilename(string $filename): ?array
     {
         $name = Str::replaceLast('.pdf', '', $filename);
@@ -467,24 +349,6 @@ class DocumentSeeder extends Seeder
             'year' => $year,
             'description' => 'Keterangan Akademik DPM UII',
         ];
-    }
-
-    private function romanToInt(string $roman): ?int
-    {
-        $roman = strtoupper(trim($roman));
-        $map = [
-            'I' => 1, 'II' => 2, 'III' => 3, 'IV' => 4, 'V' => 5,
-            'VI' => 6, 'VII' => 7, 'VIII' => 8, 'IX' => 9, 'X' => 10,
-            'XI' => 11, 'XII' => 12, 'XIII' => 13, 'XIV' => 14, 'XV' => 15,
-            'XVI' => 16, 'XVII' => 17, 'XVIII' => 18, 'XIX' => 19, 'XX' => 20,
-            'XXI' => 21, 'XXII' => 22, 'XXIII' => 23, 'XXIV' => 24, 'XXV' => 25,
-            'XXVI' => 26, 'XXVII' => 27, 'XXVIII' => 28, 'XXIX' => 29, 'XXX' => 30,
-            'XXXI' => 31, 'XXXII' => 32, 'XXXIII' => 33, 'XXXIV' => 34, 'XXXV' => 35,
-            'XXXVI' => 36, 'XXXVII' => 37, 'XXXVIII' => 38, 'XXXIX' => 39, 'XL' => 40,
-            'XLI' => 41, 'XLII' => 42, 'XLIII' => 43, 'XLIV' => 44, 'XLV' => 45,
-        ];
-
-        return $map[$roman] ?? null;
     }
 
     private function extractYearFromFilename(string $filename): ?int

@@ -563,21 +563,14 @@
               <div class="mega-info">
                 <span class="eyebrow">Publikasi Resmi</span>
                 <h2>PUBLIKASI</h2>
-                <p>Surat keputusan, surat ketetapan, rancangan peraturan, dan keterangan akademik DPM UII, masing-masing tersedia di halaman terpisah dan dikelompokkan per periode.</p>
+                <p>Surat keputusan, rancangan peraturan, dan keterangan akademik DPM UII, masing-masing tersedia di halaman terpisah dan dikelompokkan per periode.</p>
                 <div class="mega-docs">
                   <a href="{{ route('publications.keputusan') }}">Surat Keputusan<small>Keputusan resmi DPM UII per periode</small></a>
-                  <a href="{{ route('publications.ketetapan') }}">Surat Ketetapan<small>Ketetapan sidang paripurna per periode</small></a>
                   <a href="{{ route('publications.keterangan-akademik') }}">Keterangan Akademik<small>Surat keterangan akademik DPM UII</small></a>
                 </div>
               </div>
               <div class="mega-links">
-                <div class="sub-group">
-                  <a class="sub-parent">Keputusan-Keputusan</a>
-                  <div class="sub-links">
-                    <a href="{{ route('publications.keputusan') }}">Surat Keputusan</a>
-                    <a href="{{ route('publications.ketetapan') }}">Surat Ketetapan</a>
-                  </div>
-                </div>
+                <a href="{{ route('publications.keputusan') }}"><span>Keputusan-Keputusan<small>Surat keputusan resmi DPM UII per periode</small></span></a>
                 <div class="sub-group">
                   <a class="sub-parent">Rancangan Peraturan</a>
                   <div class="sub-links">
@@ -599,7 +592,7 @@
               <a class="mega-feature" href="{{ route('publications.keputusan') }}">
                 <div class="mf-art" aria-hidden="true"><img src="{{ asset('images/hero-4-dokumen.webp') }}" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;"></div>
                 <img src="{{ asset('images/hero-overlay-dokumen.jpg') }}" alt="" loading="lazy" onerror="this.remove()">
-                <div class="mf-cap"><strong>Publikasi Resmi</strong><span>Telusuri surat keputusan, ketetapan, dan keterangan akademik DPM UII per periode.</span></div>
+                <div class="mf-cap"><strong>Publikasi Resmi</strong><span>Telusuri surat keputusan, rancangan peraturan, dan keterangan akademik DPM UII per periode.</span></div>
                 <span class="mf-arrow" aria-hidden="true">↗</span>
               </a>
             </div>

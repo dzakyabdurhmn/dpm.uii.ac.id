@@ -23,10 +23,6 @@ class DocumentController extends Controller
             'label' => 'Surat Keputusan',
             'description' => 'Surat keputusan DPM UII beserta badan kelengkapan dewan, DPM fakultas, dan lembaga, dikelompokkan per periode kepengurusan.',
         ],
-        'ketetapan' => [
-            'label' => 'Surat Ketetapan',
-            'description' => 'Surat ketetapan dan penetapan DPM UII yang ditetapkan dalam sidang paripurna, dikelompokkan per periode kepengurusan.',
-        ],
         'keterangan-akademik' => [
             'label' => 'Keterangan Akademik',
             'description' => 'Surat keterangan akademik yang diterbitkan DPM UII, dikelompokkan per periode kepengurusan.',
@@ -39,14 +35,6 @@ class DocumentController extends Controller
     public function keputusan(Request $request): View
     {
         return $this->publication($request, 'keputusan');
-    }
-
-    /**
-     * Arsip Surat Ketetapan DPM UII.
-     */
-    public function ketetapan(Request $request): View
-    {
-        return $this->publication($request, 'ketetapan');
     }
 
     /**
@@ -224,7 +212,6 @@ class DocumentController extends Controller
         }
 
         return match (true) {
-            $category->slug === 'surat-ketetapan', $category->group === 'Ketetapan' => 'ketetapan',
             $category->slug === 'keterangan-akademik', $category->group === 'Akademik' => 'keterangan-akademik',
             $category->slug === 'surat-keputusan',
             $category->group === 'Keputusan',
