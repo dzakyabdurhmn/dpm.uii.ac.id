@@ -6,11 +6,9 @@
       @endforeach
     </div>
   </div>
-  @if (count($profils) > 3)
-    <div class="car-nav" aria-label="Navigasi karosel">
-      <button type="button" class="car-btn" data-prev aria-label="Sebelumnya">‹</button>
-      <div class="dots" data-dots></div>
-      <button type="button" class="car-btn" data-next aria-label="Berikutnya">›</button>
-    </div>
-  @endif
+  <div class="car-nav" aria-label="Navigasi karosel">
+    <button type="button" class="car-btn" data-prev aria-label="Sebelumnya">‹</button>
+    <div class="dots" data-dots></div>
+    <button type="button" class="car-btn" data-next aria-label="Berikutnya">›</button>
+  </div>
 </div>

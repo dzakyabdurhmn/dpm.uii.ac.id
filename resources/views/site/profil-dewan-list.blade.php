@@ -43,11 +43,12 @@
   .av::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 18px); }
   .av .sil { position: absolute; left: 12%; right: 12%; bottom: 0; width: 76%; height: auto; fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: 1.2; }
   .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
-  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .av:has(> img) .sil { display: none; }
 
   .pc { display: block; overflow: hidden; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
   .pc:hover { border-color: var(--b-btn-hover); transform: translateY(-3px); }
-  .pc .av { aspect-ratio: 4 / 5; width: 100%; }
+  .pc .av { aspect-ratio: 3 / 4; width: 100%; }
   .pc .av b { font-size: 88px; }
   .pc-i { padding: 22px 24px 26px; border-top: 1px solid var(--b-default); }
   .pc-i small { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-cap); }
