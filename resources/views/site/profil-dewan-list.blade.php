@@ -55,14 +55,14 @@
   .pc-main:hover .pc-i h3 { color: var(--white); }
   .pc .av { aspect-ratio: 3 / 4; width: 100%; }
   .pc .av b { font-size: 84px; }
-  .pc-i { padding: 16px 18px 18px; text-align: center; }
-  .pc-i h3 { font-size: 18px; letter-spacing: -.4px; line-height: 1.2; }
-  .pc-i .pc-fak { margin: 6px 0 0; font-size: 12px; line-height: 1.35; color: var(--t-cap); }
-  .pc-i .role { display: inline-block; margin-top: 8px; padding: 2.5px 12px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--white); }
-  .pc-soc { display: flex; justify-content: center; gap: 8px; padding: 12px 14px 16px; }
-  .pc-soc a { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; color: var(--white); transition: background .2s, border-color .2s, color .2s; }
-  .pc-soc a:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
-  .pc-soc svg { width: 14px; height: 14px; fill: currentColor; }
+  .pc-i { padding: 18px 18px 0; text-align: center; }
+  .pc-i h3 { font-size: 19px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; text-transform: uppercase; }
+  .pc-i .pc-fak { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
+  .pc-i .role { margin: 14px -18px 0; padding: 13px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--white); }
+  .pc-soc { display: flex; justify-content: center; gap: 14px; padding: 16px 14px 18px; }
+  .pc-soc a { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid rgba(144,169,196,.52); border-radius: 50%; color: var(--white); transition: background .18s, border-color .18s, color .2s; }
+  .pc-soc a:hover { background: rgba(255,255,255,.08); border-color: rgba(210,225,242,.8); }
+  .pc-soc svg { width: 18px; height: 18px; fill: currentColor; }
 
   .empty { padding: 28px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; color: var(--t-cap); font-size: 14px; }
 
@@ -91,8 +91,9 @@
   @media (max-width: 720px) {
     .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pf-sec-lead { padding-top: 20px; }
     #pimpinan, #anggota { scroll-margin-top: 140px; }
-    .pc-i { padding: 14px 12px 15px; }
+    .pc-i { padding: 14px 12px 0; }
     .pc-i h3 { font-size: 16px; }
+    .pc-i .role { margin-left: -12px; margin-right: -12px; }
     .pc .av { aspect-ratio: 3 / 4; }
   }
 }
