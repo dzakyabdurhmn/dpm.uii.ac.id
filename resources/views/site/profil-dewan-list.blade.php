@@ -66,20 +66,21 @@
 
   /* Karosel Profil Dewan — kartu rata & slide halus */
   .pf-carousel { position: relative; }
-  .pc-rail { overflow: hidden; margin: 0 1px; }
+  .pc-rail { overflow: hidden; margin: 0; }
   .pc-track { display: flex; gap: 20px; align-items: stretch; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); touch-action: pan-y; cursor: grab; }
   .pc-track.dragging { cursor: grabbing; transition: none; user-select: none; }
   .pc-track .pc { flex: 0 0 auto; }
-  .car-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
-  .car-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; background: transparent; color: var(--white); font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s, opacity .3s; }
+  .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; background: rgba(0,26,58,.72); color: var(--white); font-size: 20px; cursor: pointer; z-index: 3; backdrop-filter: blur(2px); transition: background .2s, border-color .2s, opacity .3s; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .car-prev { left: 0; }
+  .car-next { right: 0; }
   .car-btn:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
   .car-btn[disabled] { opacity: .35; cursor: default; }
-  .car-btn[disabled]:hover { background: transparent; border-color: var(--b-btn); }
-  .dots { display: flex; gap: 6px; align-items: center; }
-  .dots button { position: relative; width: 26px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; padding: 0; cursor: pointer; }
-  .dots button::after { content: ''; width: 8px; height: 8px; border-radius: 100px; background: rgba(255,255,255,.28); transition: width .3s, background .3s; }
-  .dots button.on::after { width: 22px; background: var(--accent, #fff); }
-  .dots button:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--accent, #fff); outline-offset: 2px; }
+  .car-btn[disabled]:hover { background: rgba(0,26,58,.72); border-color: var(--b-btn); }
+  .car-dots { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+  .car-dots button { position: relative; width: 26px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; padding: 0; cursor: pointer; }
+  .car-dots button::after { content: ''; width: 8px; height: 8px; border-radius: 100px; background: rgba(255,255,255,.28); transition: width .3s, background .3s; }
+  .car-dots button.on::after { width: 22px; background: var(--accent, #fff); }
+  .car-dots button:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--accent, #fff); outline-offset: 2px; }
 
   @media (max-width: 1080px) {
     .subnav { top: 89px; }
@@ -92,6 +93,7 @@
     .pc-i h3 { font-size: 16px; }
     .pc .av { aspect-ratio: 3 / 4; }
   }
+}
 </style>
 @endpush
 
@@ -189,12 +191,12 @@
 
       cards.forEach((c) => { c.style.flex = '0 0 auto'; });
 
-      // Lebar tiap kartu; di mobile lebarnya ~2/3 rail supaya selalu ada
-      // 1 kartu penuh + setengah kartu sebelah (kiri/kanan) yang mengintip.
+      // Lebar tiap kartu: desktop 3 per slide, tablet 2 per slide,
+      // mobile 1 kartu penuh + kartu sebelah yang mengintip (tipis).
       function cardWidth(railW) {
         if (railW >= 1080) return (railW - GAP * 2) / 3;
         if (railW >= 680) return (railW - GAP) / 2;
-        return railW / 1.5;
+        return railW / 1.25;
       }
 
       function measure() {
