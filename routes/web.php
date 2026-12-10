@@ -79,6 +79,7 @@ Route::get('/profil-dewan/{nim}', [ProfilDewanController::class, 'show'])->name(
 
 Route::get('/alat-kelengkapan', [UnitController::class, 'index'])->name('units.index');
 Route::get('/unit/{unit:slug}', [UnitController::class, 'show'])->name('units.show');
+Route::get('/unit/{unit:slug}/profil-fungsionaris/{official:nim}', [UnitController::class, 'profile'])->name('units.officials.profile');
 
 Route::get('/bio-link', [BioLinkController::class, 'index'])->name('bio-link');
 

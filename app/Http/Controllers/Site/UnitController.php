@@ -96,11 +96,25 @@ class UnitController extends Controller
     }
 
     /**
+     * Halaman sederhana untuk satu fungsionaris alat kelengkapan.
+     */
+    public function profile(OrganizationalUnit $unit, Official $official): View
+    {
+        abort_unless($official->organizational_unit_id === $unit->id, 404);
+
+        return view('site.units.official-detail', [
+            'unit' => $unit,
+            'official' => $official,
+        ]);
+    }
+
+    /**
      * @return array<string, mixed>
      */
     private function memberData(Official $official): array
     {
         return [
+            'id' => $official->id,
             'name' => $official->name,
             'position' => $official->position,
             'fakultas' => $official->fakultas,

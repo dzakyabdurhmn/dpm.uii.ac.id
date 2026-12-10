@@ -39,6 +39,7 @@
   .pf-sec-lead { padding-top: 28px; }
   #pimpinan, #anggota { scroll-margin-top: 128px; }
   .pf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+  .pf-sec-lead .pf-head { margin-bottom: 22px; }
   .pf-head h2 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -.9px; }
   .pf-head p { margin-top: 6px; font-size: 14.5px; color: var(--t-cap); }
   .hint { font-size: 12.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-cap); }
