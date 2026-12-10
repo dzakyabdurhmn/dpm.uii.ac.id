@@ -62,8 +62,9 @@
   /* Karosel Profil Dewan — kartu rata & slide halus */
   .pf-carousel { position: relative; }
   .pc-rail { overflow: hidden; margin: 0 1px; }
-  .pc-track { display: flex; gap: 20px; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); }
-  .pc-track .pc { flex: 0 0 auto; min-height: 100%; }
+  .pc-track { display: flex; gap: 20px; align-items: stretch; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); touch-action: pan-y; cursor: grab; }
+  .pc-track.dragging { cursor: grabbing; transition: none; user-select: none; }
+  .pc-track .pc { flex: 0 0 auto; }
   .car-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
   .car-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; background: transparent; color: var(--white); font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s, opacity .3s; }
   .car-btn:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
@@ -75,10 +76,12 @@
   .dots button.on::after { width: 22px; background: var(--accent, #fff); }
   .dots button:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--accent, #fff); outline-offset: 2px; }
 
-  /* Kartu seragam: deskripsi sama tinggi supaya baris kartu rata */
-  .pc { height: 100%; }
-  .pc-track .pc .pc-i { display: flex; flex-direction: column; min-height: 138px; }
-  .pc-track .pc .pc-i > *:last-child { margin-top: auto; }
+  /* Kartu seragam: tinggi sama, foto pas di atas, info mengisi sisa. */
+  .pc { display: block; overflow: hidden; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
+  .pc-track .pc { display: flex; flex-direction: column; }
+  .pc-track .av { flex: none; }
+  .pc-track .pc-i { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .pc-track .pc-i > :last-child { margin-top: auto; }
 
   @media (max-width: 1080px) {
     .subnav { top: 89px; }
@@ -215,14 +218,15 @@
       // Geser track. Di mobile (1 kartu + mengintip) posisi terakhir
       // membuat kartu terakhir TAMPIL FULL menempel kanan, dan foto
       // sebelumnya yang mengintip dari kiri (tak ada ruang kosong).
-      function shiftFor(railW) {
+      function shiftFor(railW, i) {
+        if (i === undefined) i = idx;
         const cw = cardWidth(railW);
         const step = cw + GAP;
         const n = cards.length;
-        if (railW < 680 && idx >= n - 1) {
+        if (railW < 680 && i >= n - 1) {
           return Math.max(0, (n - 1) * step - (railW - cw));
         }
-        return Math.min(idx * step, (n - 1) * step - Math.max(0, railW - cw));
+        return Math.min(i * step, (n - 1) * step - Math.max(0, railW - cw));
       }
 
       function render(max) {
@@ -271,6 +275,67 @@
       root.addEventListener('mouseleave', autoplay);
       root.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
       root.addEventListener('touchend', autoplay, { passive: true });
+
+      // Daftar posisi berhenti untuk tiap idx yang valid.
+      function stops() {
+        const railW = rail.clientWidth;
+        const max = maxIndex(railW);
+        const arr = [];
+        for (let i = 0; i <= max; i++) arr.push(shiftFor(railW, i));
+        return arr;
+      }
+
+      // Geser bebas tanpa tombol: drag mouse / swipe jari.
+      let dragging = false, startX = 0, startIdx = 0;
+      rail.style.touchAction = 'pan-y';
+
+      rail.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (maxIndex(rail.clientWidth) === 0) return;
+        clearInterval(timer);
+        dragging = true;
+        startX = e.clientX;
+        startIdx = idx;
+        track.classList.add('dragging');
+        track.setPointerCapture(e.pointerId);
+      });
+
+      rail.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const railW = rail.clientWidth;
+        const s = stops();
+        const delta = e.clientX - startX;
+        const raw = (startIdx * (cardWidth(railW) + GAP)) - delta;
+        const clamp = Math.max(s[0], Math.min(s[s.length - 1], raw));
+        track.style.transform = `translateX(-${clamp}px)`;
+      });
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('dragging');
+        const railW = rail.clientWidth;
+        const s = stops();
+        const max = maxIndex(railW);
+        if (max === 0) { idx = 0; render(max); autoplay(); return; }
+        const delta = (e && e.clientX != null) ? e.clientX - startX : 0;
+        let ti = 0, best = Infinity;
+        if (Math.abs(delta) < 4) {
+          ti = startIdx;
+        } else {
+          for (let i = 0; i < s.length; i++) {
+            const d = Math.abs(s[i] - (startIdx * (cardWidth(railW) + GAP) - delta));
+            if (d < best) { best = d; ti = i; }
+          }
+        }
+        idx = Math.max(0, Math.min(max, ti));
+        render(max);
+        buildDots(max);
+        autoplay();
+      }
+      rail.addEventListener('pointerup', endDrag);
+      rail.addEventListener('pointercancel', endDrag);
+      rail.addEventListener('pointerleave', endDrag);
 
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(() => measure()).observe(rail);
