@@ -20,15 +20,20 @@
   .pers a:hover { border-color: var(--b-btn-hover); background: var(--bg-hover); }
   .pers a[aria-current] { background: var(--bg-hover); border-color: var(--b-btn-hover); }
 
+  /* Navigasi bagian hanya menempel selama bagian Pimpinan (batas: .pf-pim). */
+  .pf-pim { position: relative; }
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .subnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .subnav ol { list-style: none; display: flex; gap: 4px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; }
+  .subnav ol { list-style: none; display: flex; gap: 4px; padding: 8px 0; overflow-x: auto; scrollbar-width: none; }
   .subnav ol::-webkit-scrollbar { display: none; }
   .subnav li a { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; border: 1px solid transparent; white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--t-cap); transition: color .2s, background .2s, border-color .2s; }
   .subnav li a:hover { color: var(--white); }
 
   .pf-sec { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
   .pf-sec.alt { background: var(--navy-footer); }
+  /* Section pertama langsung di bawah sticky nav, tanpa jeda besar. */
+  .pf-sec-lead { padding-top: 28px; }
+  #pimpinan, #anggota { scroll-margin-top: 128px; }
   .pf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
   .pf-head h2 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -.9px; }
   .pf-head p { margin-top: 6px; font-size: 14.5px; color: var(--t-cap); }
@@ -58,8 +63,16 @@
 
   .empty { padding: 28px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; color: var(--t-cap); font-size: 14px; }
 
-  @media (max-width: 1080px) { .pc-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .rail .pc { flex-basis: calc((100% - 20px) / 2); } }
-  @media (max-width: 720px) { .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pc-grid { grid-template-columns: minmax(0,1fr); } .rail .pc { flex-basis: 78%; } .pc-i h3 { font-size: 21px; } }
+  @media (max-width: 1080px) {
+    .subnav { top: 89px; }
+    #pimpinan, #anggota { scroll-margin-top: 144px; }
+    .pc-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .rail .pc { flex-basis: calc((100% - 20px) / 2); }
+  }
+  @media (max-width: 720px) {
+    .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pf-sec-lead { padding-top: 20px; }
+    #pimpinan, #anggota { scroll-margin-top: 140px; }
+    .pc-grid { grid-template-columns: minmax(0,1fr); } .rail .pc { flex-basis: 78%; } .pc-i h3 { font-size: 21px; }
+  }
 </style>
 @endpush
 
@@ -91,36 +104,37 @@
     </div>
   </section>
 
-  {{-- SUBNAV --}}
-  <div class="subnav" id="subnav">
-    <div class="container subnav-inner">
-      <ol id="toc" aria-label="Navigasi Profil Dewan">
-        <li><a href="#pimpinan">Pimpinan</a></li>
-        <li><a href="#anggota">Anggota</a></li>
-      </ol>
-    </div>
-  </div>
-
-  {{-- PIMPINAN --}}
-  <section class="pf-sec" id="pimpinan" aria-labelledby="h-pim">
-    <div class="container">
-      <div class="pf-head">
-        <div>
-          <h2 id="h-pim">Pimpinan Dewan</h2>
-          <p>Ketua Umum, Sekretaris Jenderal, dan Ketua Komisi. Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
-        </div>
+  {{-- NAVIGASI + PIMPINAN (satu wadah: sticky nav berhenti di akhir section) --}}
+  <div class="pf-pim">
+    <div class="subnav" id="subnav">
+      <div class="container subnav-inner">
+        <ol id="toc" aria-label="Navigasi Profil Dewan">
+          <li><a href="#pimpinan">Pimpinan</a></li>
+          <li><a href="#anggota">Anggota</a></li>
+        </ol>
       </div>
-      @if ($pimpinan->isEmpty())
-        <p class="empty">Belum ada data pimpinan.</p>
-      @else
-        <div class="pc-grid">
-          @foreach ($pimpinan as $profil)
-            @include('site.partials.profil-card', ['profil' => $profil])
-          @endforeach
-        </div>
-      @endif
     </div>
-  </section>
+
+    <section class="pf-sec pf-sec-lead" id="pimpinan" aria-labelledby="h-pim">
+      <div class="container">
+        <div class="pf-head">
+          <div>
+            <h2 id="h-pim">Pimpinan Dewan</h2>
+            <p>Ketua Umum, Sekretaris Jenderal, dan Ketua Komisi. Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
+          </div>
+        </div>
+        @if ($pimpinan->isEmpty())
+          <p class="empty">Belum ada data pimpinan.</p>
+        @else
+          <div class="pc-grid">
+            @foreach ($pimpinan as $profil)
+              @include('site.partials.profil-card', ['profil' => $profil])
+            @endforeach
+          </div>
+        @endif
+      </div>
+    </section>
+  </div>
 
   {{-- ANGGOTA --}}
   <section class="pf-sec alt" id="anggota" aria-labelledby="h-anggota">
