@@ -15,7 +15,8 @@
   .pf-hero .crumb span[aria-hidden] { opacity: .5; }
   .pf-hero .crumb span[aria-current] { color: var(--white); font-weight: 600; }
   .pg-desc { max-width: 620px; margin-bottom: 0; font-size: 16px; line-height: 1.7; color: var(--t-sub); }
-  .pers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pers { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 22px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pers::-webkit-scrollbar { display: none; }
   .pers a { padding: 7px 16px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 13px; font-weight: 600; transition: border-color .2s, background .2s; }
   .pers a:hover { border-color: var(--b-btn-hover); background: var(--bg-hover); }
   .pers a[aria-current] { background: var(--bg-hover); border-color: var(--b-btn-hover); }
