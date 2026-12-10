@@ -56,7 +56,7 @@
   .pc .av { aspect-ratio: 3 / 4; width: 100%; }
   .pc .av b { font-size: 84px; }
   .pc-i { padding: 18px 18px 0; text-align: center; }
-  .pc-i h3 { font-size: 19px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; }
+  .pc-i h3 { font-size: 21px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; text-transform: uppercase; }
   .pc-i .pc-fak { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
   .pc-i .role { margin: 10px -18px 0; padding: 8px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); }
   .pc-soc { display: flex; justify-content: center; gap: 14px; padding: 16px 14px 18px; }
@@ -92,7 +92,7 @@
     .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pf-sec-lead { padding-top: 20px; }
     #pimpinan, #anggota { scroll-margin-top: 140px; }
     .pc-i { padding: 14px 12px 0; }
-    .pc-i h3 { font-size: 16px; }
+    .pc-i h3 { font-size: 18px; }
     .pc-i .role { margin-left: -12px; margin-right: -12px; }
     .pc .av { aspect-ratio: 3 / 4; }
   }

@@ -253,7 +253,12 @@
   /* ===== ISI DATA DI SINI. Tambahkan nama lembaga di dalam [ ], contoh: ['LEM FH', 'LDF ...'] ===== */
   var fakultas = [
     // kode, nama,                              eksekutif,  lembaga khusus
-    ['FH',    'Fakultas Hukum',                        ['LEM FH'],    ['LPM Keadilan']],
+    ['FH',    'Fakultas Hukum',
+      ['LEMBAGA EKSEKUTIF MAHASISWA FAKULTAS HUKUM UNIVERSITAS ISLAM INDONESIA'],
+      ['LEMBAGA PERS MAHASISWA KEADILAN FH UII'],
+      ['Komunitas Peradilan Semu LEM FH UII (KPS)', 'Forum Kajian dan Penulisan Hukum LEM FH UII (FKPH)', 'Student Association of International Law LEM FH UII (SAIL)', 'Sanggar Terpidana LEM FH UII', 'UKM Musik TM #158 LEM FH UII', 'UKM Futsal & Sepak Bola LEM FH UII', 'UKM Bola Basket LEM FH UII'],
+      ['Business Law Community LEM FH UII (BLC)', 'Criminal Law Discussion (CLD)', 'Study of Constitutional Law LEM FH UII (SCL)', 'Bankruptcy & Insolvency Legal Studies (BILS)', 'Administrative Legal Studies (ALS)'],
+      'DEWAN PERWAKILAN MAHASISWA FAKULTAS HUKUM UNIVERSITAS ISLAM INDONESIA'],
     ['FBE',   'Fakultas Bisnis dan Ekonomika',         ['LEM FBE'],   ['Kopma Ekonomi', 'LPM Ekonomika']],
     ['FISB',  'Fakultas Ilmu Sosial Budaya',           ['LEM FISB'],  []],
     ['FK',    'Fakultas Kedokteran',                   ['LEM FK'],    []],
@@ -276,11 +281,15 @@
   }
   var kelompok = [
     ['Legislatif', 'Dewan perwakilan mahasiswa', 'M12 3v18M5 21h14M5 7h14M5 7l-3 8a3.5 3.5 0 0 0 6 0zM19 7l-3 8a3.5 3.5 0 0 0 6 0z',
-      ['DPM UII'], function (f) { return ['DPM ' + f[0]]; }],
+      ['DPM UII'], function (f) { return f[6] ? [f[6]] : ['DPM ' + f[0]]; }],
     ['Eksekutif', 'LEM, UKM, dan himpunan', 'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z',
       universitas.eksekutif, function (f) { return f[2]; }],
     ['Lembaga Khusus', 'Berkoordinasi dengan DPM', 'M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4M18 2.500a2.500 2.500 0 1 0 .01 0M6 9.500a2.500 2.500 0 1 0 .01 0M18 16.500a2.500 2.500 0 1 0 .01 0',
-      universitas.khusus, function (f) { return f[3]; }]
+      universitas.khusus, function (f) { return f[3]; }],
+    ['UKMF', 'Unit Kegiatan Mahasiswa Fakultas', 'M4 4v6a8 8 0 0 0 16 0V4M12 20H8M12 12a4 4 0 0 0 4-4V3M4 3h16',
+      [], function (f) { return f[4] || []; }],
+    ['Kelompok Studi', 'Komunitas ilmiah mahasiswa', 'M2 3h7a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H2zM22 3h-7a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h7z',
+      [], function (f) { return f[5] || []; }]
   ];
   var fil = document.getElementById('kl-fil'), isi = document.getElementById('kl-isi');
   var aktif = 0, pil = document.createElement('span');
@@ -297,10 +306,13 @@
     aktif = n;
     Array.prototype.forEach.call(fil.querySelectorAll('button'), function (t, i) { t.setAttribute('aria-pressed', i === n); });
     geser();
-    isi.innerHTML = kelompok.map(function (k) {
+    isi.innerHTML = kelompok.map(function (k, kx) {
+      var isExtra = kx > 2;   // kartu UKMF & Kelompok Studi hanya untuk fakultas yang berisi
+      if (isExtra && !(k[4](f) || []).length) return '';
       return '<article class="kl-card"><div class="kl-head"><span class="kl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + k[2] + '"></path></svg></span><h3>' + k[0] +
-        '</h3></div><div class="kl-sec"><h4>Universitas</h4>' + list(k[3]) + '</div>' +
-        (k[4](f).length ? '<div class="kl-sec fak"><h4>' + f[1] + '</h4>' + list(k[4](f)) + '</div>' : '') + '</article>';
+        '</h3></div>' +
+        (k[3].length ? '<div class="kl-sec"><h4>Universitas</h4>' + list(k[3]) + '</div>' : '') +
+        ((k[4](f) || []).length ? '<div class="kl-sec fak"><h4>' + f[1] + '</h4>' + list(k[4](f)) + '</div>' : '') + '</article>';
     }).join('');
   }
   fakultas.forEach(function (f, n) {
