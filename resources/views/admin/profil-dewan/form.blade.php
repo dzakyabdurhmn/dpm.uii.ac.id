@@ -198,7 +198,7 @@
 
             <div class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
                 <div>
-                    <h2 class="text-sm font-semibold text-slate-900">Tugas, Wewenang, dan Tanggung Jawab</h2>
+                    <h2 class="text-sm font-semibold text-slate-900">Tugas dan Wewenang</h2>
                     <p class="mt-1 text-xs text-slate-500">
                         Satu poin per baris. Tampil sebagai daftar bernomor di halaman detail.
                     </p>

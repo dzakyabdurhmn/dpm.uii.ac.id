@@ -22,8 +22,6 @@
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
 
-  .role { display: inline-block; margin-bottom: 12px; padding: 4px 14px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--white); }
-
   .soc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .soc a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; color: var(--white); transition: background .2s, border-color .2s; }
   .soc a:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
@@ -36,7 +34,6 @@
   .ph-row { display: flex; align-items: center; gap: 32px; }
   .ph-row .av { flex: none; width: 190px; height: 238px; border: 1px solid var(--b-btn); border-radius: 10px; box-shadow: var(--sh-md); }
   .ph-row .av b { font-size: 46px; }
-  .ph-t .role { margin-bottom: 14px; }
   .ph-t h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 10px; }
   .ph-t p { font-size: 15px; color: var(--t-sub); line-height: 1.7; }
   .ph-t .soc { margin-top: 18px; }
@@ -47,7 +44,6 @@
   .main > section:last-of-type { border-bottom: 0; margin-bottom: 0; }
 
   .sh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
-  .sh span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.5); }
   .sh h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.6px; }
 
   .bio { max-width: 720px; font-size: 16px; line-height: 1.9; color: var(--t-body); }
@@ -101,7 +97,6 @@
         @endif
       </div>
       <div class="ph-t">
-        <span class="role">{{ $profil->jabatan }}</span>
         <h1>{{ $profil->nama_lengkap }}</h1>
         <p>{{ $profil->jabatan }} Dewan Permusyawaratan Mahasiswa<br>Universitas Islam Indonesia · Periode {{ $profil->periode }}</p>
         <div class="soc" aria-label="Sosial media">
@@ -130,19 +125,18 @@
   <div class="container">
     <div class="main">
       <section aria-labelledby="s1">
-        <div class="sh"><span>01</span><h2 id="s1">Identitas</h2></div>
+        <div class="sh"><h2 id="s1">Identitas</h2></div>
         <div class="dl idl">
           <div><small>Nama lengkap</small><b>{{ $profil->nama_lengkap }}</b></div>
           <div><small>NIM</small><b class="mono">{{ $profil->nim }}</b></div>
           <div><small>Fakultas</small><b>{{ $profil->fakultas }}</b></div>
           <div><small>Program studi</small><b>{{ $profil->program_studi }}</b></div>
           <div><small>Angkatan</small><b>{{ $profil->angkatan }}</b></div>
-          <div><small>Email kampus</small><b>{{ $profil->email_kampus }}</b></div>
         </div>
       </section>
 
       <section aria-labelledby="s1b">
-        <div class="sh"><span>02</span><h2 id="s1b">Keanggotaan</h2></div>
+        <div class="sh"><h2 id="s1b">Keanggotaan</h2></div>
         <p class="bio">{{ $profil->nama_lengkap }} menjabat sebagai {{ $profil->jabatan }} Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia periode {{ $profil->periode }}.</p>
         <div class="dl">
           <div><small>Jabatan</small><b>{{ $profil->jabatan }}</b></div>
@@ -155,15 +149,15 @@
 
       @if (filled($profil->bio))
       <section aria-labelledby="s0">
-        <div class="sh"><span>03</span><h2 id="s0">Bio</h2></div>
+        <div class="sh"><h2 id="s0">Bio</h2></div>
         <p class="bio">{{ $profil->bio }}</p>
       </section>
       @endif
 
       <section aria-labelledby="s2">
-        <div class="sh"><span>{{ filled($profil->bio) ? '04' : '03' }}</span><h2 id="s2">Tugas, Wewenang, dan Tanggung Jawab</h2></div>
+        <div class="sh"><h2 id="s2">Tugas dan Wewenang</h2></div>
         @if ($tugas === [])
-          <p class="empty">Tugas, wewenang, dan tanggung jawab belum diisi.</p>
+          <p class="empty">Tugas dan wewenang belum diisi.</p>
         @else
           <ol class="tg">
             @foreach ($tugas as $index => $item)
@@ -174,7 +168,7 @@
       </section>
 
       <section aria-labelledby="s3">
-        <div class="sh"><span>{{ filled($profil->bio) ? '05' : '04' }}</span><h2 id="s3">Sosial Media dan Kontak</h2></div>
+        <div class="sh"><h2 id="s3">Sosial Media dan Kontak</h2></div>
         <div class="ct">
           @if($profil->instagram)
           <a href="{{ $profil->instagram }}" target="_blank" rel="noopener">

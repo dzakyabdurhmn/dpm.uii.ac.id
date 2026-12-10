@@ -163,12 +163,10 @@
       <div class="pf-head">
         <div>
           <h2 id="h-anggota">Anggota Dewan</h2>
-          <p>Seluruh anggota Dewan Permusyawaratan Mahasiswa selain pimpinan.</p>
         </div>
-        <span class="hint">{{ $anggota->count() }} anggota</span>
       </div>
       @if ($anggota->isEmpty())
-        <p class="empty">Belum ada data anggota.</p>
+        <p class="empty">Tidak ada anggota.</p>
       @else
         @include('site.partials.profil-carousel', ['profils' => $anggota])
       @endif
