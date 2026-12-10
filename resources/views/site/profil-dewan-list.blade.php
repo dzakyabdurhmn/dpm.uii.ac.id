@@ -145,8 +145,7 @@
         <div class="pf-head">
           <div>
             <h2 id="h-pim">Pimpinan Dewan</h2>
-            <p>Urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
-          </div>
+                    </div>
         </div>
         @if ($pimpinan->isEmpty())
           <p class="empty">Belum ada data pimpinan.</p>
