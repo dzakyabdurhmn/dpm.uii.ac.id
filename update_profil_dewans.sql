@@ -158,7 +158,7 @@ INSERT INTO `profil_dewans`
      `tugas_tanggung_jawab`, `instagram`, `linkedin`, `email`, `created_at`, `updated_at`)
 SELECT
     o.`name`,
-    CONCAT('arsip-', p.`name`),
+    CONCAT('arsip-', p.`name`, '-', o.`id`),
     o.`fakultas`, o.`prodi`, o.`angkatan`, o.`email`,
     COALESCE(o.`position`, 'Anggota Dewan'),
     'Dewan Permusyawaratan Mahasiswa',
@@ -188,10 +188,9 @@ WHERE `organizational_unit_id` IN (
 DELETE FROM `organizational_units`
 WHERE `slug` IN ('pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv');
 
--- 3) Menu yang menunjuk ke halaman unit dewan sudah tidak dipakai.
-DELETE FROM `menu_items`
-WHERE `url` REGEXP '/units?/(pimpinan-dewan|komisi-i|komisi-ii|komisi-iii|komisi-iv)'
-   OR `url` LIKE '%/profil-dewan%';
+-- 3) Menu tidak perlu diubah: navigasi situs ditulis langsung di
+--    resources/views/layouts/site.blade.php, tidak ada tabel menu di database.
+--    (Tabel `menu_items` tidak ada, jadi blok DELETE-nya dihapus dari file ini.)
 
 -- ================================================================
 -- Lengkapi tugas & wewenang semua anggota Dewan Permusyawaratan Mahasiswa
