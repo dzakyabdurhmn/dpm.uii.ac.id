@@ -6,8 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProfilDewan extends Model
 {
+    /**
+     * Status keanggotaan. Periode aktif hanya menampilkan anggota berstatus Aktif.
+     *
+     * @var array<int, string>
+     */
+    public const STATUS = ['Aktif', 'Cuti', 'Selesai', 'Nonaktif'];
+
     protected $fillable = [
         'nama_lengkap',
+        'foto_path',
+        'foto_detail_path',
         'nim',
         'fakultas',
         'program_studi',
@@ -19,8 +28,46 @@ class ProfilDewan extends Model
         'masa_jabatan',
         'status',
         'bio',
+        'tugas_wewenang',
         'tugas_tanggung_jawab',
         'instagram',
         'email',
     ];
+
+    /**
+     * Foto kartu di halaman Profil Dewan. Bila kosong, foto dari data anggota
+     * alat kelengkapan (Official) dipakai sebagai cadangan.
+     */
+    public function fotoIndexUrl(): ?string
+    {
+        return $this->foto_path ? asset($this->foto_path) : null;
+    }
+
+    /**
+     * Foto besar di halaman detail profil; kosongkan untuk memakai foto kartu.
+     */
+    public function fotoDetailUrl(): ?string
+    {
+        return $this->foto_detail_path ? asset($this->foto_detail_path) : $this->fotoIndexUrl();
+    }
+
+    /**
+     * Daftar tugas, wewenang, dan tanggung jawab, satu poin per baris.
+     *
+     * @return array<int, string>
+     */
+    public function daftarTugas(): array
+    {
+        $poin = preg_split('/\R/u', (string) $this->tugas_wewenang) ?: [];
+
+        // Penulisan cepat dengan tanda hubung/bullet/nomor di awal baris tetap dibaca sebagai satu poin.
+        $poin = array_map(fn (string $baris): string => trim(preg_replace('/^\s*(?:[-*•]|\d+[.)])\s*/u', '', $baris) ?? ''), $poin);
+
+        return array_values(array_filter($poin, fn (string $baris): bool => $baris !== ''));
+    }
+
+    public function url(): string
+    {
+        return route('profil-dewan.detail', $this->nim);
+    }
 }

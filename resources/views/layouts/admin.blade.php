@@ -18,6 +18,7 @@
         ]],
         ['group' => 'Kelembagaan', 'items' => [
             ['label' => 'Alat Kelengkapan', 'url' => route('admin.units.index'), 'match' => 'admin.units.*'],
+            ['label' => 'Profil Dewan', 'url' => route('admin.profil-dewan.index'), 'match' => 'admin.profil-dewan.*'],
             ['label' => 'Periode Kepengurusan', 'url' => route('admin.periods.index'), 'match' => 'admin.periods.*'],
         ]],
         ['group' => 'Keuangan & Layanan', 'items' => [

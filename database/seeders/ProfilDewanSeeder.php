@@ -23,7 +23,11 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2025 - 31 Mei 2027',
             'status' => 'Aktif',
             'bio' => 'Mahasiswa aktif Fakultas Hukum UII, terpilih sebagai Ketua Komisi I DPM UII periode 2025/2026.',
-            'tugas_tanggung_jawab' => 'Memimpin dan mengoordinasikan kerja Komisi I, melakukan Laporan Kinerja pada Sidang Pleno DPM UII, berkoordinasi dengan alat kelengkapan dewan dan pimpinan.',
+            'tugas_wewenang' => implode("\n", [
+                'Memimpin dan mengoordinasikan kerja Komisi I.',
+                'Melakukan Laporan Kinerja pada Sidang Pleno DPM UII.',
+                'Berkoordinasi dengan alat kelengkapan dewan dan pimpinan.',
+            ]),
             'instagram' => 'https://instagram.com/rizy.ananda',
             'email' => 'rizy@uii.ac.id',
         ]);
@@ -42,7 +46,11 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2025 - 31 Mei 2027',
             'status' => 'Aktif',
             'bio' => 'Mahasiswa aktif Fakultas Hukum UII, menjabat sebagai Sekretaris Jendral DPM UII periode 2025/2026.',
-            'tugas_tanggung_jawab' => 'Menyusun rapat dan meeting, mencatat keputusan plenog, melakukan pengarsipan dokumen resmi DPM UII.',
+            'tugas_wewenang' => implode("\n", [
+                'Menyusun jadwal rapat dan meeting DPM UII.',
+                'Mencatat keputusan Sidang Pleno DPM UII.',
+                'Melakukan pengarsipan dokumen resmi DPM UII.',
+            ]),
             'instagram' => 'https://instagram.com/aulia.rahmawati',
             'email' => 'aulia@uii.ac.id',
         ]);
@@ -61,7 +69,10 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2025 - 31 Mei 2027',
             'status' => 'Aktif',
             'bio' => 'Mahasiswa aktif Fakultas Ilmu Agama Islam UII, menjadi anggota Komisi I DPM UII periode 2025/2026.',
-            'tugas_tanggung_jawab' => 'Membantu koordinasi kerja Komisi I, melakukan penelitian dan studi kasus sesuai bidang tugas.',
+            'tugas_wewenang' => implode("\n", [
+                'Membantu koordinasi kerja Komisi I.',
+                'Melakukan penelitian dan studi kasus sesuai bidang tugas.',
+            ]),
             'instagram' => 'https://instagram.com/farhan.hidayat',
             'email' => 'farhan@uii.ac.id',
         ]);
@@ -80,7 +91,10 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2024 - 31 Mei 2026',
             'status' => 'Selesai',
             'bio' => 'Mengelola seluruh kegiatan DPM UII periode 2024/2025.',
-            'tugas_tanggung_jawab' => 'Mendorong berjalannya program-program DPM UII, melakukan koordinasi dengan seluruh unit kerja dan alat kelengkapan.',
+            'tugas_wewenang' => implode("\n", [
+                'Mendorong berjalannya program-program DPM UII.',
+                'Melakukan koordinasi dengan seluruh unit kerja dan alat kelengkapan.',
+            ]),
             'instagram' => 'https://instagram.com/fikri.maulana',
             'email' => 'fikri@uii.ac.id',
         ]);
@@ -99,7 +113,11 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2024 - 31 Mei 2026',
             'status' => 'Selesai',
             'bio' => 'Mengatur administrasi dan sekretariat DPM UII periode 2024/2025.',
-            'tugas_tanggung_jawab' => 'Menyusun berita acara, mengurus surat menyurat DPM UII, serta menyelenggarakan rapat plenipoten.',
+            'tugas_wewenang' => implode("\n", [
+                'Menyusun berita acara setiap sidang.',
+                'Mengurus surat menyurat DPM UII.',
+                'Menyelenggarakan rapat plenipoten.',
+            ]),
             'instagram' => 'https://instagram.com/intan.permata',
             'email' => 'intan@uii.ac.id',
         ]);
@@ -118,7 +136,11 @@ class ProfilDewanSeeder extends Seeder
             'masa_jabatan' => '1 Juni 2024 - 31 Mei 2026',
             'status' => 'Selesai',
             'bio' => 'MimpinKomisi II untuk memperbaiki tata tertib dan kerangka kerja komisi.',
-            'tugas_tanggung_jawab' => 'Mengarahkan anggota Komisi II, melakukan evaluasi kerja rutin, serta melaporkan hasil komisi pada sidang plenog.',
+            'tugas_wewenang' => implode("\n", [
+                'Mengarahkan anggota Komisi II.',
+                'Melakukan evaluasi kerja rutin.',
+                'Melaporkan hasil komisi pada Sidang Pleno.',
+            ]),
             'instagram' => 'https://instagram.com/raka.wirawan',
             'email' => 'raka@uii.ac.id',
         ]);

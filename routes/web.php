@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\OfficialController;
 use App\Http\Controllers\Admin\PageContentController;
 use App\Http\Controllers\Admin\PeriodController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\ProfilDewanController as AdminProfilDewanController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UnitController as AdminUnitController;
 use App\Http\Controllers\LaporanKinerjaController;
@@ -120,6 +121,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Alat kelengkapan bisa ditambah kapan saja. Unit yang sudah punya
         // anggota tidak bisa dihapus (dijaga di UnitController::destroy).
         Route::resource('units', AdminUnitController::class)->except(['show']);
+
+        // Profil Dewan (halaman publik /profil-dewan) beserta foto dan tugasnya.
+        Route::resource('profil-dewan', AdminProfilDewanController::class)
+            ->except(['show'])
+            ->parameters(['profil-dewan' => 'profil_dewan'])
+            ->names('profil-dewan');
+
         Route::post('units/{unit}/fungsionaris', [OfficialController::class, 'store'])->name('units.officials.store');
         Route::put('units/{unit}/fungsionaris/{official}', [OfficialController::class, 'update'])->name('units.officials.update');
         Route::delete('units/{unit}/fungsionaris/{official}', [OfficialController::class, 'destroy'])->name('units.officials.destroy');

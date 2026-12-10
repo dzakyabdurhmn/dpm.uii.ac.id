@@ -136,7 +136,7 @@ class ProfilDewanTest extends TestCase
             'jabatan' => 'Sekretaris Jenderal',
             'periode' => $active->name,
             'status' => 'Aktif',
-            'tugas_tanggung_jawab' => "Tugas pertama untuk uji.\nTugas kedua untuk uji.",
+            'tugas_wewenang' => "Tugas pertama untuk uji.\nTugas kedua untuk uji.",
         ]);
 
         $this->get(route('profil-dewan.detail', '99999996'))

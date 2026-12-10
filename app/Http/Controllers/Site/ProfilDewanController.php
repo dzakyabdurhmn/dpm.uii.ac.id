@@ -59,7 +59,8 @@ class ProfilDewanController extends Controller
             ->filter(fn (array $seksi) => $seksi['anggota']->isNotEmpty())
             ->values();
 
-        // Foto anggota diambil dari data Kwarcis yang sudah ada, agar kartu tidak kosong.
+        // Foto utama profil diisi admin; bila kosong, pakai foto anggota alat
+        // kelengkapan (Kwarcis) agar kartu tidak tampil kosong.
         $fotos = Official::query()
             ->whereHas('unit', fn ($query) => $query->whereIn('slug', ['pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv']))
             ->when($periode !== null, fn ($query) => $query->where('period_id', $periode->id))
