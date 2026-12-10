@@ -23,9 +23,9 @@
   @media(max-width:1080px){.subnav{top:73px;}}
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .subnav-inner { position: relative; }
-  .subnav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
-  .subnav li { position: relative; }
-  .subnav li a { display: block; padding: 14px 18px; white-space: nowrap; font-size: 14.5px; font-weight: 600; color: var(--t-cap); position: relative; transition: color .2s; }
+  .subnav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
+  .subnav li { position: relative; flex: 1 1 0; min-width: 0; }
+  .subnav li a { display: block; padding: 14px 18px; white-space: nowrap; font-size: 14.5px; font-weight: 600; color: var(--t-cap); position: relative; transition: color .2s; text-align: center; }
   .subnav li a::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent, #fff); opacity: 0; transform: scaleX(.4); transform-origin: center; transition: opacity .2s, transform .2s; }
   .subnav li a:hover { color: var(--white); }
   .subnav li a[aria-current] { color: var(--white); }
