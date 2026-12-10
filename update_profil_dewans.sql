@@ -1,11 +1,46 @@
 -- Update profil_dewans untuk fitur Profil Dewan dinamis (bisa dijalankan ulang).
 -- Target: MySQL / MariaDB. Jalankan sekali di database produksi.
 
-ALTER TABLE `profil_dewans`
-    ADD COLUMN `foto_path` VARCHAR(255) NULL AFTER `nama_lengkap`,
-    ADD COLUMN `foto_detail_path` VARCHAR(255) NULL AFTER `foto_path`,
-    ADD COLUMN `tugas_wewenang` LONGTEXT NULL AFTER `bio`,
-    ADD COLUMN `linkedin` VARCHAR(255) NULL AFTER `instagram`;
+-- Tambah kolom baru hanya jika belum ada (idempotent).
+SET @sql = IF(
+  NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'profil_dewans' AND column_name = 'foto_path'
+  ),
+  'ALTER TABLE `profil_dewans` ADD COLUMN `foto_path` VARCHAR(255) NULL AFTER `nama_lengkap`',
+  'SELECT "foto_path sudah ada" AS pesan'
+);
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql = IF(
+  NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'profil_dewans' AND column_name = 'foto_detail_path'
+  ),
+  'ALTER TABLE `profil_dewans` ADD COLUMN `foto_detail_path` VARCHAR(255) NULL AFTER `foto_path`',
+  'SELECT "foto_detail_path sudah ada" AS pesan'
+);
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql = IF(
+  NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'profil_dewans' AND column_name = 'tugas_wewenang'
+  ),
+  'ALTER TABLE `profil_dewans` ADD COLUMN `tugas_wewenang` LONGTEXT NULL AFTER `bio`',
+  'SELECT "tugas_wewenang sudah ada" AS pesan'
+);
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql = IF(
+  NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'profil_dewans' AND column_name = 'linkedin'
+  ),
+  'ALTER TABLE `profil_dewans` ADD COLUMN `linkedin` VARCHAR(255) NULL AFTER `instagram`',
+  'SELECT "linkedin sudah ada" AS pesan'
+);
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 -- ---------------------------------------------------------------- Ketua Umum
 UPDATE `profil_dewans` SET
