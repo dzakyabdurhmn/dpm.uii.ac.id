@@ -23,7 +23,7 @@
       @if ($fakultas)
         <p class="pc-fak">{{ $fakultas }}</p>
       @endif
-      <p class="role">{{ $profil->jabatan }}</p>
+      <p class="role{{ str_contains(mb_strtolower($profil->jabatan), 'ketua umum') ? ' it' : '' }}">{{ $profil->jabatan }}</p>
     </div>
   @if ($url)</a>@else</div>@endif
     <div class="pc-soc" aria-label="Kontak {{ $profil->nama_lengkap }}">
