@@ -1069,6 +1069,13 @@
     $name = $typeMeta['name'] ?? Str::upper($currentType);
     $desc = $typeMeta['description'] ?? '';
     $isSingleType = in_array($currentType, ['pdkm', 'gbhkm']);
+    $typeBreadcrumb = match ($currentType) {
+        'pkm' => 'Peraturan Keluarga Mahasiswa',
+        'pdpm' => 'Peraturan Dewan',
+        'pdkm' => 'Peraturan Dasar',
+        'gbhkm' => 'Garis Besar Haluan',
+        default => 'Rancangan Peraturan',
+    };
     
     $typeProducts = $products->where('type', $currentType)->sortByDesc(fn($p) => [$p->year ?? 0, $p->number ?? 0])->values();
     $totalCount = $typeProducts->count();
@@ -1168,148 +1175,6 @@
     }
   @endphp
 
-  @if ($currentType === 'pkm')
-    {{-- ============ PKM PAGE (Year Cards Design) ============ --}}
-    @php
-      // Satu kartu per tahun terbit. PKM bernomor dan disusun per tahun.
-      $pkmYears = $typeProducts->whereNotNull('year')->pluck('year')->unique()->sortDesc()->values();
-      $newestPkmYear = $pkmYears->first();
-
-      $editions = [];
-      foreach ($pkmYears as $editionYear) {
-          $editionProducts = $typeProducts->where('year', $editionYear)->sortByDesc('number')->values();
-
-          $editions[] = [
-              'year' => $editionYear,
-              'label' => 'Tahun '.$editionYear,
-              'short' => (string) $editionYear,
-              'count' => $editionProducts->count(),
-              'status' => $editionYear === $newestPkmYear ? 'Terbaru' : 'Berlaku',
-              'products' => $editionProducts->map(fn ($product) => [
-                  'id' => $product->id,
-                  'year' => $product->year,
-                  'number' => $product->number,
-                  'title' => $product->title,
-                  'regulation_number' => $product->regulation_number,
-                  'description' => $product->description,
-                  'extension' => $product->extension,
-                  'size' => $product->size,
-                  'human_size' => $product->human_size,
-                  'downloads' => $product->downloads,
-                  'download_url' => $product->download_url,
-                  'has_file' => $product->hasFile(),
-                  'amends' => $product->amends ? [
-                      'regulation_number' => $product->amends->regulation_number,
-                      'heading' => $product->amends->heading,
-                  ] : null,
-                  'amend' => (bool) $product->amends,
-              ])->values()->toArray(),
-          ];
-      }
-
-      $currentEdition = $editions[0] ?? null;
-      $editionsJson = json_encode($editions);
-    @endphp
-
-    <!-- ================= HEAD ================= -->
-    <section class="pg-head">
-      <div class="container doc-hero">
-        <div>
-          <nav class="crumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a><span aria-hidden="true">/</span>
-            <a href="{{ route('legal-products.index') }}">Produk Hukum</a><span aria-hidden="true">/</span>
-            <span aria-current="page">{{ $name }} ({{ $abbr }})</span>
-          </nav>
-          <span class="eyebrow2">Produk Hukum · Peraturan Bernomor</span>
-          <h1 class="big">{{ $abbr }}</h1>
-          <p class="pg-sub">{{ $name }}</p>
-          <p class="pg-desc">Peraturan teknis yang menjabarkan PDKM dan GBHKM, disusun per nomor dan tahun. Pilih tahun untuk melihat daftar peraturan.</p>
-          <div class="hero-btns">
-            <a class="btn lg dl" href="{{ route('legal-products.index') }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Semua Produk Hukum</a>
-          </div>
-        </div>
-        <div class="sheet" aria-hidden="true">
-          <span class="seal"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z"/></svg></span>
-          <small>Keluarga Mahasiswa UII</small>
-          <div class="sh-mid"><b>{{ $abbr }}</b><span>Peraturan Keluarga<br>Mahasiswa<br>Universitas Islam Indonesia</span></div>
-          <div class="sh-bot"><small>Tahun Terbaru</small><strong id="shYr">{{ $currentEdition['year'] ?? '–' }}</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="edbar-wrap">
-      <div class="container">
-        <div class="edhead">
-          <span class="edhead-title">Tahun Regulasi PKM</span>
-          <span class="edhead-hint">Pilih tahun untuk memfilter daftar peraturan</span>
-        </div>
-        <div class="edcards" role="tablist" aria-label="Tahun Regulasi PKM" id="edsw"></div>
-        <p class="ednote" id="ednote" hidden></p>
-      </div>
-    </div>
-
-    <div class="facts-wrap">
-      <div class="container">
-        <div class="facts-row">
-          <div><small>Total Peraturan</small><b id="fTotal">{{ $totalCount }}</b></div>
-          <div><small>Tahun Tersedia</small><b id="fYears">{{ $yearsWithData->count() }}</b></div>
-          <div><small>Tahun Terpilih</small><b id="fCurrent">{{ $currentEdition['year'] ?? '–' }}</b></div>
-          <div><small>Regulasi Terbaru</small><b id="fLatest">{{ $latestLabel }}</b></div>
-        </div>
-      </div>
-    </div>
-
-    <section class="band-wide" id="baca">
-      <div class="container">
-        <div class="sec-h">
-          <span class="eyebrow2">Daftar Peraturan</span>
-          <h2>PKM Tahun <span id="yrLabel">{{ $currentEdition['year'] ?? '–' }}</span></h2>
-          <p>{{ $currentEdition['count'] ?? 0 }} peraturan tercatat pada tahun ini.</p>
-        </div>
-        <div class="reader" id="reader">
-          <div class="reader-bar">
-            <strong id="rTitle">Peraturan Keluarga Mahasiswa Tahun <span id="rtYear">{{ $currentEdition['year'] ?? '–' }}</span></strong>
-            <div>
-              <a class="btn sm dl" id="dlAll" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh Semua</a>
-            </div>
-          </div>
-          <div class="reader-body" id="docList">
-            <div class="reader-ph">
-              <p>Pilih tahun dari kartu di atas untuk melihat daftar peraturan.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-wide alt">
-      <div class="container">
-        <div class="sec-h">
-          <span class="eyebrow2">Terkait</span>
-          <h2>Peraturan Terkait</h2>
-          <p>Peraturan lain yang berkaitan dengan PKM.</p>
-        </div>
-        <div class="links">
-          <a href="{{ route('legal-products.type', 'pdkm') }}"><strong>Peraturan Dasar (PDKM)</strong><span>Konstitusi tertinggi KM UII.</span><em>Lihat peraturan →</em></a>
-          <a href="{{ route('legal-products.type', 'gbhkm') }}"><strong>Garis-Garis Besar Haluan (GBHKM)</strong><span>Arah kebijakan KM UII per periode.</span><em>Lihat ketetapan →</em></a>
-          <a href="{{ route('legal-products.type', 'pdpm') }}"><strong>Peraturan Dewan (PDPM UII)</strong><span>Peraturan DPM UII.</span><em>Lihat peraturan →</em></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PRATINJAU ================= -->
-    <dialog class="pdlg" id="pdlg" aria-labelledby="pdTitle">
-      <div class="pdlg-head">
-        <div class="t"><small id="pdLabel"></small><strong id="pdTitle"></strong></div>
-        <a class="btn sm" id="pdOpen" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>Buka di Tab Baru</span></a>
-        <a class="btn sm" id="pdDl" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Unduh</span></a>
-        <button class="pdlg-x" id="pdClose" type="button" aria-label="Tutup pratinjau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div>
-      <div class="pdlg-body"><div class="pdlg-load">Memuat dokumen...</div><iframe id="pdFrame" title="Pratinjau dokumen" loading="lazy"></iframe></div>
-    </dialog>
-
-    <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  @else
     {{-- ============ OTHER TYPE PAGES (PDKM, GBHKM, PDPM, RPKM) ============ --}}
     <!-- ================= HEAD ================= -->
     <section class="pg-head">
@@ -1318,10 +1183,10 @@
           <nav class="crumb" aria-label="Breadcrumb">
             <a href="{{ route('home') }}">Beranda</a><span aria-hidden="true">/</span>
             <a href="{{ route('legal-products.index') }}">Produk Hukum</a><span aria-hidden="true">/</span>
-            <span>Rancangan Peraturan</span><span aria-hidden="true">/</span>
+            <span>{{ $typeBreadcrumb }}</span><span aria-hidden="true">/</span>
             <span aria-current="page">{{ $name }} ({{ $abbr }})</span>
           </nav>
-          <span class="eyebrow">Produk Hukum · Rancangan Peraturan</span>
+          <span class="eyebrow">Produk Hukum · {{ $typeBreadcrumb }}</span>
           <h1>{{ $abbr }}</h1>
           <p class="pg-sub">{{ $name }}</p>
           <p class="pg-desc">{{ $desc }}</p>
@@ -1380,7 +1245,6 @@
     </dialog>
 
     <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  @endif
   @else
   {{-- ============ MAIN INDEX PAGE ============ --}}
   <div class="law-page">
@@ -1679,153 +1543,7 @@
 @endsection
 
 @push('scripts')
-@if ($currentType === 'pkm')
-<script>
-  // Data dari server: satu entri per tahun terbit (kartu tahun).
-  const EDITIONS = @json($editions);
-  const TYPE_LABEL = @json($abbr);
-  const TYPE_NAME = @json($name);
-
-  const $ = id => document.getElementById(id);
-  const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; };
-
-  let currentEdition = EDITIONS[0] || null;
-  let shownDocs = [];
-
-  function renderCards() {
-    $('edsw').innerHTML = EDITIONS.map((edition) => {
-      const active = currentEdition && edition.year === currentEdition.year;
-
-      return '<button class="edcard" type="button" role="tab" data-year="' + esc(edition.year) + '" aria-selected="' + (active ? 'true' : 'false') + '">' +
-        '<span class="ec-year">' + esc(edition.year) + '</span>' +
-        '<span class="ec-count">' + edition.count + ' Peraturan</span>' +
-        '</button>';
-    }).join('');
-  }
-
-  function renderDocs() {
-    if (!currentEdition) {
-      $('docList').innerHTML = '<div class="reader-ph"><p>Belum ada peraturan.</p></div>';
-      return;
-    }
-
-    const docs = currentEdition.products || [];
-    shownDocs = [];
-
-    if (!docs.length) {
-      $('docList').innerHTML = '<div class="reader-ph"><p>Belum ada peraturan tercatat untuk tahun ' + esc(currentEdition.year) + '.</p></div>';
-      $('ednote').hidden = false;
-      $('ednote').textContent = 'Belum ada berkas yang dapat diunduh untuk tahun ' + currentEdition.year + '.';
-      return;
-    }
-
-    $('ednote').hidden = true;
-
-    let html = '';
-    docs.forEach((d) => {
-      const k = shownDocs.push(d) - 1;
-      html += '<article class="doc">' +
-        '<div class="doc-no" aria-hidden="true"><small>No.</small><b>' + (d.number || '—') + '</b></div>' +
-        '<div class="doc-main"><div class="doc-label"><span>' + esc(d.regulation_number || d.title) + '</span>' + (d.amend ? '<span class="badge">Perubahan</span>' : '') + '</div>' +
-        '<h3>' + esc(d.title) + '</h3></div>' +
-        '<div class="doc-actions">' +
-        '<button class="btn sm" type="button" data-k="' + k + '" aria-label="Pratinjau ' + esc(d.regulation_number || d.title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Pratinjau</button>' +
-        (d.has_file
-          ? '<a class="btn sm" href="' + esc(d.download_url) + '" rel="noopener" aria-label="Unduh ' + esc(d.regulation_number || d.title) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh</a>'
-          : '<span class="btn sm" style="border-style:dashed;border-color:var(--b-default);color:var(--t-cap);">Belum ada berkas</span>') +
-        '</div></article>';
-    });
-
-    $('docList').innerHTML = html;
-  }
-
-  function selectEdition(year) {
-    currentEdition = EDITIONS.find((edition) => edition.year === year) || EDITIONS[0] || null;
-    renderCards();
-    renderDocs();
-
-    if (currentEdition) {
-      $('yrLabel').textContent = currentEdition.year;
-      $('rtYear').textContent = currentEdition.year;
-      $('fCurrent').textContent = currentEdition.year;
-      $('fTotal').textContent = currentEdition.count;
-      $('fLatest').textContent = currentEdition.products[0]
-        ? (currentEdition.products[0].regulation_number || currentEdition.products[0].title)
-        : '-';
-
-      try { history.replaceState(null, '', '#' + currentEdition.year); } catch (err) {}
-    }
-  }
-
-  // Unduh Semua: unduh setiap berkas pada tahun terpilih.
-  $('dlAll').addEventListener('click', (event) => {
-    if (!currentEdition) return;
-
-    const files = (currentEdition.products || []).filter((d) => d.has_file);
-    if (!files.length) {
-      event.preventDefault();
-      return;
-    }
-
-    if (files.length === 1) {
-      $('dlAll').href = files[0].download_url;
-      return;
-    }
-
-    event.preventDefault();
-    files.forEach((d, index) => {
-      window.setTimeout(() => {
-        const link = document.createElement('a');
-        link.href = d.download_url;
-        link.rel = 'noopener';
-        link.download = '';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      }, index * 350);
-    });
-  });
-
-  $('edsw').addEventListener('click', (event) => {
-    const card = event.target.closest('.edcard');
-    if (!card) return;
-    selectEdition(+card.dataset.year);
-  });
-
-  $('docList').addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-k]');
-    if (button) openPreview(shownDocs[+button.dataset.k]);
-  });
-
-  // pratinjau
-  const dlg = $('pdlg');
-  function openPreview(d) {
-    $('pdLabel').textContent = d.regulation_number || TYPE_LABEL;
-    $('pdTitle').textContent = d.title;
-    $('pdOpen').href = d.download_url;
-    $('pdDl').href = d.download_url;
-    $('pdFrame').src = d.download_url;
-    dlg.showModal();
-  }
-  function closePreview() { dlg.close(); }
-  dlg.addEventListener('close', () => { $('pdFrame').src = 'about:blank'; });
-  $('pdClose').addEventListener('click', closePreview);
-  dlg.addEventListener('click', (event) => { if (event.target === dlg) closePreview(); });
-
-  // kembali ke atas
-  const totop = $('totop');
-  window.addEventListener('scroll', () => totop.classList.toggle('show', window.scrollY > 700), { passive: true });
-  totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  renderCards();
-  renderDocs();
-
-  const initialYear = +location.hash.slice(1);
-  if (EDITIONS.some((edition) => edition.year === initialYear)) {
-    selectEdition(initialYear);
-  }
-</script>
-@elseif ($currentType)
+@if ($currentType)
 <script>
   // Data dari server
   const DOCS_BY_YEAR = @json($groupedByYear);
