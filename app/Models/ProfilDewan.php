@@ -31,6 +31,7 @@ class ProfilDewan extends Model
         'tugas_wewenang',
         'tugas_tanggung_jawab',
         'instagram',
+        'linkedin',
         'email',
     ];
 

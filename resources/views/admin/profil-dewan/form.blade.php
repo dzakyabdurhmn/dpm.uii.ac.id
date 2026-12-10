@@ -115,11 +115,20 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="instagram" class="block text-xs font-medium text-slate-600">Instagram</label>
-                    <input id="instagram" name="instagram" type="text" maxlength="255"
-                           value="{{ old('instagram', $profil->instagram) }}" placeholder="https://instagram.com/…"
-                           class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <div>
+                        <label for="instagram" class="block text-xs font-medium text-slate-600">Instagram</label>
+                        <input id="instagram" name="instagram" type="text" maxlength="255"
+                               value="{{ old('instagram', $profil->instagram) }}" placeholder="https://instagram.com/…"
+                               class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    </div>
+
+                    <div>
+                        <label for="linkedin" class="block text-xs font-medium text-slate-600">LinkedIn</label>
+                        <input id="linkedin" name="linkedin" type="text" maxlength="255"
+                               value="{{ old('linkedin', $profil->linkedin) }}" placeholder="https://linkedin.com/in/…"
+                               class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    </div>
                 </div>
             </div>
 

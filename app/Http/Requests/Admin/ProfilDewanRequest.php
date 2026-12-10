@@ -42,6 +42,7 @@ class ProfilDewanRequest extends FormRequest
             'bio' => ['nullable', 'string', 'max:2000'],
             'tugas_wewenang' => ['nullable', 'string', 'max:5000'],
             'instagram' => ['nullable', 'string', 'max:255'],
+            'linkedin' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:150'],
             'foto' => ['nullable', 'image', 'max:4096'],
             'foto_detail' => ['nullable', 'image', 'max:4096'],
