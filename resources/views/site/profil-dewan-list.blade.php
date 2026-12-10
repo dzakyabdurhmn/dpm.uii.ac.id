@@ -45,7 +45,6 @@
   .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-  .pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
   .pc { display: block; overflow: hidden; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
   .pc:hover { border-color: var(--b-btn-hover); transform: translateY(-3px); }
   .pc .av { aspect-ratio: 4 / 5; width: 100%; }
@@ -57,21 +56,37 @@
   .pc-i em { display: inline-block; margin-top: 16px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--white); }
   .pc-i em::after { content: ' →'; }
 
-  .rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 22px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
-  .rail::-webkit-scrollbar { height: 6px; } .rail::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 100px; }
-  .rail .pc { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; }
-
   .empty { padding: 28px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; color: var(--t-cap); font-size: 14px; }
+
+  /* Karosel Profil Dewan — kartu rata & slide halus */
+  .pf-carousel { position: relative; }
+  .pc-rail { overflow: hidden; margin: 0 1px; }
+  .pc-track { display: flex; gap: 20px; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); }
+  .pc-track .pc { flex: 0 0 auto; min-height: 100%; }
+  .car-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+  .car-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; background: transparent; color: var(--white); font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s, opacity .3s; }
+  .car-btn:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
+  .car-btn[disabled] { opacity: .35; cursor: default; }
+  .car-btn[disabled]:hover { background: transparent; border-color: var(--b-btn); }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dots button { position: relative; width: 26px; height: 24px; display: grid; place-items: center; border: 0; background: transparent; padding: 0; cursor: pointer; }
+  .dots button::after { content: ''; width: 8px; height: 8px; border-radius: 100px; background: rgba(255,255,255,.28); transition: width .3s, background .3s; }
+  .dots button.on::after { width: 22px; background: var(--accent, #fff); }
+  .dots button:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--accent, #fff); outline-offset: 2px; }
+
+  /* Kartu seragam: deskripsi sama tinggi supaya baris kartu rata */
+  .pc { height: 100%; }
+  .pc-track .pc .pc-i { display: flex; flex-direction: column; min-height: 138px; }
+  .pc-track .pc .pc-i > *:last-child { margin-top: auto; }
 
   @media (max-width: 1080px) {
     .subnav { top: 89px; }
     #pimpinan, #anggota { scroll-margin-top: 144px; }
-    .pc-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .rail .pc { flex-basis: calc((100% - 20px) / 2); }
   }
   @media (max-width: 720px) {
     .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pf-sec-lead { padding-top: 20px; }
     #pimpinan, #anggota { scroll-margin-top: 140px; }
-    .pc-grid { grid-template-columns: minmax(0,1fr); } .rail .pc { flex-basis: 78%; } .pc-i h3 { font-size: 21px; }
+    .pc-i h3 { font-size: 21px; }
   }
 </style>
 @endpush
@@ -126,11 +141,7 @@
         @if ($pimpinan->isEmpty())
           <p class="empty">Belum ada data pimpinan.</p>
         @else
-          <div class="pc-grid">
-            @foreach ($pimpinan as $profil)
-              @include('site.partials.profil-card', ['profil' => $profil])
-            @endforeach
-          </div>
+          @include('site.partials.profil-carousel', ['profils' => $pimpinan])
         @endif
       </div>
     </section>
@@ -149,14 +160,111 @@
       @if ($anggota->isEmpty())
         <p class="empty">Belum ada data anggota.</p>
       @else
-        <div class="pc-grid">
-          @foreach ($anggota as $profil)
-            @include('site.partials.profil-card', ['profil' => $profil])
-          @endforeach
-        </div>
+        @include('site.partials.profil-carousel', ['profils' => $anggota])
       @endif
     </div>
   </section>
 
 </div>
 @endsection
+
+@push('scripts')
+<script>
+  const initProfilCarousel = (() => {
+    const configs = [];
+
+    function build(root) {
+      const rail = root.querySelector('.pc-rail');
+      const track = root.querySelector('.pc-track');
+      const cards = Array.from(track.children);
+      const dotsWrap = root.querySelector('[data-dots]');
+      if (!cards.length) return;
+
+      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 720 ? 2 : 1);
+      const GAP = 20;
+      let idx = 0;
+
+      cards.forEach((c) => { c.style.flex = '0 0 auto'; });
+
+      function measure() {
+        const railW = rail.clientWidth;
+        const count = per();
+        const width = (railW - GAP * (count - 1)) / count;
+        cards.forEach((c) => { c.style.flex = `0 0 ${width}px`; });
+        const max = Math.max(0, cards.length - count);
+        if (idx > max) idx = max;
+        render(max);
+        buildDots(max);
+      }
+
+      function render(max) {
+        track.style.transform = `translateX(-${idx * ((rail.clientWidth - GAP * (per() - 1)) / per() + GAP)}px)`;
+        if (dotsWrap) dotsWrap.querySelectorAll('button').forEach((d, i) => d.classList.toggle('on', i === idx));
+        const prev = root.querySelector('[data-prev]');
+        const next = root.querySelector('[data-next]');
+        if (prev) prev.disabled = idx === 0;
+        if (next) next.disabled = idx === max;
+      }
+
+      function buildDots(max) {
+        if (!dotsWrap) return;
+        dotsWrap.replaceChildren();
+        for (let i = 0; i <= max; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Slide ' + (i + 1));
+          b.classList.toggle('on', i === idx);
+          b.addEventListener('click', () => { idx = i; render(max); });
+          dotsWrap.appendChild(b);
+        }
+      }
+
+      const prev = root.querySelector('[data-prev]');
+      const next = root.querySelector('[data-next]');
+      if (prev) prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); measure(); });
+      if (next) next.addEventListener('click', () => {
+        const count = per();
+        const max = Math.max(0, cards.length - count);
+        idx = Math.min(max, idx + 1);
+        measure();
+      });
+
+      let timer = null;
+      function autoplay() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+          const count = per();
+          const max = Math.max(0, cards.length - count);
+          if (max === 0) return;
+          idx = idx >= max ? 0 : idx + 1;
+          render(max);
+        }, 4500);
+      }
+      root.addEventListener('mouseenter', () => clearInterval(timer));
+      root.addEventListener('mouseleave', autoplay);
+      root.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
+      root.addEventListener('touchend', autoplay, { passive: true });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => measure()).observe(rail);
+      }
+      measure();
+      autoplay();
+    }
+
+    return () => {
+      document.querySelectorAll('[data-carousel]').forEach((root) => {
+        if (configs.includes(root)) return;
+        configs.push(root);
+        build(root);
+      });
+    };
+  })();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProfilCarousel);
+  } else {
+    initProfilCarousel();
+  }
+</script>
+@endpush
