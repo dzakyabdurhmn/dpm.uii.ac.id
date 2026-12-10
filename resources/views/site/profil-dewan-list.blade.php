@@ -181,14 +181,13 @@
       const dotsWrap = root.querySelector('[data-dots]');
       if (!cards.length) return;
 
-      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 680 ? 2 : 1);
       const GAP = 20;
       let idx = 0;
 
       cards.forEach((c) => { c.style.flex = '0 0 auto'; });
 
-      // Lebar tiap kartu; di mobile lebarnya ~2/3 rail supaya tampak
-      // 1 kartu penuh + setengah kartu berikutnya (mengundang slide).
+      // Lebar tiap kartu; di mobile lebarnya ~2/3 rail supaya selalu ada
+      // 1 kartu penuh + setengah kartu sebelah (kiri/kanan) yang mengintip.
       function cardWidth(railW) {
         if (railW >= 1080) return (railW - GAP * 2) / 3;
         if (railW >= 680) return (railW - GAP) / 2;
@@ -205,12 +204,29 @@
         buildDots(max);
       }
 
+      function pageCount(railW) {
+        return railW >= 1080 ? 3 : railW >= 680 ? 2 : 1;
+      }
+
       function maxIndex(railW) {
-        return railW < 680 ? cards.length - 1 : Math.max(0, cards.length - (railW >= 1080 ? 3 : 2));
+        return Math.max(0, cards.length - pageCount(railW));
+      }
+
+      // Geser track. Di mobile (1 kartu + mengintip) posisi terakhir
+      // membuat kartu terakhir TAMPIL FULL menempel kanan, dan foto
+      // sebelumnya yang mengintip dari kiri (tak ada ruang kosong).
+      function shiftFor(railW) {
+        const cw = cardWidth(railW);
+        const step = cw + GAP;
+        const n = cards.length;
+        if (railW < 680 && idx >= n - 1) {
+          return Math.max(0, (n - 1) * step - (railW - cw));
+        }
+        return Math.min(idx * step, (n - 1) * step - Math.max(0, railW - cw));
       }
 
       function render(max) {
-        track.style.transform = `translateX(-${idx * (cardWidth(rail.clientWidth) + GAP)}px)`;
+        track.style.transform = `translateX(-${shiftFor(rail.clientWidth)}px)`;
         if (dotsWrap) dotsWrap.querySelectorAll('button').forEach((d, i) => d.classList.toggle('on', i === idx));
         const prev = root.querySelector('[data-prev]');
         const next = root.querySelector('[data-next]');
@@ -236,8 +252,7 @@
       if (prev) prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); measure(); });
       if (next) next.addEventListener('click', () => {
         const railW = rail.clientWidth;
-        const max = maxIndex(railW);
-        idx = Math.min(max, idx + 1);
+        idx = Math.min(maxIndex(railW), idx + 1);
         measure();
       });
 
