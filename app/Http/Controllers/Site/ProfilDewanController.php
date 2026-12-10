@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
-use App\Models\Official;
 use App\Models\Period;
 use App\Models\ProfilDewan;
 use Illuminate\Http\Request;
@@ -59,14 +58,6 @@ class ProfilDewanController extends Controller
             ->filter(fn (array $seksi) => $seksi['anggota']->isNotEmpty())
             ->values();
 
-        // Foto utama profil diisi admin; bila kosong, pakai foto anggota alat
-        // kelengkapan (Kwarcis) agar kartu tidak tampil kosong.
-        $fotos = Official::query()
-            ->whereHas('unit', fn ($query) => $query->whereIn('slug', ['pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv']))
-            ->when($periode !== null, fn ($query) => $query->where('period_id', $periode->id))
-            ->whereNotNull('photo_path')
-            ->pluck('photo_path', 'name');
-
         return view('site.profil-dewan-list', [
             'periode' => $periode,
             'periodePilihan' => Period::query()
@@ -75,7 +66,6 @@ class ProfilDewanController extends Controller
                 ->get(),
             'pimpinan' => $pimpinan,
             'komisi' => $komisi,
-            'fotos' => $fotos,
         ]);
     }
 

@@ -13,6 +13,7 @@ class UnitController extends Controller
     {
         $units = OrganizationalUnit::query()
             ->active()
+            ->whereNotIn('type', ['komisi', 'pimpinan'])
             ->with(['officials' => fn ($query) => $query->where('is_active', true)])
             ->orderBy('sort_order')
             ->get();
@@ -22,7 +23,8 @@ class UnitController extends Controller
 
     public function show(OrganizationalUnit $unit): JsonResponse
     {
-        abort_unless($unit->is_active, 404);
+        // Pimpinan dewan dan komisi dilayani lewat Profil Dewan, bukan alat kelengkapan.
+        abort_unless($unit->is_active && ! in_array($unit->type, ['komisi', 'pimpinan'], true), 404);
 
         $unit->load(['officials' => fn ($query) => $query->where('is_active', true)]);
 

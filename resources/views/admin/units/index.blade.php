@@ -17,6 +17,12 @@
                 lebih dulu. Anggota yang kamu tambahkan otomatis masuk ke periode kerja
                 <strong>{{ $periodName ?? 'yang dipilih' }}</strong> di header.
             </p>
+            <p class="mt-2">
+                Data pimpinan dan anggota dewan yang tampil di halaman <strong>Profil Dewan</strong>
+                dikelola terpisah di
+                <a href="{{ route('admin.profil-dewan.index') }}" class="font-semibold text-[#0B3C8D] hover:underline">Profil Dewan</a>
+                — daftar di sini untuk halaman alat kelengkapan.
+            </p>
         </div>
 
         <a href="{{ route('admin.units.create') }}"

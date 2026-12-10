@@ -16,7 +16,7 @@ class UnitController extends Controller
             'units' => OrganizationalUnit::query()
                 ->active()
                 ->whereNull('parent_id')
-                ->whereIn('type', ['lembaga', 'badan', 'direktorat', 'komisi', 'pimpinan'])
+                ->whereIn('type', ['lembaga', 'badan', 'direktorat'])
                 ->withCount(['officials' => fn ($query) => $query->where('is_active', true)])
                 ->orderBy('sort_order')
                 ->get(),
@@ -25,7 +25,8 @@ class UnitController extends Controller
 
     public function show(OrganizationalUnit $unit): View
     {
-        abort_unless($unit->is_active, 404);
+        // Pimpinan dewan dan komisi ditampilkan di halaman Profil Dewan, bukan di alat kelengkapan.
+        abort_unless($unit->is_active && ! in_array($unit->type, ['komisi', 'pimpinan'], true), 404);
 
         $periods = Period::query()->orderByDesc('name')->get(['id', 'name', 'is_active']);
 

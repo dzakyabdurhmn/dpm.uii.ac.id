@@ -1,4 +1,4 @@
--- Update tabel profil_dewans untuk fitur Profil Dewan dinamis.
+-- Update profil_dewans untuk fitur Profil Dewan dinamis (bisa dijalankan ulang).
 -- Target: MySQL / MariaDB. Jalankan sekali di database produksi.
 
 ALTER TABLE `profil_dewans`
@@ -81,3 +81,53 @@ INSERT INTO `migrations` (`migration`, `batch`) VALUES
 
 -- Opsional: kolom lama bisa dihapus setelah data aman.
 -- ALTER TABLE `profil_dewans` DROP COLUMN `tugas_tanggung_jawab`;
+
+-- ================================================================
+-- Pemindahan dewan dari Alat Kelengkapan ke Profil Dewan.
+-- Pimpinan Dewan dan Komisi I-IV bukan alat kelengkapan, jadi data
+-- anggotanya dipindah ke profil_dewans lalu unitnya dihapus.
+-- ================================================================
+
+-- 1) Pindahkan anggota unit dewan yang belum punya baris di profil_dewans
+--    (dicocokkan lewat nama + periode). NIM lama yang NULL diganti placeholder.
+INSERT INTO `profil_dewans`
+    (`nama_lengkap`, `nim`, `fakultas`, `program_studi`, `angkatan`, `email_kampus`,
+     `jabatan`, `unit_kerja`, `periode`, `masa_jabatan`, `status`, `bio`,
+     `tugas_tanggung_jawab`, `instagram`, `linkedin`, `email`, `created_at`, `updated_at`)
+SELECT
+    o.`name`,
+    CONCAT('arsip-', p.`name`),
+    o.`fakultas`, o.`prodi`, o.`angkatan`, o.`email`,
+    COALESCE(o.`position`, 'Anggota Dewan'),
+    'Dewan Permusyawaratan Mahasiswa',
+    p.`name`,
+    CONCAT(DATE_FORMAT(p.`starts_on`, '%e %M %Y'), ' - ', DATE_FORMAT(p.`ends_on`, '%e %M %Y')),
+    'Selesai', o.`description`,
+    o.`description`, o.`instagram`, o.`linkedin`, o.`email`,
+    NOW(), NOW()
+FROM `officials` o
+JOIN `organizational_units` u ON u.`id` = o.`organizational_unit_id`
+JOIN `periods` p ON p.`id` = o.`period_id`
+WHERE u.`slug` IN ('pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv')
+  AND NOT EXISTS (
+        SELECT 1 FROM `profil_dewans` d
+        WHERE d.`nama_lengkap` = o.`name` AND d.`periode` = p.`name`
+  );
+
+-- 2) Hapus unit dewan beserta anggotanya dari alat kelengkapan.
+DELETE FROM `officials`
+WHERE `organizational_unit_id` IN (
+    SELECT `id` FROM (
+        SELECT `id` FROM `organizational_units`
+        WHERE `slug` IN ('pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv')
+    ) AS dewan_units
+);
+
+DELETE FROM `organizational_units`
+WHERE `slug` IN ('pimpinan-dewan', 'komisi-i', 'komisi-ii', 'komisi-iii', 'komisi-iv');
+
+-- 3) Menu yang menunjuk ke halaman unit dewan sudah tidak dipakai.
+DELETE FROM `menu_items`
+WHERE `url` REGEXP '/units?/(pimpinan-dewan|komisi-i|komisi-ii|komisi-iii|komisi-iv)'
+   OR `url` LIKE '%/profil-dewan%';
+

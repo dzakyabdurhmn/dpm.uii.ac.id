@@ -117,7 +117,7 @@
       @else
         <div class="pc-grid">
           @foreach ($pimpinan as $profil)
-            @include('site.partials.profil-card', ['profil' => $profil, 'foto' => $fotos[$profil->nama_lengkap] ?? null])
+            @include('site.partials.profil-card', ['profil' => $profil])
           @endforeach
         </div>
       @endif
@@ -136,7 +136,7 @@
         </div>
         <div class="rail">
           @foreach ($seksi['anggota'] as $profil)
-            @include('site.partials.profil-card', ['profil' => $profil, 'foto' => $fotos[$profil->nama_lengkap] ?? null])
+            @include('site.partials.profil-card', ['profil' => $profil])
           @endforeach
         </div>
       </div>
