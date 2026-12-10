@@ -181,7 +181,7 @@
       const dotsWrap = root.querySelector('[data-dots]');
       if (!cards.length) return;
 
-      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 720 ? 2 : 1);
+      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 320 ? 2 : 1);
       const GAP = 20;
       let idx = 0;
 
