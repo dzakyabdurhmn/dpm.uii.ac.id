@@ -46,16 +46,21 @@
   .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
   .av:has(> img) .sil { display: none; }
 
-  .pc { display: block; overflow: hidden; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
+  .pc { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--b-default); border-radius: 14px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
   .pc:hover { border-color: var(--b-btn-hover); transform: translateY(-3px); }
+  .pc-main { display: block; flex: 1; min-height: 0; }
+  .pc-main:hover .pc-i h3 { color: var(--white); }
   .pc .av { aspect-ratio: 3 / 4; width: 100%; }
-  .pc .av b { font-size: 88px; }
-  .pc-i { padding: 22px 24px 26px; border-top: 1px solid var(--b-default); }
-  .pc-i small { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-cap); }
-  .pc-i h3 { font-size: 24px; letter-spacing: -.6px; line-height: 1.2; }
-  .pc-i span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--t-sub); }
-  .pc-i em { display: inline-block; margin-top: 16px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--white); }
-  .pc-i em::after { content: ' →'; }
+  .pc .av b { font-size: 84px; }
+  .pc-i { padding: 16px 18px 18px; text-align: center; }
+  .pc-i h3 { font-size: 18px; letter-spacing: -.4px; line-height: 1.2; }
+  .pc-i .role { display: inline-block; margin-top: 6px; padding: 2.5px 12px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--white); }
+  .pc-meta { margin-top: 12px; border: 1px solid var(--b-default); border-radius: 10px; background: rgba(255,255,255,0.04); padding: 8px 10px; }
+  .pc-meta span { display: block; font-size: 11.5px; line-height: 1.5; color: var(--t-cap); }
+  .pc-soc { display: flex; justify-content: center; gap: 8px; padding: 12px 14px 16px; }
+  .pc-soc a { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; color: var(--white); transition: background .2s, border-color .2s, color .2s; }
+  .pc-soc a:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
+  .pc-soc svg { width: 14px; height: 14px; fill: currentColor; }
 
   .empty { padding: 28px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; color: var(--t-cap); font-size: 14px; }
 
@@ -76,13 +81,6 @@
   .dots button.on::after { width: 22px; background: var(--accent, #fff); }
   .dots button:focus-visible, .car-btn:focus-visible { outline: 2px solid var(--accent, #fff); outline-offset: 2px; }
 
-  /* Kartu seragam: tinggi sama, foto pas di atas, info mengisi sisa. */
-  .pc { display: block; overflow: hidden; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
-  .pc-track .pc { display: flex; flex-direction: column; }
-  .pc-track .av { flex: none; }
-  .pc-track .pc-i { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  .pc-track .pc-i > :last-child { margin-top: auto; }
-
   @media (max-width: 1080px) {
     .subnav { top: 89px; }
     #pimpinan, #anggota { scroll-margin-top: 144px; }
@@ -90,7 +88,9 @@
   @media (max-width: 720px) {
     .pf-hero { padding: 36px 0 32px; } .pf-sec { padding: 52px 0; } .pf-sec-lead { padding-top: 20px; }
     #pimpinan, #anggota { scroll-margin-top: 140px; }
-    .pc-i h3 { font-size: 21px; }
+    .pc-i { padding: 14px 12px 15px; }
+    .pc-i h3 { font-size: 16px; }
+    .pc .av { aspect-ratio: 3 / 4; }
   }
 </style>
 @endpush
