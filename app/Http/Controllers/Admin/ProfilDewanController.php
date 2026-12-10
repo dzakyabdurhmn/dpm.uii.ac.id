@@ -9,8 +9,6 @@ use App\Models\ProfilDewan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProfilDewanController extends Controller
@@ -54,9 +52,6 @@ class ProfilDewanController extends Controller
     {
         $data = $request->validated();
 
-        $data['foto_path'] = $this->simpanFoto($request, 'foto', (string) Str::slug($request->input('nama_lengkap')), 'foto');
-        $data['foto_detail_path'] = $this->simpanFoto($request, 'foto_detail', (string) Str::slug($request->input('nama_lengkap')), 'foto-detail');
-
         $profil = ProfilDewan::query()->create($data);
 
         return redirect()
@@ -74,20 +69,7 @@ class ProfilDewanController extends Controller
 
     public function update(ProfilDewanRequest $request, ProfilDewan $profilDewan): RedirectResponse
     {
-        $data = $request->validated();
-        $slug = (string) Str::slug($request->input('nama_lengkap'));
-
-        if ($request->hasFile('foto')) {
-            $this->hapusFoto($profilDewan->foto_path);
-            $data['foto_path'] = $this->simpanFoto($request, 'foto', $slug, 'foto');
-        }
-
-        if ($request->hasFile('foto_detail')) {
-            $this->hapusFoto($profilDewan->foto_detail_path);
-            $data['foto_detail_path'] = $this->simpanFoto($request, 'foto_detail', $slug, 'foto-detail');
-        }
-
-        $profilDewan->update($data);
+        $profilDewan->update($request->validated());
 
         return redirect()
             ->route('admin.profil-dewan.edit', $profilDewan)
@@ -98,36 +80,12 @@ class ProfilDewanController extends Controller
     {
         $nama = $profilDewan->nama_lengkap;
 
-        $this->hapusFoto($profilDewan->foto_path);
-        $this->hapusFoto($profilDewan->foto_detail_path);
+        // Berkas foto dikelola di menu Media, jadi tidak ikut dihapus di sini.
         $profilDewan->delete();
 
         return redirect()
             ->route('admin.profil-dewan.index')
             ->with('success', 'Profil '.$nama.' berhasil dihapus.');
-    }
-
-    private function simpanFoto(Request $request, string $field, string $slug, string $jenis): ?string
-    {
-        if (! $request->hasFile($field)) {
-            return null;
-        }
-
-        $file = $request->file($field);
-        $path = $file->storeAs(
-            'profil-dewan/'.$jenis,
-            ($slug !== '' ? $slug.'-' : '').Str::uuid()->toString().'.'.strtolower($file->getClientOriginalExtension() ?: 'jpg'),
-            'uploads',
-        );
-
-        return 'uploads/'.$path;
-    }
-
-    private function hapusFoto(?string $path): void
-    {
-        if (filled($path) && Str::startsWith($path, 'uploads/')) {
-            Storage::disk('uploads')->delete(Str::after($path, 'uploads/'));
-        }
     }
 
     /**

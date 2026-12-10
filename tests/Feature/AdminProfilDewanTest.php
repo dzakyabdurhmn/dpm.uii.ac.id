@@ -6,7 +6,6 @@ use App\Models\Period;
 use App\Models\ProfilDewan;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -29,6 +28,8 @@ class AdminProfilDewanTest extends TestCase
     {
         $periode = Period::query()->where('is_active', true)->firstOrFail();
 
+        // Form memakai pemilih media: berkas diunggah lewat /admin/media lebih dulu,
+        // lalu path-nya dikirim sebagai hidden input foto_path / foto_detail_path.
         $this->actingAs($this->admin)
             ->post(route('admin.profil-dewan.store'), [
                 'nama_lengkap' => 'Anggota Profil Uji',
@@ -37,17 +38,15 @@ class AdminProfilDewanTest extends TestCase
                 'periode' => $periode->name,
                 'status' => 'Aktif',
                 'tugas_wewenang' => "Poin tugas pertama.\nPoin tugas kedua.",
-                'foto' => UploadedFile::fake()->image('kartu.jpg', 400, 500),
-                'foto_detail' => UploadedFile::fake()->image('detail.jpg', 400, 500),
+                'foto_path' => 'uploads/2026/12/kartu.jpg',
+                'foto_detail_path' => 'uploads/2026/12/detail.jpg',
             ])
             ->assertRedirect();
 
         $profil = ProfilDewan::query()->where('nim', '99887766')->firstOrFail();
 
-        $this->assertNotNull($profil->foto_path);
-        $this->assertNotNull($profil->foto_detail_path);
-        $this->assertNotSame($profil->foto_path, $profil->foto_detail_path);
-        Storage::disk('uploads')->assertExists(substr($profil->foto_path, strlen('uploads/')));
+        $this->assertSame('uploads/2026/12/kartu.jpg', $profil->foto_path);
+        $this->assertSame('uploads/2026/12/detail.jpg', $profil->foto_detail_path);
 
         // Halaman publik memakai foto utama di kartu dan foto detail di halaman detail.
         $this->get(route('profil-dewan.index'))->assertOk()->assertSee(asset($profil->foto_path), false);
@@ -56,6 +55,47 @@ class AdminProfilDewanTest extends TestCase
             ->assertSee(asset($profil->foto_detail_path), false)
             ->assertSee('Poin tugas pertama.')
             ->assertSee('Poin tugas kedua.');
+
+        // Tombol "Hapus" mengirim string kosong; kolom harus kembali NULL.
+        $this->actingAs($this->admin)
+            ->put(route('admin.profil-dewan.update', $profil), [
+                'nama_lengkap' => $profil->nama_lengkap,
+                'nim' => $profil->nim,
+                'jabatan' => $profil->jabatan,
+                'periode' => $profil->periode,
+                'status' => $profil->status,
+                'foto_path' => '',
+                'foto_detail_path' => '',
+            ])
+            ->assertRedirect();
+
+        $this->assertNull($profil->fresh()->foto_path);
+        $this->assertNull($profil->fresh()->foto_detail_path);
+    }
+
+    public function test_photo_paths_survive_an_update_that_does_not_touch_them(): void
+    {
+        $profil = ProfilDewan::query()->create([
+            'nama_lengkap' => 'Profil Berfoto',
+            'nim' => '99887799',
+            'jabatan' => 'Anggota Komisi I',
+            'periode' => Period::active()?->name ?? '2025/2026',
+            'status' => 'Aktif',
+            'foto_path' => 'uploads/2026/12/lama.jpg',
+        ]);
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.profil-dewan.update', $profil), [
+                'nama_lengkap' => 'Profil Berfoto',
+                'nim' => '99887799',
+                'jabatan' => 'Anggota Komisi II',
+                'periode' => $profil->periode,
+                'status' => 'Aktif',
+                'foto_path' => 'uploads/2026/12/lama.jpg',
+            ])
+            ->assertRedirect();
+
+        $this->assertSame('uploads/2026/12/lama.jpg', $profil->fresh()->foto_path);
     }
 
     public function test_detail_page_prompts_when_tasks_are_empty(): void

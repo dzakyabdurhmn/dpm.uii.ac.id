@@ -233,7 +233,7 @@
                 @include('admin.profil-dewan.partials.foto-field', [
                     'name' => 'foto_path',
                     'label' => 'Foto utama (kartu di halaman Profil Dewan)',
-                    'hint' => 'Disarankan potret rasio 4:5. Bila kosong, foto dari data alat kelengkapan dipakai sebagai cadangan.',
+                    'hint' => 'Disarankan potret rasio 4:5. Bila kosong, inisial nama yang ditampilkan.',
                     'value' => $profil->foto_path,
                 ])
 

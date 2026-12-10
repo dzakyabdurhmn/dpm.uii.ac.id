@@ -44,8 +44,9 @@ class ProfilDewanRequest extends FormRequest
             'instagram' => ['nullable', 'string', 'max:255'],
             'linkedin' => ['nullable', 'string', 'max:255'],
             'email' => ['nullable', 'email', 'max:150'],
-            'foto' => ['nullable', 'image', 'max:4096'],
-            'foto_detail' => ['nullable', 'image', 'max:4096'],
+            // Diisi oleh pemilih media di form (unggahan lewat /admin/media).
+            'foto_path' => ['nullable', 'string', 'max:255'],
+            'foto_detail_path' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -53,6 +54,9 @@ class ProfilDewanRequest extends FormRequest
     {
         $this->merge([
             'status' => filled($this->input('status')) ? $this->input('status') : ProfilDewan::STATUS[0],
+            // Tombol "Hapus" pada pemilih foto mengirim string kosong.
+            'foto_path' => filled($this->input('foto_path')) ? $this->input('foto_path') : null,
+            'foto_detail_path' => filled($this->input('foto_detail_path')) ? $this->input('foto_detail_path') : null,
         ]);
     }
 
@@ -83,10 +87,8 @@ class ProfilDewanRequest extends FormRequest
             'periode.required' => 'Periode wajib dipilih.',
             'periode.in' => 'Periode tidak dikenal. Buat periodenya dulu di menu Periode Kepengurusan.',
             'status.required' => 'Status wajib dipilih.',
-            'foto.image' => 'Foto utama harus berupa gambar.',
-            'foto.max' => 'Ukuran foto utama maksimal 4 MB.',
-            'foto_detail.image' => 'Foto detail harus berupa gambar.',
-            'foto_detail.max' => 'Ukuran foto detail maksimal 4 MB.',
+            'foto_path.max' => 'Path foto utama terlalu panjang.',
+            'foto_detail_path.max' => 'Path foto detail terlalu panjang.',
         ];
     }
 }

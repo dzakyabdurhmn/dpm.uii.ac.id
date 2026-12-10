@@ -36,8 +36,7 @@ class ProfilDewan extends Model
     ];
 
     /**
-     * Foto kartu di halaman Profil Dewan. Bila kosong, foto dari data anggota
-     * alat kelengkapan (Official) dipakai sebagai cadangan.
+     * Foto kartu di halaman Profil Dewan. Kosong berarti inisial nama dipakai.
      */
     public function fotoIndexUrl(): ?string
     {
