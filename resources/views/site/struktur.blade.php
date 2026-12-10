@@ -196,35 +196,123 @@
 </section>
 
 <!-- ================= KELOMPOK LEMBAGA ================= -->
-<section class="band alt" style="border-top:1px solid var(--b-default)">
-  <div class="container band-grid">
-    <header class="band-head">
-      <span class="big-no" aria-hidden="true">01</span>
-      <h2>Kelompok Lembaga</h2>
-      <p>Lembaga dalam bagan dikelompokkan menurut fungsinya.</p>
-    </header>
-    <div class="lv">
-      <article class="reveal d1">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 8a3.5 3.5 0 0 0 6 0zM19 7l-3 8a3.5 3.5 0 0 0 6 0z"/></svg></span>
-        <h3>Legislatif</h3>
-        <p>Dewan Permusyawaratan Mahasiswa pada tingkat universitas dan fakultas.</p>
-        <div class="tags"><span>DPM Universitas</span><span>DPM Fakultas</span></div>
-      </article>
-      <article class="reveal d2">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z"/></svg></span>
-        <h3>Eksekutif</h3>
-        <p>Lembaga Eksekutif Mahasiswa beserta unit kegiatan dan himpunan di bawahnya.</p>
-        <div class="tags"><span>LEM Universitas</span><span>LEM Fakultas</span><span>UKM</span><span>UKM K</span><span>Himpunan Mahasiswa Jurusan</span></div>
-      </article>
-      <article class="reveal d3">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span>
-        <h3>Lembaga Khusus</h3>
-        <p>Lembaga khusus pada tingkat universitas dan fakultas, berhubungan dengan DPM melalui garis koordinasi.</p>
-        <div class="tags"><span>Lembaga Khusus Universitas</span><span>Lembaga Khusus Fakultas</span></div>
-      </article>
-    </div>
+<style>
+  :where(.kl, .kl *) { margin: 0; padding: 0; box-sizing: border-box; }
+  :where(.kl) { --navy-footer:#001633; --navy-card:#001A3A; --navy-hover:#002451; --navy-active:#002A5A; --t-body:rgba(255,255,255,.85); --t-sub:rgba(255,255,255,.75); --t-cap:rgba(255,255,255,.62); --b-default:rgba(255,255,255,.1); --b-btn:rgba(255,255,255,.3); --b-btn-hover:rgba(255,255,255,.55); --bg-hover:rgba(255,255,255,.06); --font-heading:'Plus Jakarta Sans','Inter',sans-serif; font-family:'Inter',system-ui,sans-serif; line-height:1.7; }
+  :where(.kl .container) { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .kl { padding: 88px 0 104px; background: var(--navy-footer); border-top: 1px solid var(--b-default); }
+  .kl h2 { font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -1px; line-height: 1.15; color: #fff; margin-bottom: 10px; }
+  .kl-intro { color: var(--t-sub); max-width: 600px; }
+  .kl-fil { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 32px 0 20px; padding: 6px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 12px; }
+  .kl-fil button { padding: 8px 18px; font: 600 13.5px 'Inter', sans-serif; color: var(--t-cap); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .kl-fil button:hover { background: var(--bg-hover); color: #fff; }
+  .kl-fil button[aria-pressed="true"] { color: #fff; background: var(--navy-active); border-color: var(--b-btn); }
+  .kl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 20px; }
+  .kl-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: 32px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 12px; transition: background .2s, border-color .2s; }
+  .kl-card:hover { background: var(--navy-hover); border-color: var(--b-btn); }
+  .kl-head { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; }
+  .kl-ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 10px; color: #fff; }
+  .kl-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .kl-card h3 { font-family: var(--font-heading); font-size: 22px; letter-spacing: -.4px; line-height: 1.25; color: #fff; }
+  .kl-sec { padding: 20px 0 4px; border-top: 1px solid var(--b-default); }
+  .kl-card h4 { margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--t-cap); }
+  .kl-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; }
+  .kl-list li { padding: 9px 16px; border: 1px solid var(--b-default); border-radius: 8px; background: rgba(255,255,255,.05); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--t-body); }
+  /* animasi */
+  .kl-fil { position: relative; }
+  .kl-fil button { position: relative; z-index: 1; }
+  .kl-fil button[aria-pressed="true"] { background: transparent; border-color: transparent; }
+  .kl-pil { position: absolute; top: 0; left: 0; border-radius: 8px; background: var(--navy-active); border: 1px solid var(--b-btn); transition: transform .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1); }
+  .kl-sec.fak h4, .kl-sec.fak li { animation: kl-masuk .35s ease-out both; }
+  .kl-sec.fak li { animation-delay: calc(var(--i) * 50ms + 60ms); }
+  @keyframes kl-masuk { from { opacity: 0; transform: translateY(8px); } }
+  .kl-card { transition: background .2s, border-color .2s, transform .2s; }
+  .kl-card:hover { transform: translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .kl-pil, .kl-card { transition: none; }
+    .kl-card:hover { transform: none; }
+    .kl-sec.fak h4, .kl-sec.fak li { animation: none; }
+  }
+  @media (max-width: 900px) {
+    .kl { padding: 56px 0 64px; }
+    .kl-cards { display: flex; flex-direction: column; gap: 14px; }
+    .kl-card { display: block; padding: 24px; }
+    .kl-fil { display: flex; }
+  }
+</style>
+<section class="kl" id="kelompok-lembaga">
+  <div class="container">
+    <h2>Kelompok Lembaga</h2>
+    <p class="kl-intro">Daftar lembaga di bawah naungan Keluarga Mahasiswa UII, di tingkat universitas dan fakultas.</p>
+    <div class="kl-fil" role="group" aria-label="Pilih fakultas" id="kl-fil"></div>
+    <div class="kl-cards" id="kl-isi" aria-live="polite"></div>
   </div>
 </section>
+<script>
+(function () {
+  /* ===== ISI DATA DI SINI. Tambahkan nama lembaga di dalam [ ], contoh: ['LEM FH', 'LDF ...'] ===== */
+  var fakultas = [
+    // kode, nama,                              eksekutif,  lembaga khusus
+    ['FH',    'Fakultas Hukum',                        ['LEM FH'],    ['LPM Keadilan']],
+    ['FBE',   'Fakultas Bisnis dan Ekonomika',         ['LEM FBE'],   ['Kopma Ekonomi', 'LPM Ekonomika']],
+    ['FISB',  'Fakultas Ilmu Sosial Budaya',           ['LEM FISB'],  []],
+    ['FK',    'Fakultas Kedokteran',                   ['LEM FK'],    []],
+    ['FTI',   'Fakultas Teknologi Industri',           ['LEM FTI'],   []],
+    ['FTSP',  'Fakultas Teknik Sipil dan Perencanaan', ['LEM FTSP'],  []],
+    ['FMIPA', 'Fakultas MIPA',                         ['LEM FMIPA'], []],
+    ['FIAI',  'Fakultas Ilmu Agama Islam',             ['LEM FIAI'],  []],
+    ['FP',    'Fakultas Psikologi',                    ['LEM FP'],    []]
+  ];
+  var universitas = {
+    legislatif: ['Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia (DPM UII)'],
+    eksekutif:  ['LEM UII', 'UKMK LDK Al-Fath'],   // tambahkan UKM lain di sini
+    khusus:     ['Mapala Unisi']
+  };
+
+  function list(items) {
+    return items.length
+      ? '<ul class="kl-list">' + items.map(function (i, n) { return '<li style="--i:' + n + '">' + i + '</li>'; }).join('') + '</ul>'
+      : '';
+  }
+  var kelompok = [
+    ['Legislatif', 'Dewan perwakilan mahasiswa', 'M12 3v18M5 21h14M5 7h14M5 7l-3 8a3.5 3.5 0 0 0 6 0zM19 7l-3 8a3.5 3.5 0 0 0 6 0z',
+      ['DPM UII'], function (f) { return ['DPM ' + f[0]]; }],
+    ['Eksekutif', 'LEM, UKM, dan himpunan', 'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z',
+      universitas.eksekutif, function (f) { return f[2]; }],
+    ['Lembaga Khusus', 'Berkoordinasi dengan DPM', 'M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4M18 2.500a2.500 2.500 0 1 0 .01 0M6 9.500a2.500 2.500 0 1 0 .01 0M18 16.500a2.500 2.500 0 1 0 .01 0',
+      universitas.khusus, function (f) { return f[3]; }]
+  ];
+  var fil = document.getElementById('kl-fil'), isi = document.getElementById('kl-isi');
+  var aktif = 0, pil = document.createElement('span');
+  pil.className = 'kl-pil'; pil.setAttribute('aria-hidden', 'true'); fil.appendChild(pil);
+  function geser() {
+    var t = fil.querySelectorAll('button')[aktif];
+    pil.style.width = t.offsetWidth + 'px'; pil.style.height = t.offsetHeight + 'px';
+    pil.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+  }
+  window.addEventListener('resize', geser);
+  if (document.fonts) document.fonts.ready.then(geser);
+  function pilih(n) {
+    var f = fakultas[n];
+    aktif = n;
+    Array.prototype.forEach.call(fil.querySelectorAll('button'), function (t, i) { t.setAttribute('aria-pressed', i === n); });
+    geser();
+    isi.innerHTML = kelompok.map(function (k) {
+      return '<article class="kl-card"><div class="kl-head"><span class="kl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + k[2] + '"></path></svg></span><h3>' + k[0] +
+        '</h3></div><div class="kl-sec"><h4>Universitas</h4>' + list(k[3]) + '</div>' +
+        (k[4](f).length ? '<div class="kl-sec fak"><h4>' + f[1] + '</h4>' + list(k[4](f)) + '</div>' : '') + '</article>';
+    }).join('');
+  }
+  fakultas.forEach(function (f, n) {
+    var t = document.createElement('button');
+    t.type = 'button'; t.textContent = f[0]; t.title = f[1];
+    t.onclick = function () { pilih(n); };
+    fil.appendChild(t);
+  });
+  pilih(0);
+})();
+</script>
+
 @endsection
 
 @push('scripts')
