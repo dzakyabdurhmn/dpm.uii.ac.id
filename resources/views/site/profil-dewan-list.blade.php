@@ -36,7 +36,7 @@
   .pf-sec { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
   .pf-sec.alt { background: var(--navy-footer); }
   /* Section pertama langsung di bawah sticky nav, tanpa jeda besar. */
-  .pf-sec-lead { padding-top: 28px; }
+  .pf-sec-lead { padding-top: 16px; }
   #pimpinan, #anggota { scroll-margin-top: 128px; }
   .pf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
   .pf-sec-lead .pf-head { margin-bottom: 22px; }
