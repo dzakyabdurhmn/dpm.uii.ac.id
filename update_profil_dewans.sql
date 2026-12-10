@@ -261,3 +261,11 @@ UPDATE `profil_dewans` SET
     )
 WHERE `jabatan` LIKE 'Anggota Komisi%' AND `unit_kerja` = 'Dewan Permusyawaratan Mahasiswa';
 
+-- -------------------------------------------------------------- NIM arsip
+-- NIM dipakai sebagai alamat halaman detail. Anggota arsip lama belum punya
+-- NIM, jadi kartunya tidak bisa diklik dan tugas di atas tidak terbaca.
+-- Isi placeholder unik per baris; ganti dengan NIM asli bila sudah ada.
+UPDATE `profil_dewans`
+SET `nim` = CONCAT('arsip-', `id`)
+WHERE (`nim` IS NULL OR `nim` = '');
+
