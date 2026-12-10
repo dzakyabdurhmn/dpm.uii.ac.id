@@ -115,7 +115,7 @@
       <h1>Profil Dewan</h1>
       <p class="pg-desc">
         Susunan pimpinan dan anggota Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia
-        periode <strong style="color:#fff">{{ $periode?->name ?? '—' }}</strong>. Seluruh anggota dewan berkedudukan setara.
+        periode <strong style="color:#fff">{{ $periode?->name ?? '—' }}</strong>. Seluruh pimpinan dan anggota dewan berkedudukan setara.
       </p>
       @if ($periodePilihan->isNotEmpty())
         <div class="pers" aria-label="Periode kepengurusan">
