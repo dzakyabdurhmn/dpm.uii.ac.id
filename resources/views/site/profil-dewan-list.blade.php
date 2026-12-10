@@ -56,9 +56,9 @@
   .pc .av { aspect-ratio: 3 / 4; width: 100%; }
   .pc .av b { font-size: 84px; }
   .pc-i { padding: 18px 18px 0; text-align: center; }
-  .pc-i h3 { font-size: 19px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; text-transform: uppercase; }
+  .pc-i h3 { font-size: 19px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; }
   .pc-i .pc-fak { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
-  .pc-i .role { margin: 14px -18px 0; padding: 13px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--white); }
+  .pc-i .role { margin: 10px -18px 0; padding: 8px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); }
   .pc-soc { display: flex; justify-content: center; gap: 14px; padding: 16px 14px 18px; }
   .pc-soc a { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid rgba(144,169,196,.52); border-radius: 50%; color: var(--white); transition: background .18s, border-color .18s, color .2s; }
   .pc-soc a:hover { background: rgba(255,255,255,.08); border-color: rgba(210,225,242,.8); }
