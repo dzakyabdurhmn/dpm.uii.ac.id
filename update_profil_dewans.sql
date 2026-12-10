@@ -131,3 +131,71 @@ DELETE FROM `menu_items`
 WHERE `url` REGEXP '/units?/(pimpinan-dewan|komisi-i|komisi-ii|komisi-iii|komisi-iv)'
    OR `url` LIKE '%/profil-dewan%';
 
+-- ================================================================
+-- Lengkapi tugas & wewenang semua anggota Dewan Permusyawaratan Mahasiswa
+-- Menggunakan data tugas dan wewenang dari ketua DPM, sekretaris jenderal,
+-- dan ketua komisi. Jalankan setelah blok pemindahan dewan di atas.
+-- ================================================================
+
+-- ------------------------------------------------------------ Ketua Umum / Ketua DPM UII
+UPDATE `profil_dewans` SET
+    `tugas_wewenang` = CONCAT(
+        'Memimpin rapat-rapat DPM UII sesuai dengan peraturan tata tertib DPM UII.', CHAR(10),
+        'Menyampaikan hasil-hasil putusan DPM UII kepada Mandataris DPM UII untuk dilaksanakan.', CHAR(10),
+        'Membuat laporan hasil kinerja dan anggaran tiap bulan dalam bentuk tertulis yang diserahkan kepada kesekretariatan jenderal.', CHAR(10),
+        'Menjaga ketertiban dalam rapat DPM UII dengan melaksanakan pemusyawaratan untuk mencapai mufakat.', CHAR(10),
+        'Mengawasi seluruh kinerja Perangkat DPM UII.', CHAR(10),
+        'Melakukan konsolidasi dengan lembaga internal untuk mengupayakan sinergitas dan ketertiban pemerintahan mahasiswa.', CHAR(10),
+        'Melakukan pengawasan kepada Lembaga Eksekutif Mahasiswa Universitas dan Lembaga Khusus Universitas.', CHAR(10),
+        'Mempunyai hak untuk mengusulkan petunjuk pelaksanaan terhadap kelembagaan.', CHAR(10),
+        'Mempunyai kewenangan untuk menerima dan menolak laporan kegiatan Lembaga Eksekutif Mahasiswa Universitas.', CHAR(10),
+        'Internalisasi tujuan dan usaha KM UII dalam setiap kelembagaan dan kegiatan internal.', CHAR(10),
+        'Melakukan advokasi terhadap internal dan eksternal kampus.', CHAR(10),
+        'Bertanggung jawab penuh atas seluruh pelaksanaan kinerja Perangkat DPM UII.'
+    )
+WHERE `jabatan` = 'Ketua Umum' AND `unit_kerja` = 'Dewan Permusyawaratan Mahasiswa';
+
+-- ------------------------------------------------------- Sekretaris Jenderal DPM UII
+UPDATE `profil_dewans` SET
+    `tugas_wewenang` = CONCAT(
+        'Mengkoordinasikan agenda DPM UII dalam hal administrasi kepada seluruh lembaga di lingkungan keluarga mahasiswa UII.', CHAR(10),
+        'Mengkoordinasikan agenda-agenda kegiatan DPM UII kepada seluruh anggota.', CHAR(10),
+        'Mengatur jalannya rapat pleno DPM UII.', CHAR(10),
+        'Menyimpulkan dan menginventarisasi hasil rapat pleno DPM UII.', CHAR(10),
+        'Mengatur tata administrasi KM UII yang berhubungan dengan protokoler dan surat menyurat sesuai Pedoman Administrasi dan Protokoler KM UII.', CHAR(10),
+        'Mendata dan mengelola inventaris DPM UII.', CHAR(10),
+        'Mempunyai wewenang dalam hal pengelolaan dan pengembangan aset Keluarga Mahasiswa Universitas Islam Indonesia.', CHAR(10),
+        'Mengusulkan rencana pengembangan, perbaikan dan pengelolaan Aset KM UII.', CHAR(10),
+        'Merancang pengembangan Aset KM UII.', CHAR(10),
+        'Membangun dan mengoptimalkan jaringan kemahasiswaan dengan lembaga mahasiswa universitas lain.', CHAR(10),
+        'Mengatur dan mengawasi terhadap organ eksternal di lingkup KM UII.', CHAR(10),
+        'Dalam pelaksanaan tugasnya, bertanggung jawab penuh kepada Ketua DPM UII.'
+    )
+WHERE `jabatan` = 'Sekretaris Jenderal' AND `unit_kerja` = 'Dewan Permusyawaratan Mahasiswa';
+
+-- -------------------------------------------------------- Ketua Komisi DPM UII
+UPDATE `profil_dewans` SET
+    `tugas_wewenang` = CONCAT(
+        'Bertanggung jawab terhadap tugas dan kewenangan ketua komisi.', CHAR(10),
+        'Mengkoordinasikan agenda kerja komisi kepada Sekretaris Jenderal DPM UII minimal setiap 1 bulan sekali.', CHAR(10),
+        'Membuat laporan hasil kinerja dan anggaran tiap bulan dalam bentuk tertulis yang diserahkan kepada kesekretariatan jenderal.', CHAR(10),
+        'Berwenang dalam hal pengaturan alur atau mekanisme keuangan lembaga yang profesional, efektif, efisien, transparan dan akuntabel mulai dari penerimaan, pendistribusian hingga pertanggungjawaban.', CHAR(10),
+        'Melakukan pendistribusian keuangan lembaga KM UII.', CHAR(10),
+        'Mengupayakan kemandirian keuangan mahasiswa.', CHAR(10),
+        'Mempunyai kewenangan untuk menerima, menolak dan menindaklanjuti laporan keuangan Lembaga Kemahasiswaan di lingkup KM UII.', CHAR(10),
+        'Menjalin komunikasi dengan pimpinan kampus (Rektorat) dan pimpinan Yayasan (Badan Wakaf) sebagai upaya pengawasan.', CHAR(10),
+        'Membangun atau mengoptimalkan jaringan kemahasiswaan dengan lembaga negara, Organisasi Masyarakat dan/atau Lembaga Swadaya Masyarakat.', CHAR(10),
+        'Dalam pelaksanaan tugasnya, bertanggung jawab penuh kepada Ketua DPM UII.'
+    )
+WHERE `jabatan` LIKE 'Ketua Komisi%' AND `unit_kerja` = 'Dewan Permusyawaratan Mahasiswa';
+
+-- ------------------------------------------------------- Anggota Komisi DPM UII
+UPDATE `profil_dewans` SET
+    `tugas_wewenang` = CONCAT(
+        'Membantu Ketua Komisi dalam menyusun dan menjalankan agenda kerja komisi.', CHAR(10),
+        'Melakukan penelitian dan studi kasus sesuai bidang tugas komisi.', CHAR(10),
+        'Mengikuti dan mengawal pembahasan kebijakan pada rapat komisi.', CHAR(10),
+        'Menyampaikan masukan serta laporan hasil kerja kepada Ketua Komisi.'
+    )
+WHERE `jabatan` LIKE 'Anggota Komisi%' AND `unit_kerja` = 'Dewan Permusyawaratan Mahasiswa';
+
