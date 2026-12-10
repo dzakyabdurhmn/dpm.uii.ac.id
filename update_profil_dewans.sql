@@ -85,7 +85,34 @@ INSERT INTO `migrations` (`migration`, `batch`) VALUES
 -- ================================================================
 -- Pemindahan dewan dari Alat Kelengkapan ke Profil Dewan.
 -- Pimpinan Dewan dan Komisi I-IV bukan alat kelengkapan, jadi data
--- anggotanya dipindah ke profil_dewans lalu unitnya dihapus.
+-- SEMUA anggotanya dipindah ke profil_dewans lalu unitnya dihapus.
+--
+-- Daftar anggota dewan yang akan dipindah (semua periode, semua jabatan):
+--
+-- 2025/2026 (Aktif):
+--   Troy Amirul Akhmad (Ketua Umum), Asep Subagya (Sekretaris Jenderal),
+--   Annisa Fidanta Shafir (Ketua Komisi)
+--
+-- 2024/2025 (Selesai):
+--   Cipta Aditya Pratama Kolopita (Ketua Umum),
+--   Nawad Jamunnasyath Karobbi (Sekretaris Jenderal),
+--   Shendy Pratama (Ketua Komisi I), Raka Aditya Faslah (Anggota Komisi I),
+--   Ayutias Aulia Rahman (Anggota Komisi I),
+--   Andi Arya Tri Buana Agung (Ketua Komisi II), Amy Dwi Kurnia (Anggota Komisi II),
+--   Pasha Aulia Amanah (Anggota Komisi II),
+--   Fatharani Raihan Firdaus (Ketua Komisi III), Audyo Turi Mesa (Anggota Komisi III),
+--   Maryam Faizah Rosyadi (Anggota Komisi III)
+--
+-- 2023/2024 (Selesai):
+--   M Rafsan Jzani (Ketua Umum), Nanda Revi Saputri (Sekretaris Jenderal),
+--   Potrika Janno Vitanka (Ketua Komisi I), Muhammad Rafly Aryasatya (Anggota Komisi I),
+--   Rafli Jaisy Muhammad (Anggota Komisi I),
+--   M. Raihan Alfarizy (Ketua Komisi II), Ghiyats Fahim Abdulkarim (Anggota Komisi II),
+--   Anis Banowati (Anggota Komisi II),
+--   Syifa Aldora Cahyaimani (Ketua Komisi III), Nur Biyantara Efendi (Anggota Komisi III),
+--   Muhammad Nawawi (Anggota Komisi III)
+--
+-- Total: 25 anggota dewan (bukan hanya 3 orang).
 -- ================================================================
 
 -- 1) Pindahkan anggota unit dewan yang belum punya baris di profil_dewans
