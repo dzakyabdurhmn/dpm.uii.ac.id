@@ -145,7 +145,7 @@
         <div class="pf-head">
           <div>
             <h2 id="h-pim">Pimpinan Dewan</h2>
-            <p>Ketua Umum, Sekretaris Jenderal, dan Ketua Komisi. Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
+            <p>Urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
           </div>
         </div>
         @if ($pimpinan->isEmpty())
