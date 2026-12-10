@@ -23,11 +23,15 @@
   /* Navigasi bagian hanya menempel selama bagian Pimpinan (batas: .pf-pim). */
   .pf-pim { position: relative; }
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .subnav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .subnav ol { list-style: none; display: flex; gap: 4px; padding: 8px 0; overflow-x: auto; scrollbar-width: none; }
-  .subnav ol::-webkit-scrollbar { display: none; }
-  .subnav li a { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 100px; border: 1px solid transparent; white-space: nowrap; font-size: 13.5px; font-weight: 600; color: var(--t-cap); transition: color .2s, background .2s, border-color .2s; }
-  .subnav li a:hover { color: var(--white); }
+  .subnav-inner { position: relative; }
+  .subnav ol { list-style: none; margin: 0; padding: 0; display: block; }
+  .subnav li { border-bottom: 1px solid var(--b-default); }
+  .subnav li:last-child { border-bottom: 0; }
+  .subnav li a { display: flex; align-items: center; gap: 12px; padding: 15px 4px 15px 16px; white-space: nowrap; font-size: 14.5px; font-weight: 600; color: var(--t-cap); border-left: 3px solid transparent; transition: color .2s, border-color .2s, background .2s; position: relative; }
+  .subnav li a::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .45; transition: opacity .2s, transform .2s; }
+  .subnav li a:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+  .subnav li a[aria-current] { color: var(--white); border-left-color: var(--accent, #fff); background: rgba(255,255,255,0.06); }
+  .subnav li a[aria-current]::before { opacity: 1; transform: scale(1.35); background: var(--accent, #fff); }
 
   .pf-sec { padding: 80px 0; border-bottom: 1px solid var(--b-default); }
   .pf-sec.alt { background: var(--navy-footer); }
@@ -43,7 +47,7 @@
   .av::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 18px); }
   .av .sil { position: absolute; left: 12%; right: 12%; bottom: 0; width: 76%; height: auto; fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.28); stroke-width: 1.2; }
   .av b { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,.4); }
-  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   .av:has(> img) .sil { display: none; }
 
   .pc { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--b-default); border-radius: 14px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
@@ -262,22 +266,6 @@
         measure();
       });
 
-      let timer = null;
-      function autoplay() {
-        clearInterval(timer);
-        timer = setInterval(() => {
-          const railW = rail.clientWidth;
-          const max = maxIndex(railW);
-          if (max === 0) return;
-          idx = idx >= max ? 0 : idx + 1;
-          render(max);
-        }, 4500);
-      }
-      root.addEventListener('mouseenter', () => clearInterval(timer));
-      root.addEventListener('mouseleave', autoplay);
-      root.addEventListener('touchstart', () => clearInterval(timer), { passive: true });
-      root.addEventListener('touchend', autoplay, { passive: true });
-
       // Daftar posisi berhenti untuk tiap idx yang valid.
       function stops() {
         const railW = rail.clientWidth;
@@ -294,7 +282,6 @@
       rail.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         if (maxIndex(rail.clientWidth) === 0) return;
-        clearInterval(timer);
         dragging = true;
         startX = e.clientX;
         startIdx = idx;
@@ -319,7 +306,7 @@
         const railW = rail.clientWidth;
         const s = stops();
         const max = maxIndex(railW);
-        if (max === 0) { idx = 0; render(max); autoplay(); return; }
+        if (max === 0) { idx = 0; render(max); return; }
         const delta = (e && e.clientX != null) ? e.clientX - startX : 0;
         let ti = 0, best = Infinity;
         if (Math.abs(delta) < 4) {
@@ -333,7 +320,6 @@
         idx = Math.max(0, Math.min(max, ti));
         render(max);
         buildDots(max);
-        autoplay();
       }
       rail.addEventListener('pointerup', endDrag);
       rail.addEventListener('pointercancel', endDrag);
@@ -343,7 +329,6 @@
         new ResizeObserver(() => measure()).observe(rail);
       }
       measure();
-      autoplay();
     }
 
     return () => {
@@ -360,5 +345,38 @@
   } else {
     initProfilCarousel();
   }
+</script>
+
+<script>
+  (function scrollspyProfilDewan() {
+    const links = Array.prototype.slice.call(document.querySelectorAll('#subnav #toc a[href^="#"]'));
+    if (!links.length) return;
+    const sections = links.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+    function setActive(id) {
+      links.forEach((l) => {
+        if (id && l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true');
+        else l.removeAttribute('aria-current');
+      });
+    }
+
+    const onScroll = function () {
+      const probe = window.scrollY + (window.innerHeight * 0.35);
+      let current = null;
+      for (const sec of sections) {
+        if (sec.offsetTop <= probe) current = sec.getAttribute('id');
+      }
+      // Jika melewati akhir seluruh bagian, tandai yang terakhir.
+      const last = sections[sections.length - 1];
+      if (last && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = last.getAttribute('id');
+      }
+      setActive(current);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+  })();
 </script>
 @endpush
