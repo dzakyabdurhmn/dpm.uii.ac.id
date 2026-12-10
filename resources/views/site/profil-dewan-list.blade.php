@@ -181,25 +181,36 @@
       const dotsWrap = root.querySelector('[data-dots]');
       if (!cards.length) return;
 
-      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 320 ? 2 : 1);
+      const per = () => (rail.clientWidth >= 1080 ? 3 : rail.clientWidth >= 680 ? 2 : 1);
       const GAP = 20;
       let idx = 0;
 
       cards.forEach((c) => { c.style.flex = '0 0 auto'; });
 
+      // Lebar tiap kartu; di mobile lebarnya ~2/3 rail supaya tampak
+      // 1 kartu penuh + setengah kartu berikutnya (mengundang slide).
+      function cardWidth(railW) {
+        if (railW >= 1080) return (railW - GAP * 2) / 3;
+        if (railW >= 680) return (railW - GAP) / 2;
+        return railW / 1.5;
+      }
+
       function measure() {
         const railW = rail.clientWidth;
-        const count = per();
-        const width = (railW - GAP * (count - 1)) / count;
+        const width = cardWidth(railW);
         cards.forEach((c) => { c.style.flex = `0 0 ${width}px`; });
-        const max = Math.max(0, cards.length - count);
+        const max = maxIndex(railW);
         if (idx > max) idx = max;
         render(max);
         buildDots(max);
       }
 
+      function maxIndex(railW) {
+        return railW < 680 ? cards.length - 1 : Math.max(0, cards.length - (railW >= 1080 ? 3 : 2));
+      }
+
       function render(max) {
-        track.style.transform = `translateX(-${idx * ((rail.clientWidth - GAP * (per() - 1)) / per() + GAP)}px)`;
+        track.style.transform = `translateX(-${idx * (cardWidth(rail.clientWidth) + GAP)}px)`;
         if (dotsWrap) dotsWrap.querySelectorAll('button').forEach((d, i) => d.classList.toggle('on', i === idx));
         const prev = root.querySelector('[data-prev]');
         const next = root.querySelector('[data-next]');
@@ -224,8 +235,8 @@
       const next = root.querySelector('[data-next]');
       if (prev) prev.addEventListener('click', () => { idx = Math.max(0, idx - 1); measure(); });
       if (next) next.addEventListener('click', () => {
-        const count = per();
-        const max = Math.max(0, cards.length - count);
+        const railW = rail.clientWidth;
+        const max = maxIndex(railW);
         idx = Math.min(max, idx + 1);
         measure();
       });
@@ -234,8 +245,8 @@
       function autoplay() {
         clearInterval(timer);
         timer = setInterval(() => {
-          const count = per();
-          const max = Math.max(0, cards.length - count);
+          const railW = rail.clientWidth;
+          const max = maxIndex(railW);
           if (max === 0) return;
           idx = idx >= max ? 0 : idx + 1;
           render(max);
