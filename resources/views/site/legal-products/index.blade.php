@@ -254,6 +254,11 @@
     border: 1px solid rgba(239, 68, 68, 0.4);
     color: #f87171;
   }
+  .badge-status.berlaku_sebagian {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #fbbf24;
+  }
   .doc h3 { font-size: 17px; line-height: 1.45; letter-spacing: -.1px; }
   .doc mark { background: rgba(255,255,255,.18); color: var(--white); border-radius: 2px; padding: 0 2px; }
   .doc-actions { display: flex; gap: 8px; }
@@ -632,6 +637,16 @@
       stroke: currentColor;
       fill: none;
       stroke-width: 2.5;
+  }
+  .status-pill.berlaku_sebagian {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+  }
+  .status-pill.tidak_aktif {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
   }
   .single-card h3 {
       font-size: 18px;
@@ -1401,9 +1416,16 @@
                       <span>Tahun Terarsip</span>
                       <strong>{{ $years->count() }}</strong>
                   </div>
-                  <div class="law-stat">
+                  <div class="law-stat" aria-label="Status regulasi">
                       <span>Status Regulasi</span>
-                      <strong style="color: #4ade80; font-size: 15px;">Semua Berlaku</strong>
+                      <strong style="font-size: 13px;">
+                          @php
+                              $statusGroups = $products->groupBy('status');
+                          @endphp
+                          @foreach ($statusGroups as $status => $group)
+                              {{ $group->count() }} {{ $group->first()->status_label }} @if(!$loop->last)·@endif
+                          @endforeach
+                      </strong>
                   </div>
               </aside>
           </div>
@@ -1457,9 +1479,9 @@
                               <article class="single-card" id="{{ $type }}">
                                   <div class="single-card-head">
                                       <span class="tag-type">{{ $meta['label'] }}</span>
-                                      <span class="status-pill">
+                                      <span class="status-pill {{ $product?->status ?: 'aktif' }}">
                                           <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                                          Berlaku
+                                          {{ $product?->status_label ?: 'Berlaku' }}
                                       </span>
                                   </div>
 
@@ -1592,9 +1614,9 @@
                                                                   Perubahan atas {{ $parent->regulation_number ?? $parent->heading }}
                                                               </span>
                                                           @else
-                                                              <span class="status-pill">
+                                                              <span class="status-pill {{ $item->status }}>
                                                                   <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-                                                                  Berlaku
+                                                                  {{ $item->status_label }}
                                                               </span>
                                                           @endif
                                                       </div>
@@ -1938,10 +1960,8 @@
       html += '<h2 class="yr">' + y + '<span>' + docs.length + ' dokumen</span></h2><div class="docs">';
       docs.forEach(d => {
         const k = shownDocs.push(d) - 1;
-        const isInactive = d.status === 'tidak_aktif';
-        const statusBadge = isInactive
-          ? '<span class="badge-status tidak_aktif">✕ Tidak Berlaku</span>'
-          : '<span class="badge-status aktif">✓ Berlaku</span>';
+        const statusLabel = ({ aktif: 'Berlaku', berlaku_sebagian: 'Berlaku Sebagian', tidak_aktif: 'Tidak Berlaku' }[d.status] ?? String(d.status));
+        const statusBadge = '<span class="badge-status ' + esc(d.status) + '">' + (d.status === 'tidak_aktif' ? '✕' : '✓') + ' ' + esc(statusLabel) + '</span>';
 
         html += '<article class="doc">' +
           '<div class="doc-no" aria-hidden="true"><small>No.</small><b>' + (d.number || '—') + '</b></div>' +

@@ -212,4 +212,18 @@ class LegalProduct extends Model
     {
         $this->increment('downloads');
     }
+
+    /**
+     * Label bahasa Indonesia untuk kolom status database:
+     * aktif, berlaku_sebagian, tidak_aktif.
+     */
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->status) {
+            'aktif' => 'Berlaku',
+            'berlaku_sebagian' => 'Berlaku Sebagian',
+            'tidak_aktif' => 'Tidak Berlaku',
+            default => ucfirst(str_replace('_', ' ', (string) $this->status)),
+        };
+    }
 }

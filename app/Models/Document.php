@@ -29,6 +29,7 @@ class Document extends Model
         'external_url',
         'mime_type',
         'size',
+        'file_hash',
         'year',
         'quarter',
         'published_at',

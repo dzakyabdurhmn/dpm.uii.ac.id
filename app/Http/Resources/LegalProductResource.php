@@ -46,6 +46,8 @@ class LegalProductResource extends JsonResource
             ],
             'download_url' => $this->hasFile() ? route('legal-products.download', $this) : null,
             'downloads' => $this->downloads,
+            'status' => $this->status,
+            'status_label' => $this->status_label,
             'published_at' => $this->published_at?->toIso8601String(),
         ];
     }

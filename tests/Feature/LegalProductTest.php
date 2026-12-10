@@ -336,4 +336,38 @@ class LegalProductTest extends TestCase
 
         $this->assertSame('GBHKM Diperbarui', $product->fresh()->title);
     }
+
+    public function test_status_label_ditampilkan_di_halaman_listing(): void
+    {
+        LegalProduct::query()->create([
+            'type' => 'pkm',
+            'number' => 1,
+            'year' => 2026,
+            'title' => 'PKM Berlaku Penuh',
+            'status' => 'aktif',
+            'is_published' => true,
+        ]);
+        LegalProduct::query()->create([
+            'type' => 'pkm',
+            'number' => 2,
+            'year' => 2026,
+            'title' => 'PKM Berlaku Sebagian',
+            'status' => 'berlaku_sebagian',
+            'is_published' => true,
+        ]);
+        LegalProduct::query()->create([
+            'type' => 'pkm',
+            'number' => 3,
+            'year' => 2026,
+            'title' => 'PKM Tidak Aktif',
+            'status' => 'tidak_aktif',
+            'is_published' => true,
+        ]);
+
+        $this->get(route('legal-products.index'))
+            ->assertOk()
+            ->assertSee('Berlaku')
+            ->assertSee('Berlaku Sebagian')
+            ->assertSee('Tidak Berlaku');
+    }
 }
