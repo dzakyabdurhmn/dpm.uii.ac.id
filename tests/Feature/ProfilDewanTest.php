@@ -98,7 +98,7 @@ class ProfilDewanTest extends TestCase
             ->assertDontSee('Ketua Arsip');
     }
 
-    public function test_profil_dewan_page_groups_members_by_komisi(): void
+    public function test_page_puts_ketua_komisi_in_pimpinan_and_the_rest_in_anggota(): void
     {
         $active = Period::query()->where('is_active', true)->firstOrFail();
 
@@ -118,12 +118,21 @@ class ProfilDewanTest extends TestCase
             'status' => 'Aktif',
         ]);
 
+        ProfilDewan::query()->create([
+            'nama_lengkap' => 'Sekjen Uji',
+            'nim' => '99999998',
+            'jabatan' => 'Sekretaris Jenderal',
+            'periode' => $active->name,
+            'status' => 'Aktif',
+        ]);
+
+        // Pimpinan (Ketum, Sekjen, Ketua Komisi) tampil sebelum Anggota.
         $this->get(route('profil-dewan.index'))
             ->assertOk()
-            ->assertSee('id="komisi-2"', false)
-            ->assertSee('id="komisi-3"', false)
-            ->assertSee('Ketua Commission Tiga')
-            ->assertSee('Anggota Commission Dua');
+            ->assertSee('id="pimpinan"', false)
+            ->assertSee('id="anggota"', false)
+            ->assertSeeInOrder(['Sekjen Uji', 'Ketua Commission Tiga', 'Anggota Commission Dua'])
+            ->assertDontSee('id="komisi-2"', false);
     }
 
     public function test_profil_dewan_detail_lists_every_task_from_the_database(): void

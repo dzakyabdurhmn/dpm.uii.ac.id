@@ -11,23 +11,11 @@ use Illuminate\View\View;
 class ProfilDewanController extends Controller
 {
     /**
-     * Komisi yang ditampilkan di halaman, urut I sampai IV.
-     *
-     * @var array<int, array{romawi: string, nama: string}>
-     */
-    private const KOMISI = [
-        1 => ['romawi' => 'I', 'nama' => 'Komisi I'],
-        2 => ['romawi' => 'II', 'nama' => 'Komisi II'],
-        3 => ['romawi' => 'III', 'nama' => 'Komisi III'],
-        4 => ['romawi' => 'IV', 'nama' => 'Komisi IV'],
-    ];
-
-    /**
      * Urutan tampilan jabatan pimpinan, dari yang paling tinggi.
      *
      * @var array<int, string>
      */
-    private const URUTAN_PIMPINAN = ['wakil ketua umum', 'ketua umum', 'bendahara', 'sekretaris'];
+    private const URUTAN_PIMPINAN = ['wakil ketua umum', 'ketua umum', 'sekretaris jenderal', 'ketua komisi'];
 
     /**
      * List semua pimpinan dan komisi Dewan (halaman utama profil-dewan).
@@ -42,20 +30,17 @@ class ProfilDewanController extends Controller
             ->when(! $periode || $periode->is_active, fn ($query) => $query->where('status', 'Aktif'))
             ->get();
 
+        // Pimpinan: Ketua Umum, Sekretaris Jenderal, dan Ketua Komisi. Sisanya anggota.
         $pimpinan = $profils
-            ->filter(fn (ProfilDewan $profil) => $this->nomorKomisi($profil->jabatan) === null)
-            ->sortBy(fn (ProfilDewan $profil) => $this->urutanPimpinan($profil->jabatan).'|'.$profil->nama_lengkap)
+            ->filter(fn (ProfilDewan $profil) => $this->adalahPimpinan($profil->jabatan))
+            ->sortBy(fn (ProfilDewan $profil) => $this->urutanPimpinan($profil->jabatan)
+                .'|'.($this->nomorKomisi($profil->jabatan) ?? 0)
+                .'|'.$profil->nama_lengkap)
             ->values();
 
-        $komisi = collect(self::KOMISI)
-            ->map(fn (array $meta, int $nomor) => $meta + [
-                'nomor' => $nomor,
-                'anggota' => $profils
-                    ->filter(fn (ProfilDewan $profil) => $this->nomorKomisi($profil->jabatan) === $nomor)
-                    ->sortBy(fn (ProfilDewan $profil) => ($this->adalahKetua($profil->jabatan) ? '0' : '1').'|'.$profil->nama_lengkap)
-                    ->values(),
-            ])
-            ->filter(fn (array $seksi) => $seksi['anggota']->isNotEmpty())
+        $anggota = $profils
+            ->reject(fn (ProfilDewan $profil) => $this->adalahPimpinan($profil->jabatan))
+            ->sortBy('nama_lengkap')
             ->values();
 
         return view('site.profil-dewan-list', [
@@ -65,7 +50,7 @@ class ProfilDewanController extends Controller
                 ->orderByDesc('name')
                 ->get(),
             'pimpinan' => $pimpinan,
-            'komisi' => $komisi,
+            'anggota' => $anggota,
         ]);
     }
 
@@ -97,9 +82,13 @@ class ProfilDewanController extends Controller
         };
     }
 
-    private function adalahKetua(?string $jabatan): bool
+    private function adalahPimpinan(?string $jabatan): bool
     {
-        return str_contains(strtolower((string) $jabatan), 'ketua');
+        $jabatan = strtolower((string) $jabatan);
+
+        return str_contains($jabatan, 'ketua umum')
+            || str_contains($jabatan, 'sekretaris jenderal')
+            || str_contains($jabatan, 'ketua komisi');
     }
 
     /**

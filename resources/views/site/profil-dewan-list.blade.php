@@ -1,7 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Profil Dewan '.($periode?->name ?? '').' — '.($siteSettings['site_name'] ?? 'DPM UII'))
-@section('meta_description', 'Susunan pimpinan dan komisi Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia pada periode kepengurusan aktif.')
+@section('meta_description', 'Susunan pimpinan dan anggota Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia pada periode kepengurusan aktif.')
 
 @push('styles')
 <style>
@@ -77,7 +77,7 @@
       <span class="eyebrow">Tentang DPM UII</span>
       <h1>Profil Dewan</h1>
       <p class="pg-desc">
-        Susunan pimpinan dan komisi Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia
+        Susunan pimpinan dan anggota Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia
         periode <strong style="color:#fff">{{ $periode?->name ?? '—' }}</strong>. Seluruh anggota dewan berkedudukan setara.
       </p>
       @if ($periodePilihan->isNotEmpty())
@@ -96,9 +96,7 @@
     <div class="container subnav-inner">
       <ol id="toc" aria-label="Navigasi Profil Dewan">
         <li><a href="#pimpinan">Pimpinan</a></li>
-        @foreach ($komisi as $seksi)
-          <li><a href="#komisi-{{ $seksi['nomor'] }}">{{ $seksi['nama'] }}</a></li>
-        @endforeach
+        <li><a href="#anggota">Anggota</a></li>
       </ol>
     </div>
   </div>
@@ -109,7 +107,7 @@
       <div class="pf-head">
         <div>
           <h2 id="h-pim">Pimpinan Dewan</h2>
-          <p>Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
+          <p>Ketua Umum, Sekretaris Jenderal, dan Ketua Komisi. Seluruh pimpinan berkedudukan setara; urutan tampil mengikuti susunan jabatan, bukan tingkatan.</p>
         </div>
       </div>
       @if ($pimpinan->isEmpty())
@@ -124,24 +122,27 @@
     </div>
   </section>
 
-  {{-- KOMISI --}}
-  @foreach ($komisi as $seksi)
-    <section class="pf-sec{{ $seksi['nomor'] % 2 ? ' alt' : '' }}" id="komisi-{{ $seksi['nomor'] }}" aria-labelledby="h-k{{ $seksi['nomor'] }}">
-      <div class="container">
-        <div class="pf-head">
-          <div>
-            <h2 id="h-k{{ $seksi['nomor'] }}">{{ $seksi['nama'] }}</h2>
-          </div>
-          <span class="hint">{{ $seksi['anggota']->count() }} anggota</span>
+  {{-- ANGGOTA --}}
+  <section class="pf-sec alt" id="anggota" aria-labelledby="h-anggota">
+    <div class="container">
+      <div class="pf-head">
+        <div>
+          <h2 id="h-anggota">Anggota Dewan</h2>
+          <p>Seluruh anggota Dewan Permusyawaratan Mahasiswa selain pimpinan.</p>
         </div>
-        <div class="rail">
-          @foreach ($seksi['anggota'] as $profil)
+        <span class="hint">{{ $anggota->count() }} anggota</span>
+      </div>
+      @if ($anggota->isEmpty())
+        <p class="empty">Belum ada data anggota.</p>
+      @else
+        <div class="pc-grid">
+          @foreach ($anggota as $profil)
             @include('site.partials.profil-card', ['profil' => $profil])
           @endforeach
         </div>
-      </div>
-    </section>
-  @endforeach
+      @endif
+    </div>
+  </section>
 
 </div>
 @endsection
