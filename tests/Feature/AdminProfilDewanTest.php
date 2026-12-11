@@ -110,7 +110,7 @@ class AdminProfilDewanTest extends TestCase
 
         $this->get(route('profil-dewan.detail', '99887755'))
             ->assertOk()
-            ->assertSee('Tugas, wewenang, dan tanggung jawab belum diisi.')
+            ->assertSee('Tugas dan wewenang belum diisi.')
             ->assertDontSee('Memimpin dan mengoordinasikan kerja komisi sesuai pembagian tugas.');
     }
 

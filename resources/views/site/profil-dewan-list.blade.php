@@ -21,7 +21,6 @@
   .pers a:hover { border-color: var(--b-btn-hover); background: var(--bg-hover); }
   .pers a[aria-current] { background: var(--bg-hover); border-color: var(--b-btn-hover); }
 
-  @media(max-width:1080px){.subnav{top:73px;}}
   .subnav { position: sticky; top: 73px; z-index: 50; background: rgba(0,22,51,.95); border-bottom: 1px solid var(--b-default); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .subnav-inner { position: relative; }
   .subnav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; }
@@ -53,15 +52,17 @@
 
   .pc { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--b-default); border-radius: 14px; background: var(--navy-card); box-shadow: var(--sh-md); transition: border-color .2s, transform .2s; }
   .pc:hover { border-color: var(--b-btn-hover); transform: translateY(-3px); }
-  .pc-main { display: block; flex: 1; min-height: 0; }
+  .pc-main { display: flex; flex-direction: column; flex: 1; min-height: 0; }
   .pc-main:hover .pc-i h3 { color: var(--white); }
   .pc .av { aspect-ratio: 3 / 4; width: 100%; }
   .pc .av b { font-size: 84px; }
-  .pc-i { padding: 18px 18px 0; text-align: center; }
+  .pc-i { flex: 1; display: flex; flex-direction: column; padding: 18px 18px 0; text-align: center; }
   .pc-i h3 { font-size: 21px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; text-transform: uppercase; }
   .pc-i .pc-fak { margin: 8px 0 0; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
-  .pc-i .role { margin: 10px -18px 0; padding: 8px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); font-style: italic; }
-  .pc-soc { display: flex; justify-content: center; gap: 14px; padding: 16px 14px 18px; }
+  /* Band jabatan selalu rata bawah: mengikuti nama terpanjang di baris kartu. */
+  .pc-i .role { margin: auto -18px 0; padding: 8px 8px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--white); font-style: italic; }
+  /* Tinggi tetap agar band jabatan tidak bergeser antar kartu (0 ikon pun sama). */
+  .pc-soc { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 74px; padding: 16px 14px 18px; }
   .pc-soc a { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid rgba(144,169,196,.52); border-radius: 50%; color: var(--white); transition: background .18s, border-color .18s, color .2s; }
   .pc-soc a:hover { background: rgba(255,255,255,.08); border-color: rgba(210,225,242,.8); }
   .pc-soc svg { width: 18px; height: 18px; fill: currentColor; }
@@ -98,7 +99,6 @@
     .pc-i .role { margin-left: -12px; margin-right: -12px; }
     .pc .av { aspect-ratio: 3 / 4; }
   }
-}
 </style>
 @endpush
 
@@ -158,7 +158,7 @@
   </div>
 
   {{-- ANGGOTA --}}
-  <section class="pf-sec alt" id="anggota" aria-labelledby="h-anggota">
+  <section class="pf-sec pf-sec-lead alt" id="anggota" aria-labelledby="h-anggota">
     <div class="container">
       <div class="pf-head">
         <div>
