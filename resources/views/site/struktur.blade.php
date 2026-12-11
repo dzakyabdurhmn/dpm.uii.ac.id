@@ -304,12 +304,16 @@
 
   var FAK = [
     { k: 'FH', n: 'Fakultas Hukum',
-      ukm: ['UKM Musik TM #158 LEM FH UII', 'UKM Futsal & Sepak Bola LEM FH UII', 'UKM Bola Basket LEM FH UII'],
-      studi: [
+      ukm: [
         'KPS|Komunitas Peradilan Semu LEM FH UII',
         'FKPH|Forum Kajian dan Penulisan Hukum LEM FH UII',
         'SAIL|Student Association of International Law LEM FH UII',
         'Sanggar Terpidana|Sanggar Terpidana LEM FH UII',
+        'UKM Musik TM #158 LEM FH UII',
+        'UKM Futsal & Sepak Bola LEM FH UII',
+        'UKM Bola Basket LEM FH UII'
+      ],
+      studi: [
         'BLC|Business Law Community LEM FH UII',
         'CLD|Criminal Law Discussion',
         'SCL|Study of Constitutional Law LEM FH UII',
@@ -333,7 +337,11 @@
       ukm: ['KOMUNITAS ROBOTIKA FTI', 'FTI UNITED FC', 'STUDIO SENI FTI'],
       lk: ['LPM PROFESI|Lembaga Pers Mahasiswa Profesi FTI UII', 'KPUM FTI UII|Komisi Pemilihan Umum Mahasiswa FTI UII', 'MAPALA UNISI FTI|Mahasiswa Pecinta Alam Unisi FTI UII'] },
     { k: 'FTSP', n: 'Fakultas Teknik Sipil dan Perencanaan' },
-    { k: 'FMIPA', n: 'Fakultas Matematika dan Ilmu Pengetahuan Alam' },
+    { k: 'FMIPA', n: 'Fakultas Matematika dan Ilmu Pengetahuan Alam',
+      hmj: ['HIMFA FMIPA UII', 'IKS FMIPA UII', 'HMK FMIPA UII', 'HMAK FMIPA UII', 'HMPK FMIPA UII'],
+      khususUkm: ['JAG FMIPA UII'],
+      ukm: ['BASKET FMIPA UII', 'VOLI FMIPA UII', 'FUTSAL FMIPA UII', 'BADMINTON FMIPA UII', 'SARASWATI (TARI) FMIPA UII', 'FMIPUNK (BAND) FMIPA UII'],
+      lk: ['LPM LINIER|Lembaga Pers Mahasiswa Linier FMIPA UII'] },
     { k: 'FIAI', n: 'Fakultas Ilmu Agama Islam' },
     { k: 'FP', n: 'Fakultas Psikologi' }
   ];
