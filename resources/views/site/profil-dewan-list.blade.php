@@ -58,7 +58,7 @@
   .pc .av b { font-size: 84px; }
   .pc-i { flex: 1; display: flex; flex-direction: column; padding: 24px 20px 0; text-align: center; }
   .pc-i h3 { margin: 0 0 12px; font-size: 21px; font-weight: 700; letter-spacing: .3px; line-height: 1.15; text-transform: uppercase; }
-  .pc-i .pc-fak { margin: 0 0 18px; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
+  .pc-i .pc-fak { margin: 0 0 12px; font-size: 13px; line-height: 1.3; color: var(--t-cap); }
   /* Band jabatan selalu rata bawah: mengikuti nama terpanjang di baris kartu. */
   .pc-i .role { margin: auto -20px 0; padding: 7px 10px; border-top: 1px solid rgba(119,151,181,.26); border-bottom: 1px solid rgba(119,151,181,.26); background: rgba(28,57,86,.38); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--white); font-style: italic; }
   /* Tinggi tetap agar band jabatan tidak bergeser antar kartu (0 ikon pun sama). */
