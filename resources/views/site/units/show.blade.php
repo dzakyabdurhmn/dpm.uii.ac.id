@@ -85,7 +85,8 @@
 
   /* ===== GANTUNG-FLIP (gaya MENTARI, palet DPM) ===== */
   .hb-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 20px; margin-top: 8px; }
-  .hg { width: calc((100% - 80px) / 5); padding-top: 56px; position: relative; transform-origin: 50% 0; animation: hb-ayun 1.6s ease-out both; animation-delay: calc(var(--i) * 90ms); }
+  .hg { width: calc((100% - 80px) / 5); padding-top: 56px; position: relative; transform-origin: 50% 0; animation: hb-ayun 1.6s ease-out both; animation-delay: calc(var(--i) * 90ms); touch-action: pan-y; cursor: grab; }
+  .hg.dragging { cursor: grabbing; }
   .hg.kepala { width: min(100%, 320px); }
   .hg:hover { animation: hb-goyang 1.2s ease-in-out; }
   .hg::before { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 66px; background: repeating-linear-gradient(180deg, #4c97f0 0 10px, #1d5fb0 10px 20px); border-radius: 3px 3px 1px 1px; }
@@ -260,6 +261,7 @@
 
     buildToc(d);
     observe();
+    if (window.attachSwings) window.attachSwings();
   }
 
   function buildToc(d) {
@@ -357,6 +359,97 @@
   });
 
   render(); prog();
+
+  // Tarik-lepas kartu: ayunan pendulum dengan gravitasi dan redaman.
+  (function () {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function attach(el) {
+      let angle = 0, vel = 0, raf = 0, dragging = false, moved = false;
+      let startX = 0, startAngle = 0, lastX = 0, lastT = 0;
+
+      function paint(a) {
+        angle = a;
+        el.style.animation = 'none';
+        el.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+      }
+
+      function step(now) {
+        const dt = Math.min(48, now - (step.last || now)) || 16;
+        step.last = now;
+        vel -= 0.00048 * angle * dt;      // gravitasi: gaya pulih ke posisi tegak
+        vel *= Math.pow(0.985, dt / 16);   // redaman udara
+        angle += vel * dt / 16;
+
+        if (Math.abs(angle) < 0.06 && Math.abs(vel) < 0.0009) {
+          el.style.transform = '';
+          el.style.animation = '';
+          step.last = 0;
+          raf = 0;
+          return;
+        }
+        paint(angle);
+        raf = requestAnimationFrame(step);
+      }
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('a')) return;
+        dragging = true;
+        moved = false;
+        el.classList.add('dragging');
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        const r = el.getBoundingClientRect();
+        startX = lastX = e.clientX;
+        startAngle = angle;
+        lastT = performance.now();
+        vel = 0;
+        el.setPointerCapture(e.pointerId);
+        el._h = Math.max(180, r.height);
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        const a = Math.atan2(dx, el._h) * 180 / Math.PI;
+        paint(Math.max(-34, Math.min(34, a)));
+
+        const now = performance.now();
+        if (now > lastT) {
+          vel = ((e.clientX - lastX) / (now - lastT)) * 0.55;
+        }
+        lastX = e.clientX;
+        lastT = now;
+      });
+
+      function release() {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('dragging');
+        if (reduceMotion) {
+          el.style.transform = '';
+          el.style.animation = '';
+          return;
+        }
+        step.last = 0;
+        raf = requestAnimationFrame(step);
+      }
+
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+      el.addEventListener('click', (e) => {
+        if (!moved) return;
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }, true);
+    }
+
+    window.attachSwings = function () {
+      document.querySelectorAll('.hg').forEach(attach);
+    };
+    window.attachSwings();
+  })();
 </script>
 @endpush
 
