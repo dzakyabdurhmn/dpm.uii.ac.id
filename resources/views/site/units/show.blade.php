@@ -88,8 +88,8 @@
   .hg { width: calc((100% - 80px) / 5); padding-top: 56px; position: relative; transform-origin: 50% 0; animation: hb-ayun 1.6s ease-out both; animation-delay: calc(var(--i) * 90ms); }
   .hg.kepala { width: min(100%, 320px); }
   .hg:hover { animation: hb-goyang 1.2s ease-in-out; }
-  .hg::before { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 66px; background: repeating-linear-gradient(var(--b-default) 0 10px, #0e2f55 10px 20px); }
-  .hg::after { content: ''; position: absolute; top: 50px; left: calc(50% - 17px); width: 34px; height: 18px; border-radius: 5px; background: linear-gradient(#b9c6d6, #52677e); }
+  .hg::before { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 66px; background: repeating-linear-gradient(180deg, #4c97f0 0 10px, #1d5fb0 10px 20px); border-radius: 3px 3px 1px 1px; }
+  .hg::after { content: ''; position: absolute; top: 50px; left: calc(50% - 17px); width: 34px; height: 18px; border-radius: 5px; background: linear-gradient(#d6e2f0, #63789a); z-index: 2; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
   .hc { display: block; width: 100%; aspect-ratio: 5 / 8; background: none; border: 0; color: inherit; text-decoration: none; text-align: center; padding: 0; cursor: pointer; }
   .hflip { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.8,.3,1); }
   .hc[aria-expanded="true"] .hflip { transform: rotateY(180deg); }
@@ -106,9 +106,12 @@
   .hsub { display: block; margin: 2px 0 0; font-size: 12px; color: var(--t-cap); }
   .kepala .hname strong { font-size: 21px; } .kepala .hname em { font-size: 13px; }
   .kepala .hsub { color: var(--t-sub); }
-  .hback { transform: rotateY(180deg); justify-content: center; align-items: center; padding: 18px; gap: 10px; font-size: 13px; background: linear-gradient(165deg, #002A5A, #001a3a); }
-  .hback .role2 { padding: 4px 12px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--white); }
-  .hback .hi { font-weight: 700; color: var(--white); } .hback .hd { color: var(--t-cap); line-height: 1.6; }
+  .hback { transform: rotateY(180deg); justify-content: center; padding: 16px 12px; gap: 8px; background: linear-gradient(165deg, #002A5A, #001a3a); }
+  .hback .hname { padding: 0; }
+  .hback .hsub { line-height: 1.5; }
+  .hback .hd { display: -webkit-box; overflow: hidden; font-size: 11.5px; line-height: 1.5; color: var(--t-cap); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .hdetail { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 14px; border: 1px solid var(--b-btn); border-radius: 8px; background: rgba(255,255,255,.05); font-size: 12px; font-weight: 600; color: var(--white); text-decoration: none; transition: background .2s, border-color .2s; }
+  .hdetail:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
   @keyframes hb-ayun { 0% { opacity: 0; transform: rotate(7deg); } 30% { opacity: 1; transform: rotate(-4deg); } 55% { transform: rotate(2.5deg); } 78% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
   @keyframes hb-goyang { 25% { transform: rotate(3deg); } 60% { transform: rotate(-2deg); } }
   @media (max-width: 1000px) { .hg { width: calc((100% - 40px) / 3); } }
@@ -181,16 +184,31 @@
 
   function kartu(a, idx, cls) {
     const nm = '<span class="hname"><strong>' + esc(a.name) + '</strong><em>' + esc(a.position) + '</em></span>';
+    const info = infoRef(a);
     return '<div class="hg ' + (cls || '') + '" style="--i:' + idx + '">' +
-      '<a class="hc" href="' + profUrl(a) + '"><span class="hface">' + hangPhoto(a) + nm + '</span></a></div>';
+      '<div class="hc" role="button" tabindex="0" aria-expanded="false" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
+        '<span class="hface">' + hangPhoto(a) + nm + '</span>' +
+        '<span class="hface hback">' + nm +
+          (info ? '<span class="hsub">' + info + '</span>' : '') +
+          (a.description ? '<span class="hd">' + esc(a.description) + '</span>' : '') +
+          '<a class="hdetail" href="' + profUrl(a) + '">Lihat detail <span aria-hidden="true">→</span></a>' +
+        '</span>' +
+      '</span></div></div>';
   }
 
   function lead(a, period) {
     const nm = '<span class="hname"><strong>' + esc(a.name) + '</strong><em>' + esc(a.position) + '</em></span>';
     const parts = [a.fakultas, a.prodi, a.angkatan ? 'Angkatan ' + a.angkatan : null].filter(Boolean);
     return '<div class="hb-row"><div class="hg kepala" style="--i:0">' +
-      '<a class="hc" href="' + profUrl(a) + '"><span class="hface">' + hangPhoto(a) + nm +
-      '<span class="hsub">' + esc(parts.join(' · ')) + '</span></span></a></div></div>';
+      '<div class="hc" role="button" tabindex="0" aria-expanded="false" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
+        '<span class="hface">' + hangPhoto(a) + nm +
+          '<span class="hsub">' + esc(parts.join(' · ')) + '</span></span>' +
+        '<span class="hface hback">' + nm +
+          '<span class="hsub">' + esc(parts.join(' · ')) + '</span>' +
+          (a.description ? '<span class="hd">' + esc(a.description) + '</span>' : '') +
+          '<a class="hdetail" href="' + profUrl(a) + '">Lihat detail <span aria-hidden="true">→</span></a>' +
+        '</span>' +
+      '</span></div></div></div>';
   }
 
   // Periode aktif dipilih lewat tombol pill di subnav (berlaku untuk semua alat kelengkapan).
@@ -270,6 +288,7 @@
   }
 
   document.addEventListener('click', e => {
+    if (e.target.closest('.hdetail')) return;
     const flip = e.target.closest('.hc');
     if (flip && !e.target.closest('[data-i]')) {
       flip.setAttribute('aria-expanded', flip.getAttribute('aria-expanded') !== 'true');
@@ -279,6 +298,7 @@
     if (t) openDialog(+t.dataset.i);
   });
   document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('.hdetail')) return;
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const flip = e.target.closest ? e.target.closest('.hc') : null;
     const ti = e.target.closest ? e.target.closest('[data-i]') : null;

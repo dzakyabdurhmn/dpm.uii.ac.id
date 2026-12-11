@@ -114,8 +114,8 @@ class UnitController extends Controller
     private function memberData(Official $official): array
     {
         return [
-            'id' => $official->id,
             'name' => $official->name,
+            'id' => $official->id,
             'position' => $official->position,
             'fakultas' => $official->fakultas,
             'prodi' => $official->prodi,
