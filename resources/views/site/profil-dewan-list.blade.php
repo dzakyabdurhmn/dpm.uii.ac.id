@@ -72,7 +72,7 @@
   /* Karosel Profil Dewan — kartu rata & slide halus */
   .pf-carousel { position: relative; }
   .pc-rail { overflow: hidden; margin: 0; }
-  .pc-track { display: flex; gap: 20px; align-items: stretch; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); touch-action: pan-y; cursor: grab; }
+  .pc-track { display: flex; gap: 36px; align-items: stretch; will-change: transform; transition: transform .65s cubic-bezier(.22,.61,.36,1); touch-action: pan-y; cursor: grab; }
   .pc-track.dragging { cursor: grabbing; transition: none; user-select: none; }
   .pc-track .pc { flex: 0 0 auto; }
   .car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 50%; background: rgba(0,26,58,.72); color: var(--white); font-size: 20px; cursor: pointer; z-index: 3; backdrop-filter: blur(2px); transition: background .2s, border-color .2s, opacity .3s; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
@@ -188,7 +188,7 @@
       const dotsWrap = root.querySelector('[data-dots]');
       if (!cards.length) return;
 
-      const GAP = 20;
+      const GAP = 36;
       let idx = 0;
 
       cards.forEach((c) => { c.style.flex = '0 0 auto'; });
