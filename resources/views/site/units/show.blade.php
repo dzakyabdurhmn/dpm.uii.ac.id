@@ -187,7 +187,7 @@
     const nm = '<span class="hname"><strong>' + esc(a.name) + '</strong><em>' + esc(a.position) + '</em></span>';
     const info = infoRef(a);
     return '<div class="hg ' + (cls || '') + '" style="--i:' + idx + '">' +
-      '<div class="hc" role="button" tabindex="0" aria-expanded="false" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
+      '<div class="hc" role="button" tabindex="0" aria-expanded="false" data-url="' + profUrl(a) + '" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
         '<span class="hface">' + hangPhoto(a) + nm + '</span>' +
         '<span class="hface hback">' + nm +
           (info ? '<span class="hsub">' + info + '</span>' : '') +
@@ -201,7 +201,7 @@
     const nm = '<span class="hname"><strong>' + esc(a.name) + '</strong><em>' + esc(a.position) + '</em></span>';
     const parts = [a.fakultas, a.prodi, a.angkatan ? 'Angkatan ' + a.angkatan : null].filter(Boolean);
     return '<div class="hb-row"><div class="hg kepala" style="--i:0">' +
-      '<div class="hc" role="button" tabindex="0" aria-expanded="false" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
+      '<div class="hc" role="button" tabindex="0" aria-expanded="false" data-url="' + profUrl(a) + '" aria-label="Balik kartu ' + esc(a.name) + '"><span class="hflip">' +
         '<span class="hface">' + hangPhoto(a) + nm +
           '<span class="hsub">' + esc(parts.join(' · ')) + '</span></span>' +
         '<span class="hface hback">' + nm +
@@ -293,7 +293,11 @@
     if (e.target.closest('.hdetail')) return;
     const flip = e.target.closest('.hc');
     if (flip && !e.target.closest('[data-i]')) {
-      flip.setAttribute('aria-expanded', flip.getAttribute('aria-expanded') !== 'true');
+      if (flip.getAttribute('aria-expanded') === 'true' && flip.dataset.url) {
+        window.location.href = flip.dataset.url;
+        return;
+      }
+      flip.setAttribute('aria-expanded', 'true');
       return;
     }
     const t = e.target.closest('[data-i]');
@@ -304,7 +308,14 @@
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const flip = e.target.closest ? e.target.closest('.hc') : null;
     const ti = e.target.closest ? e.target.closest('[data-i]') : null;
-    if (flip && !ti) { e.preventDefault(); flip.setAttribute('aria-expanded', flip.getAttribute('aria-expanded') !== 'true'); }
+    if (flip && !ti) {
+      e.preventDefault();
+      if (flip.getAttribute('aria-expanded') === 'true' && flip.dataset.url) {
+        window.location.href = flip.dataset.url;
+        return;
+      }
+      flip.setAttribute('aria-expanded', 'true');
+    }
     else if (ti) { e.preventDefault(); openDialog(+ti.dataset.i); }
   });
   $('dlgX').addEventListener('click', () => dlg.close());
@@ -359,98 +370,8 @@
   });
 
   render(); prog();
-
-  // Tarik-lepas kartu: ayunan pendulum dengan gravitasi dan redaman.
-  (function () {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function attach(el) {
-      let angle = 0, vel = 0, raf = 0, dragging = false, moved = false;
-      let startX = 0, startAngle = 0, lastX = 0, lastT = 0;
-
-      function paint(a) {
-        angle = a;
-        el.style.animation = 'none';
-        el.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
-      }
-
-      function step(now) {
-        const dt = Math.min(48, now - (step.last || now)) || 16;
-        step.last = now;
-        vel -= 0.00048 * angle * dt;      // gravitasi: gaya pulih ke posisi tegak
-        vel *= Math.pow(0.985, dt / 16);   // redaman udara
-        angle += vel * dt / 16;
-
-        if (Math.abs(angle) < 0.06 && Math.abs(vel) < 0.0009) {
-          el.style.transform = '';
-          el.style.animation = '';
-          step.last = 0;
-          raf = 0;
-          return;
-        }
-        paint(angle);
-        raf = requestAnimationFrame(step);
-      }
-
-      el.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || e.target.closest('a')) return;
-        dragging = true;
-        moved = false;
-        el.classList.add('dragging');
-        if (raf) { cancelAnimationFrame(raf); raf = 0; }
-        const r = el.getBoundingClientRect();
-        startX = lastX = e.clientX;
-        startAngle = angle;
-        lastT = performance.now();
-        vel = 0;
-        el.setPointerCapture(e.pointerId);
-        el._h = Math.max(180, r.height);
-      });
-
-      el.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 4) moved = true;
-        const a = Math.atan2(dx, el._h) * 180 / Math.PI;
-        paint(Math.max(-34, Math.min(34, a)));
-
-        const now = performance.now();
-        if (now > lastT) {
-          vel = ((e.clientX - lastX) / (now - lastT)) * 0.55;
-        }
-        lastX = e.clientX;
-        lastT = now;
-      });
-
-      function release() {
-        if (!dragging) return;
-        dragging = false;
-        el.classList.remove('dragging');
-        if (reduceMotion) {
-          el.style.transform = '';
-          el.style.animation = '';
-          return;
-        }
-        step.last = 0;
-        raf = requestAnimationFrame(step);
-      }
-
-      el.addEventListener('pointerup', release);
-      el.addEventListener('pointercancel', release);
-      el.addEventListener('click', (e) => {
-        if (!moved) return;
-        e.preventDefault();
-        e.stopPropagation();
-        moved = false;
-      }, true);
-    }
-
-    window.attachSwings = function () {
-      document.querySelectorAll('.hg').forEach(attach);
-    };
-    window.attachSwings();
-  })();
 </script>
+@include('site.units.partials.swing-script')
 @endpush
 
 @section('content')
