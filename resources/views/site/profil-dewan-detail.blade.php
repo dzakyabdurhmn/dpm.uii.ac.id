@@ -31,48 +31,54 @@
   .ph-hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 1px, transparent 1px 26px); pointer-events: none; }
   .ph-hero .container { position: relative; }
   .ph-hero .crumb { margin-bottom: 28px; }
-  .ph-row { display: flex; align-items: center; gap: 32px; }
-  .ph-row .av { flex: none; width: 190px; height: 238px; border: 1px solid var(--b-btn); border-radius: 10px; box-shadow: var(--sh-md); }
+  .ph-row { display: flex; align-items: center; gap: 34px; }
+  .ph-row .av { flex: none; width: 190px; height: 238px; border: 1px solid rgba(212,188,140,.55); border-radius: 12px; box-shadow: 0 0 0 1px rgba(212,188,140,.18), var(--sh-md); }
   .ph-row .av b { font-size: 46px; }
-  .ph-t h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 10px; }
+  .ph-t h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -1.4px; line-height: 1.08; margin-bottom: 14px; }
   .ph-t p { font-size: 15px; color: var(--t-sub); line-height: 1.7; }
-  .ph-t .soc { margin-top: 18px; }
+  .ph-t .soc { margin-top: 20px; }
 
-  .dt-wrap { padding-top: 40px; } .dt-wrap .main { max-width: 900px; }
+  .dt-wrap { padding: 48px 0 72px; } .dt-wrap .main { max-width: 900px; }
 
-  .main > section { padding: 0 0 44px; margin-bottom: 44px; border-bottom: 1px solid var(--b-default); }
-  .main > section:last-of-type { border-bottom: 0; margin-bottom: 0; }
+  .main > section { margin-bottom: 48px; }
+  .main > section:last-of-type { margin-bottom: 0; }
 
-  .sh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
-  .sh h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.6px; }
+  .sh { margin-bottom: 18px; }
+  .sh h2 { font-size: clamp(23px, 2.6vw, 30px); letter-spacing: -.6px; }
 
-  .bio { max-width: 720px; font-size: 16px; line-height: 1.9; color: var(--t-body); }
+  .bio { max-width: 720px; font-size: 16px; line-height: 1.9; color: var(--t-body); margin-top: 4px; }
 
-  .empty { padding: 24px; border: 1px dashed var(--b-default); border-radius: 8px; text-align: center; font-size: 14px; color: var(--t-cap); }
+  .empty { padding: 24px; border: 1px dashed var(--b-default); border-radius: 10px; text-align: center; font-size: 14px; color: var(--t-cap); }
 
-  .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
-  .dl div { padding: 16px 20px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); }
-  .dl small { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--t-cap); }
-  .dl b { font-size: 15px; font-weight: 600; color: var(--white); }
-  .dl.idl { margin-top: 0; } .dl b.mono { font-variant-numeric: tabular-nums; letter-spacing: 1.5px; }
+  /* Kartu data dengan ikon di kiri */
+  .dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dl > div { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; background: var(--navy-card); }
+  .dl .di-ic { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; color: var(--t-sub); }
+  .dl .di-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .dl small { display: block; margin-bottom: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; color: var(--t-cap); }
+  .dl b { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
+  .dl b.mono { font-variant-numeric: tabular-nums; letter-spacing: 1.5px; }
+  .dl .dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: #4ade80; vertical-align: 1px; }
 
+  /* Daftar tugas bernomor */
   .tg { list-style: none; display: grid; gap: 10px; }
-  .tg li { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 18px 22px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); font-size: 15px; line-height: 1.75; color: var(--t-body); transition: border-color .2s, background .2s; }
+  .tg li { display: flex; align-items: flex-start; gap: 18px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; background: var(--navy-card); font-size: 15px; line-height: 1.7; color: var(--t-body); transition: border-color .2s, background .2s; }
   .tg li:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .tg li b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.42); }
+  .tg li b { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #2f6fd0; color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .4px; font-variant-numeric: tabular-nums; }
+  .tg li span { padding-top: 6px; }
 
   .ct { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .ct a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--b-default); border-radius: 8px; background: var(--navy-card); transition: border-color .2s, background .2s; }
+  .ct a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; background: var(--navy-card); transition: border-color .2s, background .2s; }
   .ct a:hover { border-color: var(--b-btn); background: var(--navy-hover); }
   .ct svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
-  .ct small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--t-cap); }
+  .ct small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 1.3px; text-transform: uppercase; color: var(--t-cap); }
   .ct b { font-size: 14.5px; font-weight: 600; color: var(--white); word-break: break-all; }
 
   @media (max-width: 720px) {
     .ph-row { flex-direction: column; align-items: flex-start; gap: 20px; }
     .ph-row .av { width: 140px; height: 176px; }
     .dl, .ct { grid-template-columns: 1fr; }
-    .tg li { padding: 16px; gap: 14px; }
+    .tg li { padding: 14px 16px; gap: 14px; }
   }
 </style>
 
@@ -126,24 +132,53 @@
     <div class="main">
       <section aria-labelledby="s1">
         <div class="sh"><h2 id="s1">Identitas</h2></div>
-        <div class="dl idl">
-          <div><small>Nama lengkap</small><b>{{ $profil->nama_lengkap }}</b></div>
-          <div><small>NIM</small><b class="mono">{{ $profil->nim }}</b></div>
-          <div><small>Fakultas</small><b>{{ $profil->fakultas }}</b></div>
-          <div><small>Program studi</small><b>{{ $profil->program_studi }}</b></div>
-          <div><small>Angkatan</small><b>{{ $profil->angkatan }}</b></div>
+        <div class="dl">
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c0-3.6 3.2-6.2 7.2-6.2s7.2 2.6 7.2 6.2"/></svg></span>
+            <div><small>Nama lengkap</small><b>{{ $profil->nama_lengkap }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><circle cx="8.5" cy="11" r="1.9"/><path d="M5.6 15.7c.4-1.4 1.5-2.2 2.9-2.2s2.5.8 2.9 2.2M14 9.5h4M14 13h4"/></svg></span>
+            <div><small>NIM</small><b class="mono">{{ $profil->nim }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.6"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></svg></span>
+            <div><small>Fakultas</small><b>{{ $profil->fakultas }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-4.8L22 9l-10 4.8L2 9z"/><path d="M6 11.2V15c0 1.6 2.7 3 6 3s6-1.4 6-3v-3.8M22 9v5.5"/></svg></span>
+            <div><small>Program studi</small><b>{{ $profil->program_studi }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><path d="M3 8.5l9-4 9 4-9 4-9-4z"/><path d="M6.5 10.6V15c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.4"/></svg></span>
+            <div><small>Angkatan</small><b>{{ $profil->angkatan }}</b></div>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="s1b">
         <div class="sh"><h2 id="s1b">Keanggotaan</h2></div>
-        <p class="bio">{{ $profil->nama_lengkap }} menjabat sebagai {{ $profil->jabatan }} Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia periode {{ $profil->periode }}.</p>
         <div class="dl">
-          <div><small>Jabatan</small><b>{{ $profil->jabatan }}</b></div>
-          <div><small>Unit kerja</small><b>{{ $profil->unit_kerja }}</b></div>
-          <div><small>Periode</small><b>{{ $profil->periode }}</b></div>
-          <div><small>Masa jabatan</small><b>{{ $profil->masa_jabatan }}</b></div>
-          <div><small>Status</small><b>{{ $profil->status }}</b></div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><path d="M3 7.5l4 4L12 5l5 6.5 4-4v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9z"/></svg></span>
+            <div><small>Jabatan</small><b>{{ $profil->jabatan }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2.8 19.5c0-3 2.8-5.2 6.2-5.2s6.2 2.2 6.2 5.2"/><path d="M16.5 5.4a3 3 0 0 1 0 5.2M20.8 19.5c0-2.3-1.5-4-3.8-4.6"/></svg></span>
+            <div><small>Unit kerja</small><b>{{ $profil->unit_kerja }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg></span>
+            <div><small>Periode</small><b>{{ $profil->periode }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div><small>Masa jabatan</small><b>{{ $profil->masa_jabatan }}</b></div>
+          </div>
+          <div>
+            <span class="di-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></span>
+            <div><small>Status</small><b>{{ $profil->status }}@if (strtolower((string) $profil->status) === 'aktif')<span class="dot" aria-hidden="true"></span>@endif</b></div>
+          </div>
         </div>
       </section>
 
