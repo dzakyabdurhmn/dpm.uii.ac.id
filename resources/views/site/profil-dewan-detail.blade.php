@@ -64,7 +64,7 @@
   .tg { list-style: none; display: grid; gap: 10px; }
   .tg li { display: flex; align-items: flex-start; gap: 18px; padding: 16px 20px; border: 1px solid rgba(255,255,255,.10); border-radius: 12px; background: var(--navy-card); font-size: 15px; line-height: 1.7; color: var(--t-body); transition: border-color .2s, background .2s; }
   .tg li:hover { border-color: var(--b-btn); background: var(--navy-hover); }
-  .tg li b { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: #2f6fd0; color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .4px; font-variant-numeric: tabular-nums; }
+  .tg li b { flex: none; width: 34px; text-align: center; color: transparent; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; line-height: 1.4; letter-spacing: -.5px; -webkit-text-stroke: 1px rgba(255,255,255,.4); }
   .tg li span { padding-top: 6px; }
 
   .ct { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
