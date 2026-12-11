@@ -17,7 +17,6 @@
 
         .hg { width: calc((100% - 80px) / 5); padding-top: 56px; position: relative; transform-origin: 50% 0; touch-action: pan-y; cursor: grab; animation: ub-ayun 1.4s ease-out both; }
         .hg.dragging { cursor: grabbing; }
-        .hg:hover { animation: ub-goyang 1.2s ease-in-out; }
         .hg::before { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 66px; background: repeating-linear-gradient(180deg, #4c97f0 0 10px, #1d5fb0 10px 20px); border-radius: 3px 3px 1px 1px; }
         .hg::after { content: ''; position: absolute; top: 50px; left: calc(50% - 17px); width: 34px; height: 18px; border-radius: 5px; background: linear-gradient(#d6e2f0, #63789a); z-index: 2; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
 
@@ -44,7 +43,6 @@
         .card-hint { margin-top: 26px; text-align: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
 
         @keyframes ub-ayun { 0% { opacity: 0; transform: rotate(7deg); } 30% { opacity: 1; transform: rotate(-4deg); } 55% { transform: rotate(2.5deg); } 78% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
-        @keyframes ub-goyang { 25% { transform: rotate(3deg); } 60% { transform: rotate(-2deg); } }
 
         @media (max-width: 1000px) { .hg { width: calc((100% - 40px) / 3); } }
         @media (max-width: 720px) {
@@ -55,7 +53,7 @@
             .hg { width: calc((100% - 12px) / 2); padding-top: 46px; }
             .un-name strong { font-size: 13px; }
         }
-        @media (prefers-reduced-motion: reduce) { .hg, .hg:hover { animation: none; } .hflip { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .hg { animation: none; } .hflip { transition: none; } }
     </style>
 
     <div class="units-page">

@@ -88,7 +88,6 @@
   .hg { width: calc((100% - 80px) / 5); padding-top: 56px; position: relative; transform-origin: 50% 0; animation: hb-ayun 1.6s ease-out both; animation-delay: calc(var(--i) * 90ms); touch-action: pan-y; cursor: grab; }
   .hg.dragging { cursor: grabbing; }
   .hg.kepala { width: min(100%, 320px); }
-  .hg:hover { animation: hb-goyang 1.2s ease-in-out; }
   .hg::before { content: ''; position: absolute; top: 0; left: calc(50% - 9px); width: 18px; height: 66px; background: repeating-linear-gradient(180deg, #4c97f0 0 10px, #1d5fb0 10px 20px); border-radius: 3px 3px 1px 1px; }
   .hg::after { content: ''; position: absolute; top: 50px; left: calc(50% - 17px); width: 34px; height: 18px; border-radius: 5px; background: linear-gradient(#d6e2f0, #63789a); z-index: 2; box-shadow: 0 3px 6px rgba(0,0,0,.35); }
   .hc { display: block; width: 100%; aspect-ratio: 5 / 8; background: none; border: 0; color: inherit; text-decoration: none; text-align: center; padding: 0; cursor: pointer; }
@@ -114,10 +113,9 @@
   .hdetail { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 14px; border: 1px solid var(--b-btn); border-radius: 8px; background: rgba(255,255,255,.05); font-size: 12px; font-weight: 600; color: var(--white); text-decoration: none; transition: background .2s, border-color .2s; }
   .hdetail:hover { background: var(--bg-hover); border-color: var(--b-btn-hover); }
   @keyframes hb-ayun { 0% { opacity: 0; transform: rotate(7deg); } 30% { opacity: 1; transform: rotate(-4deg); } 55% { transform: rotate(2.5deg); } 78% { transform: rotate(-1deg); } 100% { transform: rotate(0); } }
-  @keyframes hb-goyang { 25% { transform: rotate(3deg); } 60% { transform: rotate(-2deg); } }
   @media (max-width: 1000px) { .hg { width: calc((100% - 40px) / 3); } }
   @media (max-width: 720px) { .hb-row { gap: 12px; } .hg { width: calc((100% - 12px) / 2); } .hg.kepala { width: min(80%, 300px); } .hname strong { font-size: 13px; } }
-  @media (prefers-reduced-motion: reduce) { .hg, .hg:hover { animation: none; } .hflip { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .hg { animation: none; } .hflip { transition: none; } }
 
   .pdlg2 { margin: auto; width: min(520px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--b-btn); border-radius: 12px; background: var(--navy-card); color: var(--t-body); box-shadow: var(--sh-lg); }
   .pdlg2::backdrop { background: rgba(0,10,25,.72); backdrop-filter: blur(3px); }
@@ -261,7 +259,6 @@
 
     buildToc(d);
     observe();
-    if (window.attachSwings) window.attachSwings();
   }
 
   function buildToc(d) {
