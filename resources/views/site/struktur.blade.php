@@ -198,130 +198,263 @@
 <!-- ================= KELOMPOK LEMBAGA ================= -->
 <style>
   :where(.kl, .kl *) { margin: 0; padding: 0; box-sizing: border-box; }
-  :where(.kl) { --navy-footer:#001633; --navy-card:#001A3A; --navy-hover:#002451; --navy-active:#002A5A; --t-body:rgba(255,255,255,.85); --t-sub:rgba(255,255,255,.75); --t-cap:rgba(255,255,255,.62); --b-default:rgba(255,255,255,.1); --b-btn:rgba(255,255,255,.3); --b-btn-hover:rgba(255,255,255,.55); --bg-hover:rgba(255,255,255,.06); --font-heading:'Plus Jakarta Sans','Inter',sans-serif; font-family:'Inter',system-ui,sans-serif; line-height:1.7; }
-  :where(.kl .container) { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .kl { padding: 88px 0 104px; background: var(--navy-footer); border-top: 1px solid var(--b-default); }
-  .kl h2 { font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -1px; line-height: 1.15; color: #fff; margin-bottom: 10px; }
-  .kl-intro { color: var(--t-sub); max-width: 600px; }
-  .kl-fil { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 32px 0 20px; padding: 6px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 12px; }
-  .kl-fil button { padding: 8px 18px; font: 600 13.5px 'Inter', sans-serif; color: var(--t-cap); background: transparent; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-  .kl-fil button:hover { background: var(--bg-hover); color: #fff; }
-  .kl-fil button[aria-pressed="true"] { color: #fff; background: var(--navy-active); border-color: var(--b-btn); }
-  .kl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 20px; }
-  .kl-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding: 32px; background: var(--navy-card); border: 1px solid var(--b-default); border-radius: 12px; transition: background .2s, border-color .2s; }
-  .kl-card:hover { background: var(--navy-hover); border-color: var(--b-btn); }
-  .kl-head { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; }
-  .kl-ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--b-btn); border-radius: 10px; color: #fff; }
-  .kl-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .kl-card h3 { font-family: var(--font-heading); font-size: 22px; letter-spacing: -.4px; line-height: 1.25; color: #fff; }
-  .kl-sec { padding: 20px 0 4px; border-top: 1px solid var(--b-default); }
-  .kl-card h4 { margin-bottom: 12px; font-size: 13px; font-weight: 500; color: var(--t-cap); }
-  .kl-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; }
-  .kl-list li { padding: 9px 16px; border: 1px solid var(--b-default); border-radius: 8px; background: rgba(255,255,255,.05); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--t-body); }
-  /* animasi */
-  .kl-fil { position: relative; }
-  .kl-fil button { position: relative; z-index: 1; }
-  .kl-fil button[aria-pressed="true"] { background: transparent; border-color: transparent; }
-  .kl-pil { position: absolute; top: 0; left: 0; border-radius: 8px; background: var(--navy-active); border: 1px solid var(--b-btn); transition: transform .35s cubic-bezier(.3,.8,.3,1), width .35s cubic-bezier(.3,.8,.3,1); }
-  .kl-sec.fak h4, .kl-sec.fak li { animation: kl-masuk .35s ease-out both; }
-  .kl-sec.fak li { animation-delay: calc(var(--i) * 50ms + 60ms); }
-  @keyframes kl-masuk { from { opacity: 0; transform: translateY(8px); } }
-  .kl-card { transition: background .2s, border-color .2s, transform .2s; }
-  .kl-card:hover { transform: translateY(-4px); }
-  @media (prefers-reduced-motion: reduce) {
-    .kl-pil, .kl-card { transition: none; }
-    .kl-card:hover { transform: none; }
-    .kl-sec.fak h4, .kl-sec.fak li { animation: none; }
-  }
+  .kl { padding: 88px 0 104px; background: var(--navy-footer); border-top: 1px solid var(--b-default); color: var(--white); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+  .kl h2 { font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -1px; line-height: 1.15; color: var(--white); margin-bottom: 10px; }
+  .kl-sub { max-width: 640px; color: var(--t-sub); }
+
+  .kl-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0 40px; padding-bottom: 20px; border-bottom: 1px solid var(--b-default); }
+  .kl-tab { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--b-default); border-radius: 10px; background: var(--navy-card); }
+  .kl-tab button { padding: 8px 18px; border: 0; border-radius: 7px; background: transparent; font: 600 13px 'Inter', sans-serif; color: var(--t-cap); cursor: pointer; transition: background .2s, color .2s; }
+  .kl-tab button:hover { background: var(--bg-hover); color: var(--white); }
+  .kl-tab [aria-pressed="true"] { background: var(--navy-active); color: var(--white); }
+  #kl-cari { width: 280px; padding: 10px 16px; border: 1px solid var(--b-default); border-radius: 10px; background: var(--navy-card); color: var(--white); font: 400 13px 'Inter', sans-serif; }
+  #kl-cari::placeholder { color: var(--t-cap); }
+  #kl-cari:focus { outline: none; border-color: var(--b-btn-hover); }
+
+  .kl-level { margin-bottom: 56px; }
+  .kl-level:last-of-type { margin-bottom: 0; }
+  .kl-level > h3 { margin-bottom: 16px; font-family: var(--font-heading); font-size: 20px; letter-spacing: -.3px; color: var(--white); }
+  .kl-judul { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .kl-judul > h3 { margin: 0; }
+
+  .kl-kartu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .kl-baris { padding: 26px; border: 1px solid var(--b-default); border-radius: 12px; background: var(--navy-card); transition: border-color .2s, transform .2s; }
+  .kl-baris:hover { border-color: var(--b-btn); transform: translateY(-3px); }
+  .kl-baris h4 { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--b-default); font-family: var(--font-heading); font-size: 18px; letter-spacing: -.3px; color: var(--white); }
+  .kl-baris svg { flex: none; width: 42px; height: 42px; padding: 9px; border: 1px solid var(--b-btn); border-radius: 10px; fill: none; stroke: var(--white); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .kl-grup + .kl-grup { margin-top: 20px; }
+  .kl-grup h5 { margin-bottom: 10px; font-size: 11.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--t-cap); }
+  .kl-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kl-item { display: block; padding: 9px 14px; border: 1px solid var(--b-default); border-radius: 8px; background: rgba(255,255,255,.05); text-align: left; font: inherit; color: var(--t-body); transition: border-color .2s, background .2s; }
+  .kl button.kl-item { cursor: pointer; }
+  .kl button.kl-item:hover { border-color: var(--b-btn); }
+  .kl-item b { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--white); }
+  .kl-item span { display: none; margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--t-sub); }
+  .kl-item[aria-expanded="true"] { border-color: var(--b-btn-hover); background: var(--navy-hover); }
+  .kl-item[aria-expanded="true"] span { display: block; }
+  .kl-kosong { color: var(--t-cap); }
+
+  .kl-dd { position: relative; width: 360px; max-width: 100%; }
+  .kl-dd > button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border: 1px solid var(--b-btn); border-radius: 10px; background: var(--navy-card); color: var(--white); font: 600 13px 'Inter', sans-serif; text-align: left; cursor: pointer; }
+  .kl-dd > button:hover { border-color: var(--b-btn-hover); }
+  .kl-dd small { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--t-cap); white-space: nowrap; }
+  .kl-kode { flex: none; min-width: 46px; padding: 2px 6px; border: 1px solid var(--b-btn); border-radius: 5px; text-align: center; font-size: 11px; font-weight: 600; color: var(--t-sub); }
+  .kl-menu { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; width: 100%; max-height: 420px; overflow: auto; padding: 6px; border: 1px solid var(--b-btn); border-radius: 10px; background: var(--navy-card); box-shadow: var(--sh-lg); }
+  .kl-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 8px; border: 0; border-radius: 7px; background: transparent; color: var(--t-body); font: 400 13px 'Inter', sans-serif; text-align: left; cursor: pointer; }
+  .kl-menu button:hover, .kl-menu [aria-selected="true"] { background: var(--navy-active); color: var(--white); }
+  .kl-menu button small { margin-left: auto; font-size: 11px; color: var(--t-cap); white-space: nowrap; }
+  .kl[hidden], .kl [hidden] { display: none; }
+
   @media (max-width: 900px) {
-    .kl { padding: 56px 0 64px; }
-    .kl-cards { display: flex; flex-direction: column; gap: 14px; }
-    .kl-card { display: block; padding: 24px; }
-    .kl-fil { display: flex; }
+    .kl { padding: 60px 0 72px; }
+    .kl-kartu { grid-template-columns: 1fr; }
+    .kl-baris { padding: 20px; }
+  }
+  @media (max-width: 600px) {
+    .kl { padding: 52px 0 60px; }
+    .kl-tab { width: 100%; }
+    .kl-tab button { flex: 1; padding: 8px 6px; font-size: 12px; }
+    #kl-cari, .kl-dd { width: 100%; }
   }
 </style>
 <section class="kl" id="kelompok-lembaga">
   <div class="container">
     <h2>Kelompok Lembaga</h2>
-    <p class="kl-intro">Daftar lembaga di bawah naungan Keluarga Mahasiswa UII, di tingkat universitas dan fakultas.</p>
-    <div class="kl-fil" role="group" aria-label="Pilih fakultas" id="kl-fil"></div>
-    <div class="kl-cards" id="kl-isi" aria-live="polite"></div>
+    <p class="kl-sub">Daftar lembaga di bawah naungan Keluarga Mahasiswa UII, di tingkat universitas dan fakultas.</p>
+
+    <div class="kl-bar">
+      <div class="kl-tab" id="kl-tab" role="group" aria-label="Pilih tingkat lembaga">
+        <button type="button" data-v="semua" aria-pressed="true">Semua Tingkat</button>
+        <button type="button" data-v="univ" aria-pressed="false">Tingkat Universitas</button>
+        <button type="button" data-v="fak" aria-pressed="false">Tingkat Fakultas</button>
+      </div>
+      <input id="kl-cari" type="search" placeholder="Cari nama lembaga..." aria-label="Cari nama lembaga">
+    </div>
+
+    <div class="kl-level" id="kl-univ">
+      <h3>Tingkat Universitas</h3>
+      <div id="kl-u"></div>
+    </div>
+
+    <div class="kl-level" id="kl-fak">
+      <div class="kl-judul">
+        <h3>Tingkat Fakultas</h3>
+        <div class="kl-dd">
+          <button type="button" id="kl-pilih" aria-haspopup="listbox" aria-controls="kl-menu" aria-expanded="false"></button>
+          <div class="kl-menu" id="kl-menu" role="listbox" hidden></div>
+        </div>
+      </div>
+      <div id="kl-f"></div>
+    </div>
+
+    <p class="kl-kosong" id="kl-kosong" hidden>Tidak ada lembaga dengan nama itu.</p>
   </div>
 </section>
 <script>
 (function () {
-  /* ===== ISI DATA DI SINI. Tambahkan nama lembaga di dalam [ ], contoh: ['LEM FH', 'LDF ...'] ===== */
-  var fakultas = [
-    // kode, nama,                              eksekutif,  lembaga khusus
-    ['FH',    'Fakultas Hukum',
-      ['LEMBAGA EKSEKUTIF MAHASISWA FAKULTAS HUKUM UNIVERSITAS ISLAM INDONESIA'],
-      ['LEMBAGA PERS MAHASISWA KEADILAN FH UII'],
-      ['Komunitas Peradilan Semu LEM FH UII (KPS)', 'Forum Kajian dan Penulisan Hukum LEM FH UII (FKPH)', 'Student Association of International Law LEM FH UII (SAIL)', 'Sanggar Terpidana LEM FH UII', 'UKM Musik TM #158 LEM FH UII', 'UKM Futsal & Sepak Bola LEM FH UII', 'UKM Bola Basket LEM FH UII'],
-      ['Business Law Community LEM FH UII (BLC)', 'Criminal Law Discussion (CLD)', 'Study of Constitutional Law LEM FH UII (SCL)', 'Bankruptcy & Insolvency Legal Studies (BILS)', 'Administrative Legal Studies (ALS)'],
-      'DEWAN PERWAKILAN MAHASISWA FAKULTAS HUKUM UNIVERSITAS ISLAM INDONESIA'],
-    ['FBE',   'Fakultas Bisnis dan Ekonomika',         ['LEM FBE'],   ['Kopma Ekonomi', 'LPM Ekonomika']],
-    ['FISB',  'Fakultas Ilmu Sosial Budaya',           ['LEM FISB'],  []],
-    ['FK',    'Fakultas Kedokteran',                   ['LEM FK'],    []],
-    ['FTI',   'Fakultas Teknologi Industri',           ['LEM FTI'],   []],
-    ['FTSP',  'Fakultas Teknik Sipil dan Perencanaan', ['LEM FTSP'],  []],
-    ['FMIPA', 'Fakultas MIPA',                         ['LEM FMIPA'], []],
-    ['FIAI',  'Fakultas Ilmu Agama Islam',             ['LEM FIAI'],  []],
-    ['FP',    'Fakultas Psikologi',                    ['LEM FP'],    []]
-  ];
-  var universitas = {
-    legislatif: ['Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia (DPM UII)'],
-    eksekutif:  ['LEM UII', 'UKMK LDK Al-Fath'],   // tambahkan UKM lain di sini
-    khusus:     ['Mapala Unisi']
+  // Format: 'NAMA|Kepanjangan' (kepanjangan boleh dikosongkan).
+  var UNIV = {
+    legislatif: ['DPM UII|Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia'],
+    eksekutif: ['LEM UII|Lembaga Eksekutif Mahasiswa Universitas Islam Indonesia'],
+    khususUkm: ['LDK AL-FATH|Lembaga Dakwah Kampus Al-Fath'],
+    ukm: ['BASKET UII', 'BADMINTON UNISI', 'TAEKWONDO UII', 'UNISI MUSIC COMMUNITY', 'XAVIERA', 'UNISI SOFTBALL', 'UNISI PSHT UII'],
+    lk: ['MAPALA UNISI|Mahasiswa Pecinta Alam Universitas Islam Indonesia', 'LPM HIMMAH|Lembaga Pers Mahasiswa Himmah', 'MB UII|Marching Band Universitas Islam Indonesia', 'KOPMA UII|Koperasi Mahasiswa Universitas Islam Indonesia']
   };
 
-  function list(items) {
-    return items.length
-      ? '<ul class="kl-list">' + items.map(function (i, n) { return '<li style="--i:' + n + '">' + i + '</li>'; }).join('') + '</ul>'
+  var FAK = [
+    { k: 'FH', n: 'Fakultas Hukum',
+      ukm: ['UKM Musik TM #158 LEM FH UII', 'UKM Futsal & Sepak Bola LEM FH UII', 'UKM Bola Basket LEM FH UII'],
+      studi: [
+        'KPS|Komunitas Peradilan Semu LEM FH UII',
+        'FKPH|Forum Kajian dan Penulisan Hukum LEM FH UII',
+        'SAIL|Student Association of International Law LEM FH UII',
+        'Sanggar Terpidana|Sanggar Terpidana LEM FH UII',
+        'BLC|Business Law Community LEM FH UII',
+        'CLD|Criminal Law Discussion',
+        'SCL|Study of Constitutional Law LEM FH UII',
+        'BILS|Bankruptcy & Insolvency Legal Studies',
+        'ALS|Administrative Legal Studies'
+      ],
+      lk: ['LPM KEADILAN|Lembaga Pers Mahasiswa Keadilan FH UII'] },
+    { k: 'FBE', n: 'Fakultas Bisnis dan Ekonomika',
+      lk: ['KOPMA EKONOMI|Koperasi Mahasiswa Ekonomi', 'LPM EKONOMIKA|Lembaga Pers Mahasiswa Ekonomika'] },
+    { k: 'FISB', n: 'Fakultas Ilmu Sosial dan Budaya' },
+    { k: 'FK', n: 'Fakultas Kedokteran' },
+    { k: 'FTI', n: 'Fakultas Teknologi Industri',
+      hmj: [
+        'HMTI|Himpunan Mahasiswa Teknik Industri',
+        'HMTK|Himpunan Mahasiswa Teknik Kimia',
+        'HMTE|Himpunan Mahasiswa Teknik Elektro',
+        'HMTM|Himpunan Mahasiswa Teknik Mesin',
+        'HMTF|Himpunan Mahasiswa Teknik Informatika'
+      ],
+      khususUkm: ['LDF ULUL ALBAB|Lembaga Dakwah Fakultas Ulul Albab FTI UII'],
+      ukm: ['KOMUNITAS ROBOTIKA FTI', 'FTI UNITED FC', 'STUDIO SENI FTI'],
+      lk: ['LPM PROFESI|Lembaga Pers Mahasiswa Profesi FTI UII', 'KPUM FTI UII|Komisi Pemilihan Umum Mahasiswa FTI UII', 'MAPALA UNISI FTI|Mahasiswa Pecinta Alam Unisi FTI UII'] },
+    { k: 'FTSP', n: 'Fakultas Teknik Sipil dan Perencanaan' },
+    { k: 'FMIPA', n: 'Fakultas Matematika dan Ilmu Pengetahuan Alam' },
+    { k: 'FIAI', n: 'Fakultas Ilmu Agama Islam' },
+    { k: 'FP', n: 'Fakultas Psikologi' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cari = $('kl-cari'), menu = $('kl-menu'), pilih = $('kl-pilih');
+  var aktif = 0, mode = 'semua';
+
+  function cocok(teks) {
+    return teks.toLowerCase().indexOf(cari.value.trim().toLowerCase()) > -1;
+  }
+
+  function item(teks) {
+    var p = teks.split('|');
+    return p[1]
+      ? '<button type="button" class="kl-item" aria-expanded="false" title="' + p[1] + '"><b>' + p[0] + '</b><span>' + p[1] + '</span></button>'
+      : '<div class="kl-item"><b>' + p[0] + '</b></div>';
+  }
+
+  function grup(judul, arr) {
+    var hasil = (arr || []).filter(cocok);
+    return hasil.length
+      ? '<div class="kl-grup">' + (judul ? '<h5>' + judul + '</h5>' : '') + '<div class="kl-grid">' + hasil.map(item).join('') + '</div></div>'
       : '';
   }
-  var kelompok = [
-    ['Legislatif', 'Dewan perwakilan mahasiswa', 'M12 3v18M5 21h14M5 7h14M5 7l-3 8a3.5 3.5 0 0 0 6 0zM19 7l-3 8a3.5 3.5 0 0 0 6 0z',
-      ['DPM UII'], function (f) { return f[6] ? [f[6]] : ['DPM ' + f[0]]; }],
-    ['Eksekutif', 'LEM, UKM, dan himpunan', 'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z',
-      universitas.eksekutif, function (f) { return f[2]; }],
-    ['Lembaga Khusus', 'Berkoordinasi dengan DPM', 'M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4M18 2.500a2.500 2.500 0 1 0 .01 0M6 9.500a2.500 2.500 0 1 0 .01 0M18 16.500a2.500 2.500 0 1 0 .01 0',
-      universitas.khusus, function (f) { return f[3]; }],
-    ['UKMF', 'Unit Kegiatan Mahasiswa Fakultas', 'M4 4v6a8 8 0 0 0 16 0V4M12 20H8M12 12a4 4 0 0 0 4-4V3M4 3h16',
-      [], function (f) { return f[4] || []; }],
-    ['Kelompok Studi', 'Komunitas ilmiah mahasiswa', 'M2 3h7a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H2zM22 3h-7a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h7z',
-      [], function (f) { return f[5] || []; }]
-  ];
-  var fil = document.getElementById('kl-fil'), isi = document.getElementById('kl-isi');
-  var aktif = 0, pil = document.createElement('span');
-  pil.className = 'kl-pil'; pil.setAttribute('aria-hidden', 'true'); fil.appendChild(pil);
-  function geser() {
-    var t = fil.querySelectorAll('button')[aktif];
-    pil.style.width = t.offsetWidth + 'px'; pil.style.height = t.offsetHeight + 'px';
-    pil.style.transform = 'translate(' + t.offsetLeft + 'px,' + t.offsetTop + 'px)';
+
+  function kartu(judul, ikon, isi) {
+    return isi
+      ? '<article class="kl-baris"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ikon + '"/></svg>' + judul + '</h4><div>' + isi + '</div></article>'
+      : '';
   }
-  window.addEventListener('resize', geser);
-  if (document.fonts) document.fonts.ready.then(geser);
-  function pilih(n) {
-    var f = fakultas[n];
-    aktif = n;
-    Array.prototype.forEach.call(fil.querySelectorAll('button'), function (t, i) { t.setAttribute('aria-pressed', i === n); });
-    geser();
-    isi.innerHTML = kelompok.map(function (k, kx) {
-      var isExtra = kx > 2;   // kartu UKMF & Kelompok Studi hanya untuk fakultas yang berisi
-      if (isExtra && !(k[4](f) || []).length) return '';
-      return '<article class="kl-card"><div class="kl-head"><span class="kl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + k[2] + '"></path></svg></span><h3>' + k[0] +
-        '</h3></div>' +
-        (k[3].length ? '<div class="kl-sec"><h4>Universitas</h4>' + list(k[3]) + '</div>' : '') +
-        ((k[4](f) || []).length ? '<div class="kl-sec fak"><h4>' + f[1] + '</h4>' + list(k[4](f)) + '</div>' : '') + '</article>';
+
+  function tiga(dpm, lem, eks, lk) {
+    var isi = kartu('Lembaga Legislatif', 'M12 3v18M6 21h12M4 7h16M4 7l-2 7h5zM20 7l-3 7h5z', grup('', [dpm])) +
+      kartu('Lembaga Eksekutif', 'M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10 12 3l10 7z', grup('', [lem]) + eks) +
+      kartu('Lembaga Khusus', 'M8 11l8-4M8 13l8 4M18 3a2.5 2.5 0 1 0 .1 0M6 9.5a2.5 2.5 0 1 0 .1 0M18 16a2.5 2.5 0 1 0 .1 0', grup('', lk));
+    return isi ? '<div class="kl-kartu">' + isi + '</div>' : '';
+  }
+
+  function semuaFak(f) {
+    return ['DPM ' + f.k + '|Dewan Permusyawaratan Mahasiswa ' + f.n, 'LEM ' + f.k + '|Lembaga Eksekutif Mahasiswa ' + f.n]
+      .concat(f.hmj || [], f.khususUkm || [], f.ukm || [], f.studi || [], f.lk || []);
+  }
+
+  function render() {
+    if (cari.value.trim() && !semuaFak(FAK[aktif]).some(cocok)) {
+      var i = FAK.findIndex(function (f) { return semuaFak(f).some(cocok); });
+      if (i > -1) {
+        aktif = i;
+      }
+    }
+
+    var f = FAK[aktif];
+    var u = tiga(
+      'DPM UII|Dewan Permusyawaratan Mahasiswa Universitas Islam Indonesia',
+      'LEM UII|Lembaga Eksekutif Mahasiswa Universitas Islam Indonesia',
+      grup('Unit Kegiatan Mahasiswa Khusus', UNIV.khususUkm) + grup('Unit Kegiatan Mahasiswa', UNIV.ukm),
+      UNIV.lk
+    );
+    var k = tiga(
+      'DPM ' + f.k + '|Dewan Permusyawaratan Mahasiswa ' + f.n,
+      'LEM ' + f.k + '|Lembaga Eksekutif Mahasiswa ' + f.n,
+      grup('Himpunan Mahasiswa Jurusan', f.hmj) +
+        grup('Unit Kegiatan Mahasiswa Khusus', f.khususUkm) +
+        grup('Unit Kegiatan Mahasiswa', f.ukm) +
+        grup('Kelompok Studi', f.studi),
+      f.lk
+    );
+
+    $('kl-u').innerHTML = u;
+    $('kl-f').innerHTML = k;
+
+    function label(x) {
+      return '<span class="kl-kode">' + x.k + '</span><span>' + x.n + '</span>';
+    }
+
+    pilih.innerHTML = label(f) + '<small>' + semuaFak(f).length + ' lembaga ▾</small>';
+    menu.innerHTML = FAK.map(function (x, n) {
+      return '<button type="button" role="option" aria-selected="' + (n === aktif) + '" data-i="' + n + '">' + label(x) + '<small>' + semuaFak(x).length + ' item</small></button>';
     }).join('');
+
+    var tampilUniv = mode !== 'fak' && !!u;
+    var tampilFak = mode !== 'univ' && !!k;
+    $('kl-univ').hidden = !tampilUniv;
+    $('kl-fak').hidden = !tampilFak;
+    $('kl-kosong').hidden = tampilUniv || tampilFak;
   }
-  fakultas.forEach(function (f, n) {
-    var t = document.createElement('button');
-    t.type = 'button'; t.textContent = f[0]; t.title = f[1];
-    t.onclick = function () { pilih(n); };
-    fil.appendChild(t);
+
+  function buka(terbuka) {
+    menu.hidden = !terbuka;
+    pilih.setAttribute('aria-expanded', terbuka);
+  }
+
+  pilih.addEventListener('click', function (e) { e.stopPropagation(); buka(menu.hidden); });
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) {
+      aktif = Number(b.dataset.i);
+      cari.value = '';
+      buka(false);
+      render();
+    }
   });
-  pilih(0);
+  document.addEventListener('click', function () { buka(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') buka(false); });
+
+  $('kl-tab').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) { return; }
+    mode = b.dataset.v;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+
+  document.querySelector('.kl').addEventListener('click', function (e) {
+    var c = e.target.closest('button.kl-item');
+    if (c) { c.setAttribute('aria-expanded', c.getAttribute('aria-expanded') !== 'true'); }
+  });
+
+  cari.addEventListener('input', render);
+  render();
 })();
 </script>
 
