@@ -68,6 +68,7 @@ class ProfilDewan extends Model
 
     public function url(): string
     {
-        return route('profil-dewan.detail', $this->nim);
+        // NIM kosong (arsip lama) memakai id agar kartu tetap bisa diklik ke detail.
+        return route('profil-dewan.detail', $this->nim ?: $this->id);
     }
 }

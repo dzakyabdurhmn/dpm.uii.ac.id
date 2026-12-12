@@ -153,4 +153,26 @@ class ProfilDewanTest extends TestCase
             ->assertSee('Tugas pertama untuk uji.')
             ->assertSee('Tugas kedua untuk uji.');
     }
+
+    public function test_archived_profil_without_nim_is_clickable_and_opens_by_id(): void
+    {
+        $arsip = Period::query()->where('is_active', false)->firstOrFail();
+
+        $profil = ProfilDewan::query()->create([
+            'nama_lengkap' => 'Anggota Arsip Tanpa NIM',
+            'nim' => null,
+            'jabatan' => 'Anggota Komisi I',
+            'periode' => $arsip->name,
+            'status' => 'Selesai',
+        ]);
+
+        // Kartu periode lama harus berupa link detail (fallback id), bukan div statis.
+        $this->get(route('profil-dewan.index', ['periode' => $arsip->name]))
+            ->assertOk()
+            ->assertSee(route('profil-dewan.detail', $profil->id), false);
+
+        $this->get(route('profil-dewan.detail', $profil->id))
+            ->assertOk()
+            ->assertSee('Anggota Arsip Tanpa NIM');
+    }
 }

@@ -75,7 +75,7 @@ Route::get('/tentang/{section}', [AboutController::class, 'show'])
 Route::get('/laporan-kinerja', [LaporanKinerjaController::class, 'index'])->name('laporan-kinerja.index');
 
 Route::get('/profil-dewan', [ProfilDewanController::class, 'index'])->name('profil-dewan.index');
-Route::get('/profil-dewan/{nim}', [ProfilDewanController::class, 'show'])->name('profil-dewan.detail');
+Route::get('/profil-dewan/{identifier}', [ProfilDewanController::class, 'show'])->name('profil-dewan.detail');
 
 Route::get('/alat-kelengkapan', [UnitController::class, 'index'])->name('units.index');
 Route::get('/unit/{unit:slug}', [UnitController::class, 'show'])->name('units.show');

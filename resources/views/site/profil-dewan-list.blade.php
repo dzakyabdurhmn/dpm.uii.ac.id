@@ -274,24 +274,34 @@
       }
 
       // Geser bebas tanpa tombol: drag mouse / swipe jari.
-      let dragging = false, startX = 0, startIdx = 0;
+      // Pointer capture baru diambil setelah gerak melewati ambang klik,
+      // agar klik mouse biasa pada kartu (link detail) tidak tertelan
+      // capture — di PC capture sejak pointerdown membuat event click
+      // tidak lagi sampai ke <a> di dalam kartu.
+      let dragging = false, startX = 0, startIdx = 0, captured = false, moved = false;
       rail.style.touchAction = 'pan-y';
 
       rail.addEventListener('pointerdown', (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         if (maxIndex(rail.clientWidth) === 0) return;
         dragging = true;
+        captured = false;
+        moved = false;
         startX = e.clientX;
         startIdx = idx;
         track.classList.add('dragging');
-        track.setPointerCapture(e.pointerId);
       });
 
       rail.addEventListener('pointermove', (e) => {
         if (!dragging) return;
+        const delta = e.clientX - startX;
+        if (!moved && Math.abs(delta) > 4) moved = true;
+        if (moved && !captured) {
+          try { track.setPointerCapture(e.pointerId); captured = true; } catch (_) {}
+        }
+        if (!moved) return;
         const railW = rail.clientWidth;
         const s = stops();
-        const delta = e.clientX - startX;
         const raw = (startIdx * (cardWidth(railW) + GAP)) - delta;
         const clamp = Math.max(s[0], Math.min(s[s.length - 1], raw));
         track.style.transform = `translateX(-${clamp}px)`;
@@ -300,6 +310,9 @@
       function endDrag(e) {
         if (!dragging) return;
         dragging = false;
+        const wasMoved = moved;
+        moved = false;
+        captured = false;
         track.classList.remove('dragging');
         const railW = rail.clientWidth;
         const s = stops();
@@ -318,10 +331,18 @@
         idx = Math.max(0, Math.min(max, ti));
         render(max);
         buildDots(max);
+        // Drag sungguhan: jangan sampai lepas mouse membuka detail kartu.
+        if (wasMoved) {
+          const suppress = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+          document.addEventListener('click', suppress, { capture: true, once: true });
+          setTimeout(() => document.removeEventListener('click', suppress, { capture: true }), 350);
+        }
       }
       rail.addEventListener('pointerup', endDrag);
       rail.addEventListener('pointercancel', endDrag);
       rail.addEventListener('pointerleave', endDrag);
+      // Drag mouse di PC tidak boleh berubah jadi drag gambar/teks bawaan browser.
+      track.addEventListener('dragstart', (e) => e.preventDefault());
 
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(() => measure()).observe(rail);

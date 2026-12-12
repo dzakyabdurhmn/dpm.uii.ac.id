@@ -57,9 +57,11 @@ class ProfilDewanController extends Controller
     /**
      * Detail profil Dewan per individu.
      */
-    public function show($nim): View
+    public function show(string $identifier): View
     {
-        $profil = ProfilDewan::where('nim', $nim)->first()
+        // Arsip periode lama belum punya NIM; kartu mereka memakai id sebagai alamat detail.
+        $profil = ProfilDewan::where('nim', $identifier)->first()
+            ?? (ctype_digit($identifier) ? ProfilDewan::find($identifier) : null)
             ?? abort(404, 'Profil Dewan tidak ditemukan.');
 
         return view('site.profil-dewan-detail', compact('profil'));
