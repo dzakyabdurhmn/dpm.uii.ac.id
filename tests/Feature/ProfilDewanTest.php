@@ -135,6 +135,66 @@ class ProfilDewanTest extends TestCase
             ->assertDontSee('id="komisi-2"', false);
     }
 
+    public function test_pimpinan_dan_anggota_diurutkan_sesuai_jabatan_dan_nomor_komisi(): void
+    {
+        $active = Period::query()->where('is_active', true)->firstOrFail();
+
+        // Sengaja dibuat acak: urutan tampil harus mengikuti jabatan dan
+        // nomor komisi/wakil, bukan urutan data masuk atau nama saja.
+        // Nomor Arab dan Romawi sama-sama berlaku, dan komisi boleh lebih dari 4.
+        $data = [
+            ['Intan Ketua Komisi Empat', 'Ketua Komisi IV'],
+            ['Dedi Wakil Dua Uji', 'Wakil Ketua Umum 2'],
+            ['Made Anggota Tiga', 'Anggota Komisi III'],
+            ['Bima Ketua Umum Uji', 'Ketua Umum'],
+            ['Fajar Ketua Komisi Satu', 'Ketua Komisi I'],
+            ['Citra Wakil Satu Uji', 'Wakil Ketua Umum 1'],
+            ['Kiki Anggota Satu', 'Anggota Komisi I'],
+            ['Joko Ketua Komisi Lima', 'Ketua Komisi 5'],
+            ['Eka Wakil Tiga Uji', 'Wakil Ketua Umum III'],
+            ['Lala Anggota Dua', 'Anggota Komisi 2'],
+            ['Gita Ketua Komisi Dua', 'Ketua Komisi II'],
+            ['Aldi Anggota Satu', 'Anggota Komisi I'],
+            ['Hadi Ketua Komisi Tiga', 'Ketua Komisi III'],
+            ['Omar Anggota Sepuluh', 'Anggota Komisi 10'],
+            ['Ayu Wakil Umum Uji', 'Wakil Ketua Umum'],
+            ['Nina Anggota Lima', 'Anggota Komisi V'],
+        ];
+
+        foreach ($data as $i => [$nama, $jabatan]) {
+            ProfilDewan::query()->create([
+                'nama_lengkap' => $nama,
+                'nim' => '77777'.str_pad((string) ($i + 1), 3, '0', STR_PAD_LEFT),
+                'jabatan' => $jabatan,
+                'periode' => $active->name,
+                'status' => 'Aktif',
+            ]);
+        }
+
+        // Pimpinan: Ketua Umum, Wakil Ketua Umum (biasa, 1, 2, 3), Ketua Komisi 1-5.
+        // Anggota: per nomor komisi (1, 2, 3, 5, 10), di dalam komisi yang sama urut nama.
+        $this->get(route('profil-dewan.index'))
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Bima Ketua Umum Uji',
+                'Ayu Wakil Umum Uji',
+                'Citra Wakil Satu Uji',
+                'Dedi Wakil Dua Uji',
+                'Eka Wakil Tiga Uji',
+                'Fajar Ketua Komisi Satu',
+                'Gita Ketua Komisi Dua',
+                'Hadi Ketua Komisi Tiga',
+                'Intan Ketua Komisi Empat',
+                'Joko Ketua Komisi Lima',
+                'Aldi Anggota Satu',
+                'Kiki Anggota Satu',
+                'Lala Anggota Dua',
+                'Made Anggota Tiga',
+                'Nina Anggota Lima',
+                'Omar Anggota Sepuluh',
+            ]);
+    }
+
     public function test_profil_dewan_detail_lists_every_task_from_the_database(): void
     {
         $active = Period::query()->where('is_active', true)->firstOrFail();
