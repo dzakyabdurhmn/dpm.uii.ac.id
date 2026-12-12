@@ -132,6 +132,10 @@
     min-height: 320px;
 }
 
+.editor-justify .ql-editor {
+    text-align: justify;
+}
+
 .ql-editor.ql-blank::before {
     color: var(--color-slate-400);
     font-style: normal;

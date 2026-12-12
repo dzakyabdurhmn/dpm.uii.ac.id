@@ -59,7 +59,7 @@
             <div>
                 <label for="body" class="block text-xs font-medium text-slate-600">Isi berita</label>
                 <textarea id="body" name="body" data-rich-editor rows="14" placeholder="Tulis isi berita…"
-                          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ old('body', $post->body) }}</textarea>
+                          class="editor-justify mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">{{ old('body', $post->body) }}</textarea>
             </div>
         </div>
 

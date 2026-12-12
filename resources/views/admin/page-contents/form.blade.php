@@ -18,7 +18,7 @@
     <div class="rounded-2xl border border-slate-200 bg-white p-5">
         <label for="body" class="block text-sm font-medium text-slate-700">Isi halaman</label>
         <p class="mt-1 text-xs text-slate-500">
-            Editor WYSIWYG — mendukung heading, bold, italic, list, blockquote, link, dan gambar.
+            Editor WYSIWYG — mendukung heading, bold, italic, list, blockquote, link, gambar, dan dokumen.
         </p>
 
         <textarea id="body" name="body" data-rich-editor rows="16"

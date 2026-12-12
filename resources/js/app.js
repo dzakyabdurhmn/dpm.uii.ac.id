@@ -50,7 +50,7 @@ const editorToolbar = [
 
 document.querySelectorAll('textarea[data-rich-editor]').forEach((textarea) => {
     const holder = document.createElement('div');
-    holder.className = 'bg-white';
+    holder.className = 'bg-white' + (textarea.classList.contains('editor-justify') ? ' editor-justify' : '');
     textarea.insertAdjacentElement('afterend', holder);
     textarea.classList.add('hidden');
 
@@ -80,6 +80,41 @@ document.querySelectorAll('textarea[data-rich-editor]').forEach((textarea) => {
             },
         },
     });
+
+    const toolbarContainer = quill.getModule('toolbar')?.container;
+    const imageButton = toolbarContainer?.querySelector('.ql-image');
+
+    if (imageButton) {
+        const documentButton = document.createElement('button');
+        documentButton.type = 'button';
+        documentButton.className = 'ql-document';
+        documentButton.title = 'Sisipkan dokumen';
+        documentButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>';
+        documentButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            const range = quill.getSelection(true);
+            if (!range) return;
+            filePicker({
+                accept: '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip',
+                onPick: async (file) => {
+                    try {
+                        const media = await uploadFile(file);
+                        quill.insertText(range.index, media.name, { link: media.url }, 'user');
+                        quill.root.querySelectorAll('a').forEach((anchor) => {
+                            if (anchor.getAttribute('href') === media.url) {
+                                anchor.target = '_blank';
+                                anchor.rel = 'noopener';
+                            }
+                        });
+                        quill.setSelection(range.index + media.name.length);
+                    } catch (error) {
+                        window.alert(error.message);
+                    }
+                },
+            });
+        });
+        imageButton.parentElement.appendChild(documentButton);
+    }
 
     if (textarea.value) {
         quill.clipboard.dangerouslyPasteHTML(textarea.value);
