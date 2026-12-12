@@ -39,11 +39,11 @@
                 <div class="doc-gallery-head">
                     <div>
                         <p class="doc-eyebrow">Album Media</p>
-                        <h2>Semua foto &amp; video kegiatan</h2>
+                        <h2>Semua konten kegiatan</h2>
                     </div>
 
                     @if ($photoCount > 0)
-                        <span class="doc-gallery-total">{{ $photoCount }} media</span>
+                        <span class="doc-gallery-total">{{ $photoCount }} konten</span>
                     @endif
                 </div>
 
@@ -51,21 +51,31 @@
                     <div class="doc-gallery-grid" data-drive-gallery>
                         @foreach ($photos as $photo)
                             @php($isVideo = $photo['type'] === 'video')
+                            @php($isFile = $photo['type'] === 'file')
                             <a href="{{ $photo['url'] }}"
-                               class="doc-photo{{ $isVideo ? ' doc-photo-video' : '' }}"
+                               class="doc-photo{{ $isVideo ? ' doc-photo-video' : '' }}{{ $isFile ? ' doc-photo-file' : '' }}"
                                title="{{ $photo['title'] }}"
-                               aria-label="{{ $isVideo ? 'Putar video' : 'Perbesar foto' }}: {{ $photo['title'] }}"
+                               aria-label="{{ $isFile ? 'Buka berkas' : ($isVideo ? 'Putar video' : 'Perbesar foto') }}: {{ $photo['title'] }}"
                                target="_blank"
                                rel="noopener noreferrer"
-                               data-gallery-item
-                               data-type="{{ $photo['type'] }}"
-                               data-file-id="{{ $photo['id'] }}"
-                               data-full="{{ $photo['full'] }}"
-                               data-title="{{ $photo['title'] }}">
+                               @unless ($isFile)
+                                   data-gallery-item
+                                   data-type="{{ $photo['type'] }}"
+                                   data-file-id="{{ $photo['id'] }}"
+                                   data-full="{{ $photo['full'] }}"
+                                   data-title="{{ $photo['title'] }}"
+                               @endunless>
+                                @if ($isFile)
+                                    <span class="doc-photo-file-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+                                    </span>
+                                @endif
+
                                 <img src="{{ $photo['thumbnail'] }}"
                                      alt="{{ $photo['title'] }}"
                                      loading="lazy"
-                                     decoding="async">
+                                     decoding="async"
+                                     @if ($isFile) onerror="this.style.display='none'" @endif>
 
                                 @if ($isVideo)
                                     <span class="doc-photo-badge">Video</span>
@@ -76,13 +86,20 @@
                                     </span>
                                 @endif
 
+                                @if ($isFile)
+                                    <span class="doc-photo-badge">Berkas</span>
+                                @endif
+
                                 <span class="doc-photo-shade" aria-hidden="true"></span>
                                 <span class="doc-photo-hint">
-                                    @if ($isVideo)
-                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                    @if ($isFile)
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14L21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+                                        Buka berkas
+                                    @elseif ($isVideo)
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg>
                                         Putar video
                                     @else
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
                                         Perbesar
                                     @endif
                                 </span>
@@ -124,7 +141,7 @@
                         <h2>Album belum bisa ditampilkan</h2>
                         <p>
                             Pastikan folder Google Drive sudah dibagikan sebagai
-                            <strong>“Siapa saja yang memiliki link”</strong> dan berisi foto atau video.
+                            <strong>“Siapa saja yang memiliki link”</strong> dan berisi konten.
                             Jika sudah, coba muat ulang halaman beberapa saat lagi.
                         </p>
                     </div>

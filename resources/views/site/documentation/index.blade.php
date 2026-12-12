@@ -15,7 +15,7 @@
                 <h1>Dokumentasi Kegiatan</h1>
                 <p class="doc-hero-copy">
                     Kumpulan foto dan dokumentasi kegiatan Dewan Permusyawaratan Mahasiswa UII.
-                    Pilih kegiatan untuk melihat seluruh foto pada album Google Drive-nya.
+                    Pilih kegiatan untuk melihat seluruh konten pada album Google Drive-nya.
                 </p>
             </div>
         </section>

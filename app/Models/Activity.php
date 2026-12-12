@@ -94,8 +94,10 @@ class Activity extends Model
     }
 
     /**
-     * Foto dan video dari album Google Drive, diambil langsung dari folder
-     * publik agar galeri dapat ditampilkan dengan tampilan situs sendiri.
+     * Seluruh isi album Google Drive, diambil langsung dari folder publik
+     * agar galeri dapat ditampilkan dengan tampilan situs sendiri. Isi
+     * subfolder di dalamnya ikut dimuat dan menyatu di galeri yang sama,
+     * begitu juga berkas selain foto/video.
      *
      * @return array<int, array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}>
      */
@@ -108,46 +110,25 @@ class Activity extends Model
         }
 
         if (! $this->drive_is_folder) {
-            return [self::makeDrivePhoto($driveId, $this->title)];
+            $type = self::driveMediaType($this->title) ?? 'image';
+
+            return [self::makeDrivePhoto($driveId, $this->title, $type)];
         }
 
-        $cacheKey = 'activity-drive-photos:v2:'.$driveId;
+        $cacheKey = 'activity-drive-photos:v3:'.$driveId;
         $cached = Cache::get($cacheKey);
 
         if (is_array($cached)) {
             return $cached;
         }
 
-        try {
-            $response = Http::accept('text/html')
-                ->withUserAgent('DPM UII Documentation Gallery')
-                ->timeout(10)
-                ->retry(2, 250)
-                ->get('https://drive.google.com/embeddedfolderview', ['id' => $driveId]);
-        } catch (Throwable $exception) {
-            Log::warning('Gagal mengambil media album Google Drive.', [
-                'drive_id' => $driveId,
-                'error' => $exception->getMessage(),
-            ]);
-
-            return [];
-        }
-
-        if (! $response->successful()) {
-            Log::warning('Google Drive mengembalikan status tidak sukses.', [
-                'drive_id' => $driveId,
-                'status' => $response->status(),
-            ]);
-
-            return [];
-        }
-
-        $photos = self::parseDriveFolderPhotos($response->body());
+        $visited = [];
+        $seenFiles = [];
+        $photos = self::collectDriveFolderPhotos($driveId, $visited, $seenFiles, 0);
 
         if ($photos === []) {
-            Log::warning('Halaman folder Google Drive tidak berisi media yang dapat dibaca.', [
+            Log::warning('Halaman folder Google Drive tidak berisi konten yang dapat dibaca.', [
                 'drive_id' => $driveId,
-                'length' => strlen($response->body()),
             ]);
         }
 
@@ -158,14 +139,93 @@ class Activity extends Model
         return $photos;
     }
 
+    private const DRIVE_MAX_FOLDER_DEPTH = 10;
+
+    /**
+     * Isi satu folder beserta seluruh subfolder di dalamnya, diratakan
+     * menjadi satu daftar sesuai urutan tampil di Google Drive.
+     *
+     * @param  array<string, bool>  $visited  Folder yang sudah dikunjungi, pelindung siklus antar-folder.
+     * @param  array<string, bool>  $seenFiles  Berkas yang sudah masuk, pelindung duplikat.
+     * @return array<int, array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}>
+     */
+    private static function collectDriveFolderPhotos(string $folderId, array &$visited, array &$seenFiles, int $depth): array
+    {
+        if (isset($visited[$folderId]) || $depth > self::DRIVE_MAX_FOLDER_DEPTH) {
+            return [];
+        }
+
+        $visited[$folderId] = true;
+
+        $html = self::fetchDriveFolderHtml($folderId);
+
+        if ($html === null) {
+            return [];
+        }
+
+        $photos = [];
+
+        foreach (self::parseDriveFolderEntries($html) as $entry) {
+            if ($entry['kind'] === 'folder') {
+                $photos = array_merge(
+                    $photos,
+                    self::collectDriveFolderPhotos($entry['id'], $visited, $seenFiles, $depth + 1),
+                );
+
+                continue;
+            }
+
+            if (isset($seenFiles[$entry['id']])) {
+                continue;
+            }
+
+            $seenFiles[$entry['id']] = true;
+            $photos[] = self::makeDrivePhoto($entry['id'], $entry['title'], $entry['type']);
+        }
+
+        return $photos;
+    }
+
+    private static function fetchDriveFolderHtml(string $folderId): ?string
+    {
+        try {
+            $response = Http::accept('text/html')
+                ->withUserAgent('DPM UII Documentation Gallery')
+                ->timeout(10)
+                ->retry(2, 250)
+                ->get('https://drive.google.com/embeddedfolderview', ['id' => $folderId]);
+        } catch (Throwable $exception) {
+            Log::warning('Gagal mengambil media album Google Drive.', [
+                'drive_id' => $folderId,
+                'error' => $exception->getMessage(),
+            ]);
+
+            return null;
+        }
+
+        if (! $response->successful()) {
+            Log::warning('Google Drive mengembalikan status tidak sukses.', [
+                'drive_id' => $folderId,
+                'status' => $response->status(),
+            ]);
+
+            return null;
+        }
+
+        return $response->body();
+    }
+
     private const DRIVE_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'heic', 'heif', 'avif'];
 
     private const DRIVE_VIDEO_EXTENSIONS = ['mp4', 'mov', 'webm', 'm4v', 'avi', 'mkv', '3gp', 'ogv'];
 
     /**
-     * @return array<int, array{id: string, title: string, type: string, thumbnail: string, full: string, url: string}>
+     * Entri folder Google Drive: berkas (foto, video, atau berkas lain) dan
+     * subfolder yang tautannya dibuka rekursif oleh collectDriveFolderPhotos.
+     *
+     * @return array<int, array{kind: string, id: string, title: string, type: string}>
      */
-    private static function parseDriveFolderPhotos(string $html): array
+    private static function parseDriveFolderEntries(string $html): array
     {
         if (trim($html) === '') {
             return [];
@@ -182,43 +242,53 @@ class Activity extends Model
         }
 
         $xpath = new DOMXPath($document);
-        $entries = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " flip-entry ")]');
+        $flipEntries = $xpath->query('//div[contains(concat(" ", normalize-space(@class), " "), " flip-entry ")]');
 
-        if ($entries === false) {
+        if ($flipEntries === false) {
             return [];
         }
 
-        $photos = [];
+        $entries = [];
 
-        foreach ($entries as $entry) {
-            $link = $xpath->query('.//a[contains(@href, "/file/d/")]', $entry)->item(0);
+        foreach ($flipEntries as $entry) {
+            $link = $xpath->query('.//a[@href]', $entry)->item(0);
 
             if (! $link instanceof DOMElement) {
                 continue;
             }
 
-            if (preg_match('~/file/d/([A-Za-z0-9_-]+)~', $link->getAttribute('href'), $matches) !== 1) {
-                continue;
-            }
+            $href = $link->getAttribute('href');
 
             $titleNode = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " flip-entry-title ")]', $entry)->item(0);
             $title = $titleNode instanceof DOMElement
                 ? trim(preg_replace('/\s+/u', ' ', $titleNode->textContent))
                 : '';
 
-            $imageNode = $xpath->query('.//img', $entry)->item(0);
-            $alt = $imageNode instanceof DOMElement ? strtolower($imageNode->getAttribute('alt')) : '';
+            if (preg_match('~/file/d/([A-Za-z0-9_-]+)~', $href, $matches) === 1) {
+                $imageNode = $xpath->query('.//img', $entry)->item(0);
+                $alt = $imageNode instanceof DOMElement ? strtolower($imageNode->getAttribute('alt')) : '';
 
-            $type = self::driveMediaType($title, $alt);
+                $entries[] = [
+                    'kind' => 'file',
+                    'id' => $matches[1],
+                    'title' => $title,
+                    'type' => self::driveMediaType($title, $alt) ?? 'file',
+                ];
 
-            if ($type === null) {
                 continue;
             }
 
-            $photos[] = self::makeDrivePhoto($matches[1], $title, $type);
+            if (preg_match('~/folders/([A-Za-z0-9_-]+)~', $href, $matches) === 1) {
+                $entries[] = [
+                    'kind' => 'folder',
+                    'id' => $matches[1],
+                    'title' => $title,
+                    'type' => 'folder',
+                ];
+            }
         }
 
-        return array_values($photos);
+        return $entries;
     }
 
     private static function driveMediaType(string $title, string $alt = ''): ?string
@@ -251,12 +321,18 @@ class Activity extends Model
      */
     private static function makeDrivePhoto(string $fileId, string $title, string $type = 'image'): array
     {
-        $isVideo = $type === 'video';
-
         return [
             'id' => $fileId,
-            'title' => $title !== '' ? $title : ($isVideo ? 'Video kegiatan' : 'Foto kegiatan'),
-            'type' => $isVideo ? 'video' : 'image',
+            'title' => $title !== '' ? $title : match ($type) {
+                'video' => 'Video kegiatan',
+                'file' => 'Berkas kegiatan',
+                default => 'Foto kegiatan',
+            },
+            'type' => match ($type) {
+                'video' => 'video',
+                'file' => 'file',
+                default => 'image',
+            },
             'thumbnail' => 'https://drive.google.com/thumbnail?id='.$fileId.'&sz=w1200',
             'full' => 'https://drive.google.com/thumbnail?id='.$fileId.'&sz=w2400',
             'url' => 'https://drive.google.com/file/d/'.$fileId.'/view',

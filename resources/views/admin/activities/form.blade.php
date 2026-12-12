@@ -54,7 +54,8 @@
                        class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
                 <p class="mt-2 text-xs text-slate-500">
                     Tempel tautan folder Google Drive yang sudah dibagikan publik
-                    (<strong>“Siapa saja yang memiliki link”</strong>). Semua foto di folder tersebut akan tampil pada halaman kegiatan.
+                    (<strong>“Siapa saja yang memiliki link”</strong>). Seluruh isi folder akan tampil pada halaman
+                    kegiatan, termasuk isi subfolder dan berkas-berkas di dalamnya.
                 </p>
                 @error('drive_url') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>

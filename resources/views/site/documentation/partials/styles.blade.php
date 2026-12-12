@@ -51,6 +51,9 @@
     .doc-photo-play > span { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; background: rgba(0,10,24,.48); color: #fff; backdrop-filter: blur(6px); transition: background .25s, color .25s, transform .25s; }
     .doc-photo-play svg { width: 22px; height: 22px; margin-left: 3px; }
     .doc-photo-video .doc-photo-shade { opacity: .74; }
+    .doc-photo-file-icon { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.35); }
+    .doc-photo-file-icon svg { width: 54px; height: 54px; }
+    .doc-photo-file img { position: relative; z-index: 1; }
     .doc-photo:hover img, .doc-photo:focus-visible img { transform: scale(1.045); }
     .doc-photo-video:hover .doc-photo-play > span, .doc-photo-video:focus-visible .doc-photo-play > span { background: #F2B31A; color: #001E43; transform: scale(1.08); }
     .doc-photo:hover .doc-photo-shade, .doc-photo:focus-visible .doc-photo-shade { opacity: 1; }

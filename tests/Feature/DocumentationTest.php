@@ -42,17 +42,51 @@ class DocumentationTest extends TestCase
         $this->get(route('documentation.show', $activity))
             ->assertOk()
             ->assertSee('Aksi Demo')
-            ->assertSee('2 media')
-            ->assertSee('Foto Uji.jpg')
-            ->assertSee('Video Uji.mp4')
+            ->assertSee('6 konten')
+            ->assertSeeInOrder([
+                'Foto Uji.jpg',
+                'Video Uji.mp4',
+                'Undangan.pdf',
+                'Foto Subfolder.jpg',
+                'Laporan Kegiatan.pdf',
+                'Foto Dalam.jpg',
+            ])
             ->assertSee('data-type="video"', false)
             ->assertSee('https://drive.google.com/thumbnail?id=1FotoUji1234567890&amp;sz=w1200', false)
             ->assertSee('https://drive.google.com/file/d/1FotoUji1234567890/view', false)
             ->assertSee('https://drive.google.com/file/d/1VideoUji1234567890/view', false)
-            ->assertDontSee('Undangan.pdf')
+            ->assertSee('https://drive.google.com/file/d/1FotoSub1234567890/view', false)
+            ->assertSee('https://drive.google.com/file/d/1FotoDalam12345678/view', false)
+            ->assertSee('doc-photo-badge">Berkas', false)
+            ->assertSee('https://drive.google.com/file/d/1Dokumen123456789/view', false)
             ->assertDontSee('Buka di Google Drive')
             ->assertDontSee('Foto dimuat langsung dari album Google Drive')
             ->assertDontSee('<iframe', false);
+    }
+
+    public function test_subfolder_that_cannot_be_loaded_does_not_break_the_gallery(): void
+    {
+        Http::fake(function ($request) {
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+            if (($query['id'] ?? null) === '1SubFolderUji12345') {
+                return Http::response('Server error', 500);
+            }
+
+            return Http::response($this->driveFolderHtml(), 200, [
+                'Content-Type' => 'text/html; charset=UTF-8',
+            ]);
+        });
+
+        $activity = Activity::factory()->create([
+            'drive_url' => 'https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz',
+        ]);
+
+        $this->get(route('documentation.show', $activity))
+            ->assertOk()
+            ->assertSee('Foto Uji.jpg')
+            ->assertSee('Undangan.pdf')
+            ->assertDontSee('Foto Subfolder.jpg');
     }
 
     public function test_detail_page_uses_a_dark_fallback_when_the_drive_folder_cannot_be_loaded(): void
@@ -134,11 +168,15 @@ class DocumentationTest extends TestCase
 
     private function fakeDriveFolder(): void
     {
-        Http::fake([
-            'https://drive.google.com/embeddedfolderview*' => Http::response($this->driveFolderHtml(), 200, [
-                'Content-Type' => 'text/html; charset=UTF-8',
-            ]),
-        ]);
+        Http::fake(function ($request) {
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+            return Http::response(match ($query['id'] ?? null) {
+                '1SubFolderUji12345' => $this->driveSubFolderHtml(),
+                '1SubFolderDalam123' => $this->driveDeepFolderHtml(),
+                default => $this->driveFolderHtml(),
+            }, 200, ['Content-Type' => 'text/html; charset=UTF-8']);
+        });
     }
 
     private function driveFolderHtml(): string
@@ -178,6 +216,106 @@ class DocumentationTest extends TestCase
                                 </div>
                             </div>
                             <div class="flip-entry-title">Undangan.pdf</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/drive/folders/1SubFolderUji12345?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://drive-thirdparty.googleusercontent.com/16/type/folder" alt="">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Subfolder Uji</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            HTML;
+    }
+
+    private function driveSubFolderHtml(): string
+    {
+        return <<<'HTML'
+            <div class="flip-entries">
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/file/d/1FotoSub1234567890/view?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://lh3.googleusercontent.com/subfolder=s190" alt="JPEG Image">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Foto Subfolder.jpg</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/file/d/1Laporan123456789/view?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://drive-thirdparty.googleusercontent.com/16/type/application/pdf" alt="">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Laporan Kegiatan.pdf</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/file/d/1FotoUji1234567890/view?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://lh3.googleusercontent.com/duplikat=s190" alt="JPEG Image">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Duplikat Foto Uji.jpg</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/drive/folders/1SubFolderDalam123?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://drive-thirdparty.googleusercontent.com/16/type/folder" alt="">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Folder Dalam</div>
+                        </a>
+                    </div>
+                </div>
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://drive-thirdparty.googleusercontent.com/16/type/folder" alt="">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Kembali ke Atas</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            HTML;
+    }
+
+    private function driveDeepFolderHtml(): string
+    {
+        return <<<'HTML'
+            <div class="flip-entries">
+                <div class="flip-entry">
+                    <div class="flip-entry-info">
+                        <a href="https://drive.google.com/file/d/1FotoDalam12345678/view?usp=drive_web">
+                            <div class="flip-entry-visual">
+                                <div class="flip-entry-thumb">
+                                    <img src="https://lh3.googleusercontent.com/dalam=s190" alt="JPEG Image">
+                                </div>
+                            </div>
+                            <div class="flip-entry-title">Foto Dalam.jpg</div>
                         </a>
                     </div>
                 </div>
