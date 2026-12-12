@@ -42,8 +42,6 @@
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .hero-actions .btn { background: rgba(0,22,51,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .hero-actions .btn:hover { background: rgba(0,36,81,.8); }
-  .hero-credit { position: absolute; right: 24px; bottom: 76px; z-index: 3; font-size: 11.5px; color: var(--t-sub); text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-  .slide:not(.has-photo) .hero-credit { display: none; }
 
   .slide.active .slide-text > * { animation: rise .8s ease both; }
   .slide.active .slide-text > *:nth-child(2) { animation-delay: .1s; }
@@ -90,7 +88,6 @@
     .slider { height: clamp(520px, 86vh, 640px); }
     .slide-overlay { background: linear-gradient(0deg, rgba(0,22,51,.96) 0%, rgba(0,22,51,.78) 38%, rgba(0,22,51,.2) 68%, rgba(0,22,51,.3) 100%); }
     .slide-text { padding-bottom: 104px; }
-    .hero-credit { display: none; }
     .counter { display: none; }
     .qa-item { padding: 18px 14px; gap: 10px; }
     .qa-item small { display: none; }
@@ -214,7 +211,6 @@
     <div class="slide active" data-img="{{ asset('uploads/assets/drone fmipa_compressed.webp') }}" data-hint="uploads/assets/drone fmipa_compressed.webp">
       <div class="slide-bg"></div>
       <div class="slide-photo"></div>
-      <span class="hero-credit">Foto: Drone FMIPA UII</span>
       <div class="slide-overlay"></div>
       <div class="container slide-content">
         <div class="slide-text">
@@ -233,7 +229,6 @@
     <div class="slide" data-img="{{ asset('uploads/assets/perpus_compressed.webp') }}" data-hint="uploads/assets/perpus_compressed.webp">
       <div class="slide-bg"></div>
       <div class="slide-photo"></div>
-      <span class="hero-credit">Foto: Perpustakaan UII</span>
       <div class="slide-overlay"></div>
       <div class="container slide-content">
         <div class="slide-text">
@@ -252,7 +247,6 @@
     <div class="slide" data-img="{{ asset('uploads/assets/ulil lahar_compressed.webp') }}" data-hint="uploads/assets/ulil lahar_compressed.webp" style="--pos: center 55%;">
       <div class="slide-bg"></div>
       <div class="slide-photo"></div>
-      <span class="hero-credit">Foto: Masjid Ulul Albab UII</span>
       <div class="slide-overlay"></div>
       <div class="container slide-content">
         <div class="slide-text">
