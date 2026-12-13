@@ -225,6 +225,19 @@
           @endif
         </div>
       </section>
+
+      @php
+        $angkatan = (int) $profil->angkatan;
+        $tampilkanCatatanFoto = $angkatan > 0 && $angkatan <= 22 && $profil->foto_detail_path;
+      @endphp
+
+      @if ($tampilkanCatatanFoto)
+      <section aria-labelledby="catatan-foto" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--b-default);">
+        <p id="catatan-foto" style="font-size: 13px; line-height: 1.7; color: var(--t-cap);">
+          Catatan: Foto ini merupakan hasil restorasi dan perbaikan kualitas dari dokumentasi asli di Instagram Pemilwa.
+        </p>
+      </section>
+      @endif
     </div>
   </div>
 </section>
