@@ -40,8 +40,8 @@
   .fyi { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 16px 20px; border-left: 2px solid var(--b-btn-hover); border-radius: 0 8px 8px 0; background: rgba(255,255,255,.04); font-size: 14.5px; line-height: 1.75; color: var(--t-body); max-width: 760px; }
   .fyi::before { content: 'Info'; flex: none; padding: 1px 10px; border: 1px solid var(--b-btn); border-radius: 100px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--white); margin-top: 3px; }
   .split { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 48px; align-items: center; }
-  .donut { position: relative; width: 280px; height: 280px; border-radius: 50%; background: conic-gradient(var(--white) 0 31%, #2D4A7A 31% 100%); box-shadow: var(--sh-md); }
-  .donut::after { content: ''; position: absolute; inset: 56px; border-radius: 50%; background: var(--navy); } .donut span { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; font-size: 12px; color: var(--t-cap); } .donut span b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; color: var(--white); }
+  .donut { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; container-type: inline-size; border-radius: 50%; background: conic-gradient(var(--white) 0 31%, #2D4A7A 31% 100%); box-shadow: var(--sh-md); }
+  .donut::after { content: ''; position: absolute; inset: 15%; border-radius: 50%; background: var(--navy); } .donut span { position: absolute; inset: 15%; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 6%; text-align: center; color: var(--t-cap); } .donut span small { font-size: 11px; font-size: 3.8cqw; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; white-space: nowrap; } .donut span b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-size: 7.6cqw; font-weight: 800; letter-spacing: -.6px; line-height: 1.15; color: var(--white); white-space: nowrap; } .donut span em { font-style: normal; font-size: 11px; font-size: 3.7cqw; font-weight: 500; color: var(--t-cap); white-space: nowrap; }
   .legend { display: grid; gap: 14px; } .lg2 { display: grid; grid-template-columns: 14px 1fr auto; gap: 16px; align-items: center; padding: 22px 26px; border: 1px solid var(--b-btn); border-radius: 12px; background: var(--navy-card); }
   .lg2 .sw { width: 14px; height: 14px; border-radius: 4px; background: var(--white); } .lg2 .sw.b { background: #2D4A7A; border: 1px solid var(--b-btn); }
   .lg2 h3 { font-size: 18px; } .lg2 p { font-size: 13px; color: var(--t-cap); } .lg2 b { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; letter-spacing: -.6px; }
@@ -63,7 +63,7 @@
   .bl .l, .bl .v, .lg2 h3, .lg2 p, .lg2 b, .tot small, .tot b, .kc b, .chips4 b, .chips4 em, .chips4 small, .big small, .big b { white-space: nowrap; }
   .dd-end { padding: 40px 0 88px; }
   @media (max-width: 1080px) { .total, .split { grid-template-columns: minmax(0,1fr); } .split { justify-items: center; } .legend { width: 100%; } .chips4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .bl li { grid-template-columns: max-content minmax(120px,1fr) 140px; } }
-  @media (max-width: 720px) { .flt, .fg { max-width: 100%; min-width: 0; } .tw { max-width: 100%; overflow-x: auto; } .tw a, .tw span { white-space: nowrap; padding: 9px 14px; } .dd-sec { padding: 44px 0; } .big { padding: 24px 22px; } .kcs { grid-template-columns: 1fr; } .donut { width: 220px; height: 220px; } .donut::after { inset: 44px; } .bl { padding: 20px; } .bl li { grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; min-width: 460px; } .bl .b { grid-column: 1 / -1; grid-row: 2; } .bl .l { grid-row: 1; } .bl .v { grid-row: 1; grid-column: 2; } .lg2 { padding: 18px; gap: 12px; } .lg2 b { font-size: 19px; } .tot b { font-size: 22px; } .tb th, .tb td { padding: 12px 14px; } }
+  @media (max-width: 720px) { .flt, .fg { max-width: 100%; min-width: 0; } .tw { max-width: 100%; overflow-x: auto; } .tw a, .tw span { white-space: nowrap; padding: 9px 14px; } .dd-sec { padding: 44px 0; } .big { padding: 24px 22px; } .kcs { grid-template-columns: 1fr; } .donut { width: min(260px, 78vw); } .bl { padding: 20px; } .bl li { grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; min-width: 460px; } .bl .b { grid-column: 1 / -1; grid-row: 2; } .bl .l { grid-row: 1; } .bl .v { grid-row: 1; grid-column: 2; } .lg2 { padding: 18px; gap: 12px; } .lg2 b { font-size: 19px; } .tot b { font-size: 22px; } .tb th, .tb td { padding: 12px 14px; } }
 </style>
 @endpush
 
@@ -95,7 +95,14 @@
 
 <!-- ================= PEMBAGIAN ================= -->
 <section class="dd-sec alt" id="pembagian"><div class="container"><div class="dd-h"><span class="no">02</span><h2>Distribusi dana: universitas dan fakultas</h2></div>
-  <div class="split"><div class="donut" role="img" aria-label="Universitas {{ $universitasPersen }} persen, Fakultas {{ $fakultasPersen }} persen" style="background: conic-gradient(var(--white) 0 {{ $universitasPersen }}%, #2D4A7A {{ $universitasPersen }}% 100%)"><span><b>Rp {{ number_format($distribusiTotal, 0, ',', '.') }}</b>dana distribusi</span></div>
+  @php
+    $donutSingkat = $distribusiTotal >= 1_000_000_000
+      ? rtrim(rtrim(number_format($distribusiTotal / 1_000_000_000, 2, ',', '.'), '0'), ',').' M'
+      : ($distribusiTotal >= 1_000_000
+        ? rtrim(rtrim(number_format($distribusiTotal / 1_000_000, 2, ',', '.'), '0'), ',').' jt'
+        : number_format($distribusiTotal, 0, ',', '.'));
+  @endphp
+  <div class="split"><div class="donut" role="img" aria-label="Total dana distribusi Rp {{ number_format($distribusiTotal, 0, ',', '.') }}: Universitas {{ $universitasPersen }} persen, Fakultas {{ $fakultasPersen }} persen" title="Rp {{ number_format($distribusiTotal, 0, ',', '.') }}" style="background: conic-gradient(var(--white) 0 {{ $universitasPersen }}%, #2D4A7A {{ $universitasPersen }}% 100%)"><span><small>Dana Distribusi</small><b>Rp {{ $donutSingkat }}</b><em>Rp {{ number_format($distribusiTotal, 0, ',', '.') }}</em></span></div>
   <div class="legend"><div class="lg2"><i class="sw"></i><div><h3>Universitas ({{ $universitasPersen }}%)</h3><p>Lembaga tingkat universitas</p></div><b>Rp {{ number_format($universitasTotal, 0, ',', '.') }}</b></div><div class="lg2"><i class="sw b"></i><div><h3>Fakultas ({{ $fakultasPersen }}%)</h3><p>Organisasi tingkat fakultas</p></div><b>Rp {{ number_format($fakultasTotal, 0, ',', '.') }}</b></div></div></div>
   <p class="fyi">Porsi terbesar ({{ $fakultasPersen }}%) dialokasikan untuk organisasi tingkat fakultas.</p></div></section>
 

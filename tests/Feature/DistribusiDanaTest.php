@@ -94,6 +94,8 @@ class DistribusiDanaTest extends TestCase
             ->assertSee('27,81')
             ->assertSee('3.441')
             ->assertSee('393.499.238')
+            ->assertSee('570,29 jt')
+            ->assertSee('570.288.750')
             ->assertSee('22.686.250')
             ->assertDontSee('Fakultas Teknik Industri')
             ->assertDontSee('Fakultas Ekonomi');
