@@ -26,33 +26,33 @@
             <table class="w-full text-sm">
                 <thead class="bg-slate-50 border-b border-slate-200">
                     <tr class="text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-                        <th class="p-4">Periode</th>
-                        <th class="p-4">Triwulan</th>
-                        <th class="p-4">Total Dana</th>
-                        <th class="p-4">Status</th>
-                        <th class="p-4">Tanggal</th>
-                        <th class="p-4 text-right">Aksi</th>
+                        <th class="p-4 whitespace-nowrap">Periode</th>
+                        <th class="p-4 whitespace-nowrap">Triwulan</th>
+                        <th class="p-4 whitespace-nowrap">Total Dana</th>
+                        <th class="p-4 whitespace-nowrap">Status</th>
+                        <th class="p-4 whitespace-nowrap">Tanggal</th>
+                        <th class="p-4 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @foreach ($triwulanList as $t)
                         <tr class="hover:bg-slate-50">
-                            <td class="p-4 font-medium text-slate-900">{{ $t->periode->name }}</td>
-                            <td class="p-4">
+                            <td class="p-4 font-medium text-slate-900 whitespace-nowrap">{{ $t->periode->name }}</td>
+                            <td class="p-4 whitespace-nowrap">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                                     Triwulan {{ $t->triwulan }}
                                 </span>
                             </td>
-                            <td class="p-4 font-mono text-slate-700">Rp {{ number_format($t->total_dana, 0, ',', '.') }}</td>
-                            <td class="p-4">
+                            <td class="p-4 font-mono text-slate-700 whitespace-nowrap">Rp {{ number_format($t->total_dana, 0, ',', '.') }}</td>
+                            <td class="p-4 whitespace-nowrap">
                                 @if ($t->status === 'terbit')
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Terbit</span>
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Draft</span>
                                 @endif
                             </td>
-                            <td class="p-4 text-slate-500">{{ $t->created_at->format('d M Y H:i') }}</td>
-                            <td class="p-4 text-right">
+                            <td class="p-4 text-slate-500 whitespace-nowrap">{{ $t->created_at->format('d M Y H:i') }}</td>
+                            <td class="p-4 text-right whitespace-nowrap">
                                 <div class="flex items-center justify-end gap-2">
                                     <a href="{{ route('admin.distribusi-dana.edit', $t) }}"
                                        class="text-sm font-medium text-[#0B3C8D] hover:underline">

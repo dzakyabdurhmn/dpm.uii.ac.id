@@ -24,7 +24,7 @@ class DistribusiDanaSeeder extends Seeder
     private array $fakultasData = [
         'FBE' => ['nama' => 'Fakultas Bisnis & Ekonomika', 'urutan' => 1, 'mahasiswa' => 3441, 'dana' => 61_587_238],
         'FH' => ['nama' => 'Fakultas Hukum', 'urutan' => 2, 'mahasiswa' => 3408, 'dana' => 61_166_000],
-        'FTI' => ['nama' => 'Fakultas Teknik Industri', 'urutan' => 3, 'mahasiswa' => 2843, 'dana' => 53_926_000],
+        'FTI' => ['nama' => 'Fakultas Teknologi Industri', 'urutan' => 3, 'mahasiswa' => 2843, 'dana' => 53_926_000],
         'FISB' => ['nama' => 'Fakultas Ilmu Sosial Budaya', 'urutan' => 4, 'mahasiswa' => 2213, 'dana' => 45_850_000],
         'FTSP' => ['nama' => 'Fakultas Teknik Sipil & Perencanaan', 'urutan' => 5, 'mahasiswa' => 2055, 'dana' => 43_830_000],
         'FMIPA' => ['nama' => 'Fakultas MIPA', 'urutan' => 6, 'mahasiswa' => 1464, 'dana' => 36_250_000],

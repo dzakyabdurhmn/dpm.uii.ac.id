@@ -82,7 +82,7 @@ class DistribusiDanaTest extends TestCase
         $this->get(route('dana.distribusi'))
             ->assertOk()
             ->assertSee('Fakultas Bisnis &amp; Ekonomika', false)
-            ->assertSee('Fakultas Teknik Industri')
+            ->assertSee('Fakultas Teknologi Industri')
             ->assertSee('Fakultas Ilmu Sosial Budaya')
             ->assertSee('Fakultas Teknik Sipil &amp; Perencanaan', false)
             ->assertSee('Fakultas MIPA')
@@ -95,7 +95,7 @@ class DistribusiDanaTest extends TestCase
             ->assertSee('3.441')
             ->assertSee('393.499.238')
             ->assertSee('22.686.250')
-            ->assertDontSee('Fakultas Teknologi Industri')
+            ->assertDontSee('Fakultas Teknik Industri')
             ->assertDontSee('Fakultas Ekonomi');
     }
 

@@ -484,7 +484,7 @@ CREATE TABLE `fakultas` (
 INSERT INTO `fakultas` (`id`, `kode`, `nama`, `urutan`, `created_at`, `updated_at`) VALUES
 (11, 'FBE', 'Fakultas Bisnis & Ekonomika', 1, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
 (1, 'FH', 'Fakultas Hukum', 2, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
-(3, 'FTI', 'Fakultas Teknik Industri', 3, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
+(3, 'FTI', 'Fakultas Teknologi Industri', 3, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
 (12, 'FISB', 'Fakultas Ilmu Sosial Budaya', 4, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
 (6, 'FTSP', 'Fakultas Teknik Sipil & Perencanaan', 5, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
 (8, 'FMIPA', 'Fakultas MIPA', 6, '2026-11-17 08:45:00', '2026-11-17 08:45:00'),
