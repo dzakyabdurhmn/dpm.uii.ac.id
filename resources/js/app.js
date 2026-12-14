@@ -81,6 +81,16 @@ document.querySelectorAll('textarea[data-rich-editor]').forEach((textarea) => {
         },
     });
 
+    // Situs publik berlatar navy gelap: buang warna teks/latar hasil paste
+    // (mis. dari Word/Google Docs) agar tidak tersimpan sebagai teks hitam.
+    quill.clipboard.addMatcher(Node.ELEMENT_NODE, (node, delta) => delta.transform((op) => {
+        if (op.attributes) {
+            delete op.attributes.color;
+            delete op.attributes.background;
+        }
+        return op;
+    }));
+
     const toolbarContainer = quill.getModule('toolbar')?.container;
     const imageButton = toolbarContainer?.querySelector('.ql-image');
 

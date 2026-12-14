@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasUniqueSlug;
+use App\Models\Concerns\StripsRichTextColors;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
-    use HasUniqueSlug;
+    use HasUniqueSlug, StripsRichTextColors;
 
     public const STATUS_DRAFT = 'draft';
 

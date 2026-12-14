@@ -24,6 +24,8 @@
         .news-detail-content { margin-top: 38px; }
         .news-detail-excerpt { margin: 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.42; text-align: justify; }
         .news-detail-prose { color: rgba(255,255,255,.82); font-size: 16px; line-height: 1.42; text-align: justify; }
+        .news-detail-prose [style*="color" i], .news-detail-prose font[color] { color: inherit !important; }
+        .news-detail-prose [style*="background" i] { background: transparent !important; }
         .news-detail-prose p { margin: 0; }
         .news-detail-prose h2 { margin: 0; color: #fff; font-size: 1.5em; font-weight: 800; }
         .news-detail-prose h3 { margin: 0; color: #fff; font-size: 1.17em; font-weight: 800; }

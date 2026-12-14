@@ -73,6 +73,8 @@
         .about-panel--letter .about-panel-body { position: relative; }
         .about-panel--letter .about-panel-body::before { content: '“'; position: absolute; top: 4px; right: 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 180px; line-height: 1; color: rgba(255,255,255,.045); pointer-events: none; }
         .about-prose { color: rgba(255,255,255,.84); font-size: 15px; line-height: 1.95; }
+        .about-prose [style*="color" i], .about-prose font[color] { color: inherit !important; }
+        .about-prose [style*="background" i] { background: transparent !important; }
         .about-prose > *:first-child { margin-top: 0; }
         .about-prose > *:last-child { margin-bottom: 0; }
         .about-prose p { margin: 0 0 20px; }

@@ -53,6 +53,42 @@ class AdminContentTest extends TestCase
             ->assertSessionHasErrors('title');
     }
 
+    public function test_post_body_inline_text_colors_are_stripped_on_save(): void
+    {
+        $this->actingAs($this->admin)
+            ->post(route('admin.posts.store'), [
+                'title' => 'Berita Hasil Paste',
+                'body' => '<p><span style="color: rgb(0, 0, 0); text-align: center;">Teks hitam</span> <font color="#000000">font hitam</font></p>',
+                'status' => Post::STATUS_PUBLISHED,
+            ])
+            ->assertRedirect();
+
+        $post = Post::query()->where('title', 'Berita Hasil Paste')->firstOrFail();
+
+        $this->assertStringContainsString('Teks hitam', $post->body);
+        $this->assertStringContainsString('text-align: center', $post->body);
+        $this->assertStringNotContainsString('color', $post->body);
+        $this->assertStringNotContainsString('rgb(0', $post->body);
+    }
+
+    public function test_page_content_body_inline_text_colors_are_stripped_on_save(): void
+    {
+        $this->actingAs($this->admin)
+            ->put(route('admin.page-contents.update', 'sambutan'), [
+                'body' => '<p><span style="color: #000000;">Sambutan hitam</span></p>',
+                'signature_role' => 'Ketua DPM UII',
+                'signature_name' => 'Ahmad Fauzan',
+                'signature_fakultas' => 'Fakultas Hukum',
+                'signature_nim' => '21522045',
+            ])
+            ->assertRedirect(route('admin.page-contents.edit', 'sambutan'));
+
+        $content = PageContent::query()->where('key', 'sambutan')->firstOrFail();
+
+        $this->assertStringContainsString('Sambutan hitam', $content->body);
+        $this->assertStringNotContainsString('#000000', $content->body);
+    }
+
     public function test_admin_can_update_the_sambutan_wysiwyg_content(): void
     {
         $this->actingAs($this->admin)

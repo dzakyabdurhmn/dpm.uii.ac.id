@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\StripsRichTextColors;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -10,6 +11,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class PageContent extends Model
 {
+    use StripsRichTextColors;
+
     protected $fillable = [
         'key',
         'title',
