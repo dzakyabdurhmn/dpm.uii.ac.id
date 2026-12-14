@@ -201,13 +201,13 @@
         return railW / 1.25;
       }
 
-      function measure() {
+      function measure(animate = true) {
         const railW = rail.clientWidth;
         const width = cardWidth(railW);
         cards.forEach((c) => { c.style.flex = `0 0 ${width}px`; });
         const max = maxIndex(railW);
         if (idx > max) idx = max;
-        render(max);
+        render(max, animate);
         buildDots(max);
       }
 
@@ -233,8 +233,15 @@
         return Math.min(i * step, (n - 1) * step - Math.max(0, railW - cw));
       }
 
-      function render(max) {
+      function render(max, animate = true) {
+        // Render dari resize/load (animate=false) menerapkan posisi tanpa
+        // transisi agar track tidak meluncur sendiri; animasi hanya untuk
+        // navigasi yang disengaja (tombol, titik, akhir drag).
+        track.style.transition = animate ? '' : 'none';
         track.style.transform = `translateX(-${shiftFor(rail.clientWidth)}px)`;
+        if (!animate) {
+          requestAnimationFrame(() => requestAnimationFrame(() => { track.style.transition = ''; }));
+        }
         if (dotsWrap) dotsWrap.querySelectorAll('button').forEach((d, i) => d.classList.toggle('on', i === idx));
         const prev = root.querySelector('[data-prev]');
         const next = root.querySelector('[data-next]');
@@ -345,7 +352,7 @@
       track.addEventListener('dragstart', (e) => e.preventDefault());
 
       if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(() => measure()).observe(rail);
+        new ResizeObserver(() => measure(false)).observe(rail);
       }
       measure();
     }
@@ -364,6 +371,21 @@
   } else {
     initProfilCarousel();
   }
+</script>
+
+<script>
+  // Klik pill periode memuat ulang halaman; fokuskan layar ke section
+  // Pimpinan periode terpilih. Anchor bawaan tidak selalu tepat setelah
+  // layout carousel diukur ulang, jadi scroll dilakukan eksplisit.
+  (function fokusPeriodeProfil() {
+    if (!new URLSearchParams(window.location.search).has('periode')) return;
+    const target = document.getElementById('pimpinan');
+    if (!target) return;
+    const fokus = () => target.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(fokus);
+    // Font/gambar selesai termuat dapat menggeser layout; kunci ulang sekali.
+    window.addEventListener('load', fokus);
+  })();
 </script>
 
 <script>
