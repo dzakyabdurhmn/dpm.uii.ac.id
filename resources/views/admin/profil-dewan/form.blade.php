@@ -243,6 +243,20 @@
                     'hint' => 'Disarankan potret rasio 4:5 dengan komposisi lepas. Bila kosong, foto utama yang dipakai.',
                     'value' => $profil->foto_detail_path,
                 ])
+
+                <div class="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                    <input id="is_restored" name="is_restored" type="checkbox" value="1"
+                           @checked(old('is_restored', $profil->is_restored))
+                           class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0B3C8D] focus:ring-[#0B3C8D]">
+                    <div>
+                        <label for="is_restored" class="block text-xs font-medium text-slate-700">
+                            Foto hasil restorasi
+                        </label>
+                        <p class="mt-0.5 text-xs text-slate-400">
+                            Centang bila foto merupakan hasil restorasi dari dokumentasi asli. Catatan restorasi akan tampil di bawah halaman detail profil.
+                        </p>
+                    </div>
+                </div>
             </div>
 
             <div class="flex items-center justify-between gap-3">

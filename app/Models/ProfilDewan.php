@@ -13,10 +13,20 @@ class ProfilDewan extends Model
      */
     public const STATUS = ['Aktif', 'Cuti', 'Selesai', 'Nonaktif'];
 
+    /**
+     * Kontak default DPM UII, dipakai bila profil tidak mengisi kontak sendiri.
+     */
+    public const DEFAULT_INSTAGRAM = 'https://www.instagram.com/dpmuii';
+
+    public const DEFAULT_LINKEDIN = 'https://www.linkedin.com/company/dpm-uii';
+
+    public const DEFAULT_EMAIL = 'dpm@uii.ac.id';
+
     protected $fillable = [
         'nama_lengkap',
         'foto_path',
         'foto_detail_path',
+        'is_restored',
         'nim',
         'fakultas',
         'program_studi',
@@ -34,6 +44,31 @@ class ProfilDewan extends Model
         'linkedin',
         'email',
     ];
+
+    /**
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'is_restored' => 'boolean',
+    ];
+
+    /**
+     * Kontak yang kosong memakai kontak default DPM UII.
+     */
+    public function getInstagramAttribute(?string $value): string
+    {
+        return filled($value) ? $value : self::DEFAULT_INSTAGRAM;
+    }
+
+    public function getLinkedinAttribute(?string $value): string
+    {
+        return filled($value) ? $value : self::DEFAULT_LINKEDIN;
+    }
+
+    public function getEmailAttribute(?string $value): string
+    {
+        return filled($value) ? $value : self::DEFAULT_EMAIL;
+    }
 
     /**
      * Foto kartu di halaman Profil Dewan. Kosong berarti inisial nama dipakai.

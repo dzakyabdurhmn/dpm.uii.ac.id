@@ -47,6 +47,7 @@ class ProfilDewanRequest extends FormRequest
             // Diisi oleh pemilih media di form (unggahan lewat /admin/media).
             'foto_path' => ['nullable', 'string', 'max:255'],
             'foto_detail_path' => ['nullable', 'string', 'max:255'],
+            'is_restored' => ['boolean'],
         ];
     }
 
@@ -57,6 +58,8 @@ class ProfilDewanRequest extends FormRequest
             // Tombol "Hapus" pada pemilih foto mengirim string kosong.
             'foto_path' => filled($this->input('foto_path')) ? $this->input('foto_path') : null,
             'foto_detail_path' => filled($this->input('foto_detail_path')) ? $this->input('foto_detail_path') : null,
+            // Checkbox yang tidak dicentang tidak terkirim; samakan dengan false.
+            'is_restored' => $this->boolean('is_restored'),
         ]);
     }
 
