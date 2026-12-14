@@ -23,9 +23,6 @@
       @if ($fakultas)
         <p class="pc-fak">{{ $fakultas }}</p>
       @endif
-      @if ($profil->is_restored)
-        <p class="pc-note">Catatan: Foto ini merupakan hasil restorasi dan perbaikan kualitas dari dokumentasi asli di Instagram Pemilwa.</p>
-      @endif
       <p class="role">{{ $profil->jabatan }}</p>
     </div>
   @if ($url)</a>@else</div>@endif
