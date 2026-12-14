@@ -124,7 +124,7 @@
       @if ($periodePilihan->isNotEmpty())
         <div class="pers" aria-label="Periode kepengurusan">
           @foreach ($periodePilihan as $pilihan)
-            <a href="{{ route('profil-dewan.index', ['periode' => $pilihan->name]) }}#pimpinan"
+            <a href="{{ route('profil-dewan.index', ['periode' => $pilihan->name]) }}"
                @if ($pilihan->name === $periode?->name) aria-current="page" @endif>{{ $pilihan->name }}</a>
           @endforeach
         </div>
@@ -376,16 +376,19 @@
 </script>
 
 <script>
-  // Klik pill periode memuat ulang halaman; fokuskan layar ke section
-  // Pimpinan periode terpilih. Anchor bawaan tidak selalu tepat setelah
-  // layout carousel diukur ulang, jadi scroll dilakukan eksplisit.
-  (function fokusPeriodeProfil() {
-    if (!new URLSearchParams(window.location.search).has('periode')) return;
-    const target = document.getElementById('pimpinan');
-    if (!target) return;
-    const fokus = () => target.scrollIntoView({ block: 'start' });
+  // Fokuskan bar periode: geser horizontal agar pill periode aktif
+  // tampil di tepi kiri dan terlihat di layar, bukan kembali ke awal.
+  (function fokusPillPeriode() {
+    const bar = document.querySelector('.pers');
+    const aktif = bar && bar.querySelector('[aria-current="page"]');
+    if (!bar || !aktif) return;
+    const fokus = () => {
+      const barRect = bar.getBoundingClientRect();
+      const pillRect = aktif.getBoundingClientRect();
+      bar.scrollLeft += pillRect.left - barRect.left;
+    };
     requestAnimationFrame(fokus);
-    // Font/gambar selesai termuat dapat menggeser layout; kunci ulang sekali.
+    // Font selesai termuat dapat mengubah lebar pill; kunci ulang sekali.
     window.addEventListener('load', fokus);
   })();
 </script>
