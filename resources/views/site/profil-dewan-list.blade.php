@@ -122,7 +122,7 @@
       @if ($periodePilihan->isNotEmpty())
         <div class="pers" aria-label="Periode kepengurusan">
           @foreach ($periodePilihan as $pilihan)
-            <a href="{{ route('profil-dewan.index', ['periode' => $pilihan->name]) }}"
+            <a href="{{ route('profil-dewan.index', ['periode' => $pilihan->name]) }}#pimpinan"
                @if ($pilihan->name === $periode?->name) aria-current="page" @endif>{{ $pilihan->name }}</a>
           @endforeach
         </div>
