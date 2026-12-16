@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\LegalProductController as AdminLegalProductContro
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\OfficialController;
 use App\Http\Controllers\Admin\PageContentController;
+use App\Http\Controllers\Admin\PdkmController;
 use App\Http\Controllers\Admin\PeriodController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProfilDewanController as AdminProfilDewanController;
@@ -118,6 +119,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->names('activities');
         Route::resource('documents', AdminDocumentController::class)->except(['show']);
         Route::resource('legal-products', AdminLegalProductController::class)->except(['show']);
+
+        // PDKM khusus: manajemen versi konstitusi dengan tabel yang sustainable
+        Route::resource('pdkm', PdkmController::class)->except(['show'])->names('pdkm');
 
         // Alat kelengkapan bisa ditambah kapan saja. Unit yang sudah punya
         // anggota tidak bisa dihapus (dijaga di UnitController::destroy).
